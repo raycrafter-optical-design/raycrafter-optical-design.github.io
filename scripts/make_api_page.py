@@ -11,7 +11,7 @@ Directives, each on its own line inside a block:
                        .savefig(), with ALT as its alternative text if given
     #save NAME         save that figure to img/NAME.png but leave it out of the transcript (the
                        page shows it elsewhere, with its own <figure>)
-    #screenshot NAME   save pictures of the window (NAME.png) and its Bench list, if open
+    #screenshot NAME   save a picture of the window (NAME.png), with its Bench list if open
     #bench-viewer      open the window's "Bench" list and select the second lens, as a user would
 
 User parts saved by the examples go to a demo folder, not to your own parts folder.
@@ -69,6 +69,7 @@ def run_window(work_dir: Path) -> None:
     from PyQt6.QtWidgets import QApplication
 
     from raycrafter.gui.agent_link import AgentLink
+    from raycrafter.gui.docked_views import DockedView
     from raycrafter.gui.main_window import MainWindow
     from raycrafter.gui.style import force_light_colour_scheme
 
@@ -76,14 +77,15 @@ def run_window(work_dir: Path) -> None:
     app = QApplication(sys.argv)
     force_light_colour_scheme(app)
     window = MainWindow()
+    window.resize(1280, 840)
     link = AgentLink(window)
     link.start()
     window.show()
 
     def serve_requests() -> None:
         for request in work_dir.glob("*.viewer"):
-            window.open_bench_viewer()
-            viewer = window.bench_viewer
+            window.docked.show_view(DockedView.BENCH)
+            viewer = window.docked.bench_viewer
             viewer.tree.setCurrentItem(viewer.element_section.child(1))  # as if clicked
             request.unlink()
         for request in work_dir.glob("*.shot"):
@@ -95,8 +97,6 @@ def run_window(work_dir: Path) -> None:
                 app.processEvents()
             name = request.stem
             window.grab().save(str(DOCS / "img" / f"{name}.png"))
-            if window.bench_viewer is not None and window.bench_viewer.isVisible():
-                window.bench_viewer.grab().save(str(DOCS / "img" / f"{name}-bench.png"))
             request.unlink()
 
     timer = QTimer()
@@ -153,10 +153,9 @@ class Session:
         """
         code, figures = [], []
 
-        def picture(name: str, alt: str, small: bool = False) -> None:
-            css = ' class="small"' if small else ""
+        def picture(name: str, alt: str) -> None:
             figures.append(
-                f'<figure{css}><a href="img/{name}.png" title="Open full size">'
+                f'<figure><a href="img/{name}.png" title="Open full size">'
                 f'<img src="img/{name}.png" alt="{alt}" loading="lazy"></a></figure>'
             )
 
@@ -174,8 +173,6 @@ class Session:
                 name = cell.split()[1]
                 self.window_request(f"{name}.shot")
                 picture(name, "The RayCrafter window")
-                if (DOCS / "img" / f"{name}-bench.png").exists():
-                    picture(f"{name}-bench", "The Bench list", small=True)
             elif cell == "#bench-viewer":
                 self.window_request("open.viewer")
             else:

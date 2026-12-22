@@ -20,12 +20,15 @@
     <div class="sub">
       <a href="tour.html#window">The window</a>
       <a href="tour.html#tools">Tools and focus</a>
-      <a href="tour.html#lenses">Lenses and black boxes</a>
+      <a href="tour.html#lenses">Lenses</a>
       <a href="tour.html#other-elements">Windows, media and mirrors</a>
+      <a href="tour.html#scanners">Scanners</a>
+      <a href="tour.html#cubes">Cage cubes</a>
+      <a href="tour.html#telescopes">Telescopes</a>
       <a href="tour.html#gaps">Gaps and locks</a>
-      <a href="tour.html#assemblies">Assemblies and user parts</a>
+      <a href="tour.html#assemblies">Assemblies and saved parts</a>
       <a href="tour.html#apertures">Apertures, stop and detector</a>
-      <a href="tour.html#beams">Fields and the source plane</a>
+      <a href="tour.html#beams">Light and the source plane</a>
       <a href="tour.html#evaluation-plane">Evaluation plane</a>
       <a href="tour.html#beginner">Teaching</a>
       <a href="tour.html#views">Designs and views</a>
@@ -43,386 +46,286 @@
 <main>
 <h2 style="margin-top:10px">Analysis plots</h2>
 
-<p class="lead">
-  What each plot under the side view shows, and the other results RayCrafter works out.
-</p>
+<p class="lead">What each plot under the side view shows, and the other results.</p>
 
 <p>
-  Contents: <a href="#layout">Where the plots are</a> · <a href="#about">About the plots</a> ·
-  <a href="#focus">Image and focus</a> · <a href="#contrast">Contrast and wavefront</a> ·
-  <a href="#field">Across the field</a> · <a href="#footprint-diagram">Footprint diagram</a> ·
-  <a href="#distortion">Distortion</a> · <a href="#vignetting">Vignetting</a> ·
-  <a href="#back-aperture">Back aperture</a> · <a href="#colour">Colour</a> ·
-  <a href="#report-only">In the report only</a> · <a href="#f-number">f-number</a> ·
-  <a href="#collimated">Collimated output</a> · <a href="#light-delivered">Light delivered</a> ·
-  <a href="#glass">Glass, coatings and dispersion</a> · <a href="#image-simulation">Image
-  simulation</a> · <a href="#tolerancing">Tolerance analysis</a>
+  Contents: <a href="#layout">Choosing plots</a> · <a href="#rays">Rays</a> ·
+  <a href="#field">Field</a> · <a href="#wavefront">Wavefront</a> ·
+  <a href="#telescope-plots">Telescopes</a> · <a href="#report-only">In the report only</a> ·
+  <a href="#f-number">f-number</a> · <a href="#collimated">Collimated output</a> ·
+  <a href="#light-delivered">Light delivered</a> · <a href="#glass">Glass, coatings and
+  dispersion</a> · <a href="#image-simulation">Image simulation</a> ·
+  <a href="#tolerancing">Tolerance analysis</a>
 </p>
 
 <div class="note">
   <p>
-    <b>Checked against Zemax.</b> These analyses match Zemax OpticStudio on 1082 of 1137 compared
-    results across 62 test designs; 54 come close and 1 fails. See
-    <a href="https://raycrafter.org/evaluation/">the comparison</a>.
+    <b>Checked against Zemax.</b> On 22 December 2026, 2161 of 2287 compared results across 118
+    designs matched Zemax OpticStudio, 95 came close and 31 failed. See
+    <a href="https://raycrafter.org/evaluation/">the comparison</a> (also in the Help menu), where
+    each design can be opened in RayCrafter.
   </p>
 </div>
 
-<h2 id="layout">Where the plots are</h2>
+<h2 id="layout">Choosing plots</h2>
 
-<p>Under the side view are three groups of plots. Click a tab to choose what each group shows:</p>
+<p>
+  Three plots show at once. Pick a group above them (<kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>4</kbd>),
+  then click a plot&rsquo;s name to swap it for another.
+</p>
 
 <div class="table">
   <table>
     <tr>
       <th>Group</th>
-      <th>Tabs</th>
+      <th>Left</th>
+      <th>Middle</th>
+      <th>Right</th>
     </tr>
     <tr>
-      <td>Left</td>
-      <td>Spot, Through-focus, Focus rays, Detector, PSF</td>
+      <td><b>Summary</b></td>
+      <td>Any Rays plot</td>
+      <td>Any Field plot</td>
+      <td>Any Wavefront plot</td>
     </tr>
     <tr>
-      <td>Middle</td>
-      <td>MTF, Ray fan, Footprint diagram, Field of view, RMS/field, Vignetting</td>
+      <td><b>Rays</b></td>
+      <td>Spot, Detector</td>
+      <td>Ray fan</td>
+      <td>Through-focus, Focus rays</td>
     </tr>
     <tr>
-      <td>Right</td>
-      <td>Field curvature, Distortion, Back aperture, Strehl/field, Colour</td>
+      <td><b>Field</b></td>
+      <td>Field of view, Footprints, Card</td>
+      <td>Field curvature, Distortion</td>
+      <td>Quality, Vignetting, Back aperture</td>
+    </tr>
+    <tr>
+      <td><b>Wavefront</b></td>
+      <td>OPD fan, Wavefront map, Zernike</td>
+      <td>PSF, Star test</td>
+      <td>MTF, Stars, Eyepiece</td>
     </tr>
   </table>
 </div>
 
-<p>
-  While you add a catalogue lens or edit fields, the lens browser or field panel takes the place of
-  the right-hand group.
-</p>
+<ul id="about">
+  <li>
+    <b>Fields.</b> Spot, Detector, Field of view, Footprints, Card and Back aperture show every
+    field. Most others show the selected one.
+  </li>
 
-<figure>
-  <a href="img/through-focus.png" title="Open full size"><img src="img/through-focus.png" alt="The window with the through-focus tab selected"></a>
-  <figcaption>The Through-focus tab.</figcaption>
+  <li>
+    <b>Plane.</b> The plots are of the image plane, or of the
+    <a href="tour.html#evaluation-plane">evaluation plane</a> while it is ticked (not Detector,
+    Footprints, Card or Back aperture).
+  </li>
+
+  <li>
+    <b>Angles.</b> Plots against field angle swing the selected field about the
+    <a href="tour.html#source">source plane</a>, or about the stop if the fields
+    <a href="tour.html#stop">fill it</a>.
+  </li>
+
+  <li>
+    <b>Help.</b> The <a href="files.html#report">web report</a> has the same plots, each with a
+    <b>?</b> that explains how to read it.
+  </li>
+</ul>
+
+<h2 id="rays">Rays</h2>
+
+<figure id="focus">
+  <a href="img/rays-mode.png" title="Open full size"><img src="img/rays-mode.png" alt="The Rays group: spot, ray fan and through-focus plots of two achromats"></a>
+  <figcaption>The Rays group.</figcaption>
 </figure>
 
-<h2 id="about">About the plots</h2>
-
 <ul>
-  <li>
-    <b>Which fields.</b> The spot diagram, detector, field of view, footprint diagram and back
-    aperture show every field. The others show the selected field. The colour plots, rays at focus,
-    RMS/field and Strehl/field take in every wavelength of the design&rsquo;s fields.
-  </li>
+  <li><b>Spot</b>: where the rays land, each field centred on its own spot. The circle is the Airy disc.</li>
 
   <li>
-    <b>Scanned plots.</b> The field of view, RMS/field, vignetting, Strehl/field and beam-centre
-    plots swing the selected field through a range of angles. A beam swings about the point where it
-    crosses the <a href="tour.html#source">source plane</a>, so put the source plane at a scan
-    mirror; while the fields <a href="tour.html#stop">fill the aperture stop</a> it swings about the
-    stop. The range reaches the largest angle among your fields, or 10&deg; if they are all on the
-    axis.
-  </li>
-
-  <li>
-    <b>Where.</b> The plots are of the image plane, or of the
-    <a href="tour.html#evaluation-plane">evaluation plane</a> while it is ticked.
-  </li>
-
-  <li>
-    <b>Speed.</b> The spot, through-focus and detector plots update as you drag. The rest are worked
-    out only while their tab is showing, fade while you drag and refresh when you stop.
-  </li>
-
-  <li>
-    <b>Explanations.</b> The <a href="files.html#report">web report</a> shows these plots with a
-    <b>?</b> button that explains how to read each one.
-  </li>
-</ul>
-
-<h2 id="focus">Image and focus</h2>
-
-<ul>
-  <li>
-    <b>Spot</b>: where the rays land on the image plane, with the Airy disc circle for comparison.
-    Each field is centred on its own spot.
-  </li>
-
-  <li><b>Through-focus</b>: how the spot size changes as the image plane moves.</li>
-
-  <li>
-    <b>Focus rays</b>: a close-up side view of the rays near the image plane, at every wavelength,
-    with each wavelength&rsquo;s best focus as a pale line. Scroll to zoom, drag to move, and use
-    <b>Reset view</b> to go back. Lines apart show axial colour.
-  </li>
-
-  <li>
-    <b>Detector</b>: where each field&rsquo;s light meets the image plane and what share lands on
-    <a href="tour.html#detector">the detector</a>.
-  </li>
-
-  <li><b>Field curvature</b>: best-focus position against field angle.</li>
-</ul>
-
-<h2 id="contrast">Contrast and wavefront</h2>
-
-<ul>
-  <li>
-    <b>MTF</b>: modulation transfer function of the selected field, against the diffraction limit.
+    <b>Detector</b>: where the light meets the <a href="tour.html#detector">detector</a>, and the
+    share that lands on it. Needs a detector or a tissue phantom.
   </li>
 
   <li><b>Ray fan</b>: ray error across the pupil.</li>
 
-  <li>
-    <b>PSF</b>: the image of a single point of light, with diffraction, on a linear or logarithmic
-    scale. The dashed circle is the Airy radius. The title gives the <b>Strehl ratio</b> (1 is
-    perfect, 0.8 or more counts as diffraction limited); hover for the other numbers.
-  </li>
+  <li><b>Through-focus</b>: spot size as the image plane moves.</li>
 
   <li>
-    <b>Strehl/field</b>: the Strehl ratio, or the RMS wavefront error in waves, against field angle
-    for each wavelength.
+    <b>Focus rays</b>: a close-up of the rays at the image plane, at every wavelength. Dashed lines
+    mark each wavelength&rsquo;s best focus. Scroll to zoom, drag to move, or drag the image line to
+    focus finely.
   </li>
 </ul>
 
-<figure>
-  <a href="img/wavefront.png" title="Open full size"><img src="img/wavefront.png" alt="A single lens with three wavelengths, showing the point spread function, RMS spot radius against field angle and Strehl ratio against field angle"></a>
-  <figcaption>
-    A plano-convex lens with three wavelengths: PSF, RMS spot radius against field angle, and Strehl
-    ratio against field angle.
-  </figcaption>
-</figure>
+<h2 id="field">Field</h2>
+
+<ul>
+  <li>
+    <b>Field of view</b>: the image plane seen face-on. The pale grid shows where a square scan
+    lands; the title gives the field of view and the largest distortion.
+  </li>
+
+  <li>
+    <b id="footprint-diagram">Footprints</b>: each field&rsquo;s beam on one surface, chosen in the
+    drop-down. A hollow marker is a ray the surface cuts off. Tick <b>Fill beams</b> for rays across
+    the whole beam. Hover for the numbers Zemax gives.
+  </li>
+
+  <li>
+    <b id="card">Card</b>: the light on a black alignment card held at any surface, with rings
+    5&nbsp;mm apart and the beam diameter. It follows as you drag parts.
+  </li>
+
+  <li>
+    <b>Field curvature</b>: best focus against field angle. Tick <b>Zero on axial focus</b> to
+    measure from the focus on the axis.
+  </li>
+
+  <li>
+    <b id="distortion">Distortion</b>: for beams, against both <b>f-tan&nbsp;&theta;</b> (an ideal
+    camera lens) and <b>f-&theta;</b> (an ideal scan lens); for object points, against height. Tick
+    <b>Spot centroid</b> to measure from the middle of each spot, not its central (chief) ray.
+  </li>
+
+  <li>
+    <b>Quality</b>: RMS spot, RMS wavefront error or Strehl ratio against field angle, for each
+    wavelength.
+  </li>
+</ul>
+
+<h3 id="vignetting">Vignetting</h3>
 
 <p>
-  The MTF, PSF and Strehl ratio are computed from RayCrafter&rsquo;s own rays, so a beam&rsquo;s
-  offset, a filled stop and vignetting count. They describe the current image plane, so focus first.
+  The share of light <b>transmitted</b> at each angle, the share <b>lost</b> at each rim, and the
+  <b>relative illumination</b> (image brightness compared with the axis). Losses in the glass are not
+  included.
 </p>
-
-<h2 id="field">Across the field</h2>
-
-<ul>
-  <li>
-    <b>Field of view</b>: the image plane seen face-on, with everything where it really lands. The
-    grey line is the path of the chief ray as the selected field is swung up and down; the pale grid
-    is where it goes when scanned in x and y together, as by a two-mirror scanner. The title gives
-    the <b>field of view</b> in this plane.
-  </li>
-
-  <li>
-    <b>RMS/field</b>: RMS spot radius against field angle for each wavelength, with its Airy radius
-    dashed. A hollow marker means some light is cut off at that angle.
-  </li>
-</ul>
-
-<h2 id="footprint-diagram">Footprint diagram</h2>
-
-<p>
-  The <b>Footprint diagram</b> tab shows where every field&rsquo;s beam crosses one surface, as
-  Zemax does. Choose the surface in the <b>Surface</b> drop-down: any element, each surface of a
-  lens, or the image plane. It starts on the back aperture, else the stop, else the first lens, else
-  the image plane.
-</p>
-
-<ul>
-  <li>
-    Each field has its own colour and marker, listed in the legend. The outline is the rim of its
-    beam, with a cross at the chief ray. A hollow marker means the surface cuts that ray off. The
-    circle is the clear aperture.
-  </li>
-
-  <li>Tick <b>Fill beams</b> to draw rays across each beam, not only round its edge.</li>
-
-  <li>
-    The numbers are Zemax&rsquo;s: least and greatest ray x and y, the largest radius, the aperture
-    diameter, and the share of rays inside it.
-  </li>
-</ul>
-
-<figure class="small">
-  <a href="img/api-footprint-diagram.png" title="Open full size"><img src="img/api-footprint-diagram.png" alt="Three beams on the second lens, the one at 8 degrees mostly outside its clear aperture"></a>
-  <figcaption>The beam at 8&deg; falls almost entirely outside the second lens.</figcaption>
-</figure>
-
-<h2 id="distortion">Distortion</h2>
-
-<p>
-  <b>Distortion</b> shows how a square grid is imaged (<i>Grid</i>), or the distortion <i>Against
-  height</i> or <i>Against angle</i>.
-</p>
-
-<ul>
-  <li>With a <a href="tour.html#finite-object">finite object</a> the grid is of object points.</li>
-
-  <li>
-    With beams it is a grid of field angles, compared with <b>f-tan&nbsp;&theta;</b> (an ideal
-    camera lens) or <b>f-&theta;</b> (an ideal scan lens); choose which in the drop-down. It needs a
-    field off the axis.
-  </li>
-
-  <li>
-    It is measured against the magnification, or focal length, near the axis. Tick <b>Spot
-    centroid</b> to locate image points by the middle of their spots rather than by their chief
-    rays.
-  </li>
-</ul>
-
-<h2 id="vignetting">Vignetting and relative illumination</h2>
-
-<p>The <b>Vignetting</b> tab shows, against field angle:</p>
-
-<ul>
-  <li>the share of the selected field&rsquo;s light that is <b>transmitted</b>;</li>
-
-  <li>what is <b>lost</b> at each lens rim or aperture that cuts any off;</li>
-
-  <li>
-    the <b>relative illumination</b>: how bright the image of an evenly bright scene is, compared
-    with on the axis, with the aperture filled (the chosen stop, or else the front of the first
-    lens). There is none for a collimated output or a converging or diverging beam.
-  </li>
-</ul>
-
-<p>Hover over the plot for the assumptions. Losses in the glass are not included.</p>
 
 <figure class="small">
   <a href="img/vignetting.png" title="Open full size"><img src="img/vignetting.png" alt="Transmitted light and relative illumination falling with field angle, and the share lost at the second lens rising"></a>
   <figcaption>A small second lens cuts off beams at more than about 3.6&deg;.</figcaption>
 </figure>
 
-<h2 id="back-aperture">Back aperture</h2>
+<h3 id="back-aperture">Back aperture</h3>
 
 <p>
-  Right-click a lens or aperture and tick <a href="tour.html#back-aperture">Back aperture</a>. The
-  tab then has two views:
+  First mark a <a href="tour.html#back-aperture">back aperture</a>. <b>Footprint</b> shows each beam
+  on it and the share inside. <b>Beam centre</b> shows how far the beam moves as it is scanned: a
+  flat line at zero means the scanner is imaged onto it. <b>Power</b> shows the share that gets
+  through.
 </p>
 
-<ul>
-  <li>
-    <b>Footprint</b>: each field&rsquo;s beam on that element, with the share that falls inside its
-    clear aperture.
-  </li>
-
-  <li>
-    <b>Beam centre</b>: where the middle of the beam is as the selected field is scanned. A flat
-    line on zero means the scan mirror is imaged onto this plane.
-  </li>
-</ul>
-
 <figure>
-  <a href="img/scan-system.png" title="Open full size"><img src="img/scan-system.png" alt="The 4f scan system example, with a collimated output, the vignetting plot and the beams on the back aperture"></a>
+  <a href="img/scan-system.png" title="Open full size"><img src="img/scan-system.png" alt="The 4f scan system example, with a collimated output and the beams on the back aperture"></a>
   <figcaption>
-    The 4f scan system example. The three scanned beams coincide on the back aperture, and the
-    status bar describes the collimated output.
+    The 4f scan system example: the scanned beams coincide on the back aperture.
   </figcaption>
 </figure>
 
-<p>
-  For beams at several angles that leave collimated, the web report adds a section, <b>Where the
-  beams cross</b>: how far the beam moves against scan angle, and how far each plane is from where
-  an ideal 4f relay would have it.
-</p>
+<h2 id="wavefront">Wavefront</h2>
 
-<h2 id="colour">Colour</h2>
-
-<p>
-  The <b>Colour</b> tab takes the selected field at every wavelength of the design, each with equal
-  power, so it has most to show when your fields differ in wavelength.
-</p>
+<figure id="contrast">
+  <a href="img/wavefront.png" title="Open full size"><img src="img/wavefront.png" alt="The Wavefront group for a single lens: OPD fan at three wavelengths, point spread function and MTF"></a>
+  <figcaption>A plano-convex lens: OPD fan at three wavelengths, PSF and MTF.</figcaption>
+</figure>
 
 <ul>
+  <li><b>OPD fan</b> and <b>Wavefront map</b>: the wavefront error across the pupil.</li>
+
+  <li><b>Zernike</b>: the same error as named aberrations.</li>
+
   <li>
-    <b>Spot</b>: all wavelengths together, with the combined RMS radius and the <b>lateral
-    colour</b>.
+    <b>PSF</b>: the image of a point, with diffraction, on a linear or log scale. The dashed circle
+    is the Airy radius. A <b>Strehl ratio</b> of 0.8 or more counts as diffraction limited.
   </li>
 
-  <li><b>MTF</b>: the polychromatic MTF, with the diffraction limit.</li>
-
-  <li><b>Focus shift</b>: the best focus against wavelength.</li>
+  <li><b>MTF</b>: contrast against spatial frequency, with the diffraction limit.</li>
 </ul>
 
-<figure>
-  <a href="img/colour-and-focus.png" title="Open full size"><img src="img/colour-and-focus.png" alt="Rays at focus for three wavelengths, the footprint and field of view, and the combined spot at all wavelengths"></a>
-  <figcaption>
-    The same singlet: rays at focus, footprint, and the spot at all wavelengths.
-  </figcaption>
-</figure>
+<p>These describe the plane as it stands, so focus first.</p>
+
+<h3 id="light-sheet">Light sheet</h3>
+
+<p>
+  At the line focus of a <a href="tour.html#cylinders">cylindrical lens</a>, the PSF plot shows the
+  light sheet instead: its thickness, and how far it stays thin. Zernike, Star test, Eyepiece, the
+  Seidel coefficients, teaching overlays and image simulation do not work with cylinders.
+</p>
+
+<h2 id="telescope-plots">Telescopes</h2>
+
+<p>These appear with a <a href="tour.html#telescopes">telescope</a> on the bench:</p>
+
+<ul>
+  <li><b>Star test</b>: a star inside, at and outside focus.</li>
+
+  <li><b>Stars</b>: stars across the field, enlarged, showing coma, vignetting and colour.</li>
+
+  <li>
+    <b>Eyepiece</b>: a double star, or Jupiter as it is now, as the eye sees it. Set the seeing
+    (Pickering scale) and zoom, and press <b>Animate</b> (under <b>Options</b> if the plot is
+    narrow).
+  </li>
+</ul>
 
 <h2 id="report-only">In the report only</h2>
 
-<p>
-  The <a href="files.html#report">web report</a> also has a <b>wavefront map</b> and <b>OPD fan</b>,
-  the <b>encircled energy</b>, the <b>angle of incidence</b> on the image, and the <b>Seidel
-  coefficients</b>: the sums S1 to S5 and the colour terms in mm, as Zemax gives them, or as W040 to
-  W311 in waves. The Seidel card is not available with a black box in the design. To see what each
-  Seidel term does, try the <a href="seidel-lens.html">lens with Seidel aberrations</a>.
-</p>
+<ul>
+  <li>
+    <b>Seidel coefficients</b>: S1 to S5 and the colour terms, or W040 to W311 in waves. Not with
+    black boxes or cylinders. To see what each does, try the <a href="seidel-lens.html">lens with
+    Seidel aberrations</a>.
+  </li>
+
+  <li><b>Encircled energy</b>, <b>angle of incidence</b> and <b>grid distortion</b>.</li>
+
+  <li id="colour">
+    <b>Colour</b>: the spot and MTF at all wavelengths together, the lateral colour, and best focus
+    against wavelength.
+  </li>
+</ul>
 
 <h2 id="f-number">f-number</h2>
 
 <p>
-  The status bar shows the f-number: the focal length divided by the width of the beam that gets
-  through every lens, for the selected field. It is not shown for a finite object or an afocal
-  system. When a lens rim, aperture or fold mirror clips the beam, the status bar adds e.g.
-  &ldquo;(beam clipped to 10.8&nbsp;mm)&rdquo;. The report shows the same value.
+  <b>Ratio</b> in the status bar is the focal length divided by the width of the beam that gets
+  through.
 </p>
 
 <div class="note warn">
   <p>
-    <b>This can differ from the f-number in Zemax.</b> RayCrafter&rsquo;s f-number follows the light
-    that gets through, so it grows when a lens rim, aperture or fold mirror clips the beam (a
-    clipped beam counts as the round beam of the same area). Where nothing clips the beam it is the
-    same as Zemax&rsquo;s image-space and working F/#. Where a rim clips it, it differs: Zemax takes
-    the whole beam and ignores apertures, unless <i>Float By Stop Size</i> is on, when it sizes the
-    beam by the stop, which need not be what gets through. For an example, see the
-    <a href="https://raycrafter.org/evaluation/designs/from_raycrafter/clipped_negative_lens/HTML_summary/index.html"><code>clipped_negative_lens</code></a>
-    page of the evaluation.
+    <b>This can differ from Zemax.</b> When a rim clips the beam, RayCrafter&rsquo;s f-number grows;
+    Zemax&rsquo;s usually ignores apertures.
+    <a href="https://raycrafter.org/evaluation/designs/from_raycrafter/clipped_negative_lens/HTML_summary/index.html">An
+    example</a>.
   </p>
 </div>
 
 <h2 id="collimated">Collimated output</h2>
 
 <p>
-  When the selected field leaves the last lens collimated (an RMS divergence below 1&nbsp;mrad),
-  spots and other image-plane results say little. The status bar then shows, in their place:
-</p>
-
-<ul>
-  <li>the <b>divergence</b>, with the diffraction angle as the limit;</li>
-  <li>the beam&rsquo;s <b>diameter</b>, and its ratio to the input diameter;</li>
-  <li>the <b>angular magnification</b>.</li>
-</ul>
-
-<p>
-  <a href="tour.html#focus">Autofocus</a> treats such an output differently, and a
-  <a href="tour.html#optimise-gap">gap can be found</a> that collimates the light.
+  When the light leaves collimated (RMS divergence below 1&nbsp;mrad), the status bar shows its
+  <b>divergence</b>, <b>diameter</b> and <b>angular magnification</b> instead of a spot size. To
+  collimate a design, <a href="tour.html#optimise-gap">let RayCrafter find the gap</a>.
 </p>
 
 <h2 id="light-delivered">Light delivered</h2>
 
 <p>
-  With object points, the status bar shows <b>Light delivered</b>: of the light the objective
-  collects from the object field (sampled evenly across it), the share that reaches the detector, or
-  the image plane if there is none. The objective is everything up to the
-  <a href="tour.html#back-aperture">back aperture</a>, else the first element. Hover for where the
-  rest is lost. The report and the comparison of designs show it too.
-</p>
-
-<p>
-  For light scattered in tissue on its way to the objective, give the design a
-  <a href="tissue-phantom.html">tissue phantom</a>.
-</p>
-
-<p>
-  With a <a href="light-guide.html">light guide</a> as the light, the object is the guide&rsquo;s
-  core and Light delivered is the share of the light the first lens collects from it that reaches
-  the detector. <a href="light-guide.html#delivered">The light guide page</a> says how to find
-  the share of all the guide&rsquo;s light.
+  With object points or a light guide, the status bar shows <b>Light
+  delivered</b>: of the light the objective collects, the share that reaches the detector (or the
+  image plane). Click it to see where the rest is lost. The objective is everything up to the
+  <a href="tour.html#back-aperture">back aperture</a>, or else the first element. For
+  scattered light, see the <a href="tissue-phantom.html">tissue phantom</a>.
 </p>
 
 <h2 id="glass">Glass, coatings and pulse dispersion</h2>
 
 <p>
-  With at least one lens of real glass, the <b>Glass/coatings</b> button at the right of the status
-  bar gives the transmission of the lenses&rsquo; glass and coatings and the <b>group delay
-  dispersion</b> (GDD) of their glass, along the central ray of the selected field. Press it for the
-  numbers of each lens, and for how long a short pulse of the duration you type becomes. A black box
-  has no glass to report, but the Cousa has a measured transmission.
+  Click <b>Glass/coatings</b> in the status bar for each lens&rsquo;s transmission and <b>group delay
+  dispersion</b> (GDD), and for what they do to a short pulse.
 </p>
 
 <figure class="small">
@@ -432,66 +335,40 @@
 
 <ul>
   <li>
-    A coated surface is assumed to reflect the limit its vendor publishes for that coating, within
-    the coating&rsquo;s range, at normal incidence. Outside the range it is treated as uncoated.
+    Each coating is taken to reflect as much as its vendor&rsquo;s published limit. Outside its
+    range, the surface counts as uncoated.
   </li>
 
-  <li>
-    GDD counts the lenses on the bench only: not coatings, air, other parts or third-order
-    dispersion. Paraxial lenses contain no glass.
-  </li>
-
-  <li>The web report lists every surface and glass, and plots both against wavelength.</li>
+  <li>GDD counts glass on the bench only: no coatings, air or third-order dispersion.</li>
 </ul>
 
 <h2 id="image-simulation">Image simulation</h2>
 
 <p>
-  <b>View &rarr; Image simulation</b> shows a picture beside the design&rsquo;s image of it on the
-  current image plane, with blur, distortion, colour fringes and shading all at once.
+  <b>View &rarr; Image simulation</b> shows a picture as the design images it, with blur, distortion,
+  colour fringes and shading. Choose a picture or load your own, set its width, and press
+  <b>Render</b>. Press it again after changing the design.
 </p>
-
-<ol class="steps">
-  <li>Keep the <b>Chessboard</b>, or <b>Load picture</b>.</li>
-
-  <li>
-    Set the <b>Width</b> (degrees for beams, mm for a finite object). <i>Automatic</i> puts the
-    picture&rsquo;s corners at the farthest field.
-  </li>
-
-  <li>
-    Choose the <b>Light</b> and the number of pixels, and press <b>Render</b>. It takes a few
-    seconds; <b>Stop</b> ends it.
-  </li>
-</ol>
 
 <figure>
   <a href="img/image-simulation.png" title="Open full size"><img src="img/image-simulation.png" alt="A chessboard and its image through a single lens, with colour fringes and blur"></a>
   <figcaption>A chessboard through a plano-convex lens, in white light.</figcaption>
 </figure>
 
-<p>
-  The simulation is <b>geometric</b>: it has no diffraction, so a very good system looks perfect,
-  and losses in the glass are not included. A collimated output makes no image. The picture does not
-  update by itself: press <b>Render</b> again after changing the design.
-</p>
+<p>It has no diffraction, so a very good system looks perfect.</p>
 
 <h2 id="tolerancing">Tolerance analysis</h2>
 
 <p>
-  <b>Analyse &rarr; Tolerance analysis&hellip;</b> asks how well a real build will turn out, with
-  every lens a little decentred, tilted and out of place, and each lens&rsquo;s own manufacturing
-  tolerances from its vendor. Set the mounting tolerances (the defaults suit Thorlabs lens tubes),
-  whether a gap is adjusted after assembly, and the number of simulated builds, then press
-  <b>Run</b>. The report opens in your browser and fills in as the builds come: which tolerances
-  matter most, how tightly each must be held, and how good the builds are. It is saved beside the
-  design file; <b>Analyse &rarr; Saved tolerance reports</b> opens it again.
+  <b>Analyse &rarr; Tolerance analysis</b> asks how good a real build will be, with every lens a
+  little off. Set the mounting tolerances (the defaults are
+  estimates for Thorlabs lens tubes) and press
+  <b>Run</b>. A report opens in your browser: which tolerances matter most, how tight each must be,
+  and how good the simulated builds are. It is saved beside the design file; <b>Analyse &rarr; Saved
+  tolerance reports</b> opens it again. Save the design first, or the report is only temporary.
 </p>
 
-<p>
-  Tolerancing has not been compared with Zemax, and the default tolerances are not yet based on
-  measured parts.
-</p>
+<p>Tolerancing has not been compared with Zemax.</p>
 </main>
 </div>
 

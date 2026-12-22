@@ -20,12 +20,15 @@
     <div class="sub">
       <a href="tour.html#window">The window</a>
       <a href="tour.html#tools">Tools and focus</a>
-      <a href="tour.html#lenses">Lenses and black boxes</a>
+      <a href="tour.html#lenses">Lenses</a>
       <a href="tour.html#other-elements">Windows, media and mirrors</a>
+      <a href="tour.html#scanners">Scanners</a>
+      <a href="tour.html#cubes">Cage cubes</a>
+      <a href="tour.html#telescopes">Telescopes</a>
       <a href="tour.html#gaps">Gaps and locks</a>
-      <a href="tour.html#assemblies">Assemblies and user parts</a>
+      <a href="tour.html#assemblies">Assemblies and saved parts</a>
       <a href="tour.html#apertures">Apertures, stop and detector</a>
-      <a href="tour.html#beams">Fields and the source plane</a>
+      <a href="tour.html#beams">Light and the source plane</a>
       <a href="tour.html#evaluation-plane">Evaluation plane</a>
       <a href="tour.html#beginner">Teaching</a>
       <a href="tour.html#views">Designs and views</a>
@@ -44,142 +47,80 @@
 <h2 style="margin-top:10px">Light guide (fibre end)</h2>
 
 <p class="lead">
-  Light often comes from the end of an optical fibre, a fibre bundle or a liquid light guide. A
-  light guide is not a point: it is a disc of light, the <b>core</b>, and every point of the core
-  sends light out in a cone set by the guide&rsquo;s numerical aperture (NA). Give a design a
-  <b>light guide</b> and lenses image the core as a disc, so you can choose lenses and a detector
-  that take the light of the whole core.
+  The end of an optical fibre, fibre bundle or liquid light guide is a disc of light, the
+  <b>core</b>. Every point of it sends out a cone set by the guide&rsquo;s NA. Use a light guide to
+  choose lenses and a detector that take the light of the whole core.
 </p>
 
 <figure>
   <a href="img/light-guide.png" title="Open full size"><img src="img/light-guide.png" alt="The Relay imaging an optical fibre example: two lenses imaging a fibre end, the image of its core in the spot diagram and the light guide controls at the bottom right"></a>
   <figcaption>
-    The Relay imaging an optical fibre example: a 0.2&nbsp;mm core with NA 0.22 imaged 1:1 by two
-    lenses. The spot diagram shows the image of the core. Bottom right: the light guide&rsquo;s
-    controls.
+    The Relay imaging an optical fibre example. The spot diagram shows the image of the core.
   </figcaption>
 </figure>
 
-<p>
-  A guide is a light of its own, like <a href="tour.html#fields">beams or object points</a>. It is
-  not a diverging beam: a beam comes from a single point, and would be imaged as a point.
-</p>
-
-<h2 id="window">In the window</h2>
+<h2 id="window">Set it up</h2>
 
 <p>
-  Choose <b>Fields</b> to show the field panel, and set <b>Light</b> to <b>Light guide (fibre
-  end)</b>. The panel then shows the guide instead of a list of fields:
+  Open the <a href="tour.html#fields">light editor</a> (<kbd>R</kbd>) and set <b>Light</b> to
+  <b>Light guide (fibre end)</b>.
 </p>
+
+<figure class="small">
+  <a href="img/light-guide-panel.png" title="Open full size"><img src="img/light-guide-panel.png" alt="The light editor for a light guide: wavelengths, core diameter, NA, a drawing of the cone, profile, cones or beams, and fill"></a>
+</figure>
 
 <ul>
+  <li><b>Core &#8960;</b> and <b>NA</b>: from the fibre&rsquo;s datasheet.</li>
+
+  <li><b>&lambda;</b>: one wavelength or several.</li>
+
   <li>
-    <b>Core diameter</b> and <b>NA</b>. A new guide has a 0.2&nbsp;mm core and an NA of 0.22. The
-    sliders go to 10&nbsp;mm and 0.8; type a value for a core from 0.001 to 50&nbsp;mm or an NA up
-    to 0.95. The NA must be less than the refractive index of the medium at the source plane (the
-    cone is then NA / n in that medium). A drawing of the fibre&rsquo;s end shows the cone&rsquo;s
-    half-angle.
+    <b>Gaussian</b> or <b>Uniform</b>: whether the cone fades towards its edge. For a Gaussian,
+    <b>fill</b> sets where it falls to 1/e<sup>2</sup> (1 is the cone&rsquo;s edge).
   </li>
 
   <li>
-    <b>Wavelengths</b>, in a list in the place of the fields. <b>λ</b> sets them, as it does for
-    fields: one or several.
-  </li>
-
-  <li>
-    <b>Profile</b>: <i>Gaussian</i> (the default) or <i>Uniform</i>. A Gaussian cone is brightest
-    along the axis and falls off towards the edge of the cone, where the <b>fill</b> factor puts
-    the 1/e<sup>2</sup> radius: 1 is the cone&rsquo;s edge, as for a
-    <a href="tour.html#fields">Gaussian beam</a>. A uniform one is as bright at the edge as on the
-    axis.
+    <b>Cones</b> or <b>Beams</b>: how the rays are drawn. Cones come to a focus where the core is
+    imaged. Beams cross the whole core and focus at the other set of planes; see the Paraxial Kohler
+    illumination example.
   </li>
 </ul>
 
-<p>
-  Choosing a guide puts the source plane (now labelled <b>light guide</b>) in front of the first
-  lens, switches the scan mirror and <b>Fields fill the stop</b> off, and makes the profile Gaussian.
-  The guide is round and centred on the axis. Its cone is about the axis, as a fibre&rsquo;s face
-  sends it.
-</p>
-
-<p>
-  Choose <b>Beams</b> or <b>Object points</b> again to switch the guide off. The light you had
-  before comes back as it was: its fields, profile, scan mirror and source plane. Choosing the
-  guide again brings back its core and NA.
-</p>
+<p>The guide is round and centred on the axis. Choosing another light brings back what you had before.</p>
 
 <h2 id="analyses">What the analyses show</h2>
 
-<p>
-  The <b>spot diagram</b> is the <b>image of the whole core</b>: rays from points spread over it, in
-  their places on the image plane. The status bar says <b>core image RMS</b> for its RMS radius,
-  and has no image height or Airy radius, which belong to a single point. While you drag
-  something the spot diagram shows only the core&rsquo;s centre and rim; it fills in when you let
-  go. The <b>Detector</b> tab (see <a href="analyses.html">the analysis plots</a>) shows where the core&rsquo;s light lands
-  and how much of it the detector takes. The side view draws the cone of the core&rsquo;s centre
-  and of its rim above and below the axis.
-</p>
-
-<p>
-  The analyses of <b>one field</b> (MTF, PSF, ray fans, aberrations, field curvature, vignetting
-  and the others that follow a single point) do not apply to an extended source. Their tabs are
-  greyed out and say why, and the <a href="files.html#report">web report</a> leaves them out and
-  says so.
-</p>
-
-<h2 id="delivered">Light delivered</h2>
-
-<p>
-  <a href="analyses.html#light-delivered">Light delivered</a> samples the core evenly by area and
-  the cone of each point by its profile, so it counts the whole guide. The first lens (or
-  everything up to a marked <a href="tour.html#back-aperture">back aperture</a>) is the
-  objective, and two numbers follow:
-</p>
-
 <ul>
-  <li>
-    <b>Light delivered</b>, in the status bar and the report&rsquo;s tile: of the light the
-    objective collects from the guide, the share that reaches the detector (or the image plane, if
-    there is no detector), after glass and coating losses where they are known. Hover over it for
-    where the rest is lost, for example <i>beside the detector</i>.
-  </li>
+  <li><b>Spot</b>: the image of the whole core, with its RMS radius in the status bar.</li>
+
+  <li><b>Detector</b>: where the core&rsquo;s light lands.</li>
 
   <li>
-    <b>Collected</b> (<code>collected_of_all</code> in scripts): of <i>all</i> the light the guide
-    emits, the share the objective collects. A lens too small or too far away for the guide&rsquo;s
-    NA leaves some of the cone uncollected. The status bar does not show it.
+    Plots that follow a single point (MTF, PSF, ray fan, aberrations and so on) are greyed out.
   </li>
 </ul>
 
-<p>
-  The share of all the guide&rsquo;s light that reaches the detector is their product. To choose
-  lenses and a detector, look at the two in turn: Collected tells you whether the first lens takes
-  the whole cone (a lens with a larger diameter or a shorter focal length, or one nearer the
-  fibre, takes more); Light delivered tells you what the rest of the design does with it. When
-  the lenses make an image of the core with magnification M, the image is M times the core across
-  and its cone is M times narrower, so a detector smaller than the image loses the light that falls
-  beside it.
-</p>
+<h2 id="delivered">Light delivered</h2>
+
+<p>Two numbers say how much of the guide&rsquo;s light you use. Multiply them for the total.</p>
+
+<ul>
+  <li>
+    <b>Collected</b>: the share of the guide&rsquo;s light that the first lens takes. Too low? Use a
+    wider or shorter lens, or move it closer. Only scripts and agents report it.
+  </li>
+
+  <li>
+    <b><a href="analyses.html#light-delivered">Light delivered</a></b>, in the status bar: the share
+    of <i>that</i> which reaches the detector. Click it for where the rest is lost.
+  </li>
+</ul>
 
 <h2 id="scripts">Scripts and agents</h2>
 
 <p>
-  <code>set_light_guide(diameter_mm=&hellip;, numerical_aperture=&hellip;)</code> puts a guide on
-  the bench or changes the one there; what you leave out keeps its value (a new guide is 0.2&nbsp;mm
-  with NA 0.22). <code>set_light_guide(enabled=False)</code> switches it off and puts back the light it
-  replaced. <code>light_guide</code> gives its settings, or <code>None</code>. The fields are then the
-  guide&rsquo;s own points, at the core&rsquo;s centre and rim at each wavelength: you cannot set
-  their heights or NA, or add or remove them (<code>set_field_wavelengths</code> adds wavelengths).
-  <code>set_beam_profile</code> sets the profile as for beams. A diameter outside 0.001 to 50&nbsp;mm,
-  or an NA that is not less than the index at the source plane, raises a
-  <code>ValueError</code> and changes nothing.
-</p>
-
-<p>
-  An example: a 5&nbsp;mm core with NA 0.59 imaged 1:1 on a 4&nbsp;mm detector by two Thorlabs
-  ACL5040U aspheric condensers, the first turned round so that its flat side faces the fibre.
-  <code>put_source_on_focus()</code> places the fibre end at the first lens&rsquo;s front focal point,
-  so that the light between the lenses is collimated.
+  A 5&nbsp;mm core with NA 0.59, imaged 1:1 onto a 4&nbsp;mm detector by two aspheric condensers:
 </p>
 
 <pre class="python"><code>from raycrafter import Bench
@@ -205,49 +146,21 @@ Light delivered 0.583 (without glass losses 0.637)
 Uniform: 0.585</code></pre>
 
 <p>
-  Both lenses take the whole cone, so Collected is 1. The image of the core is 5&nbsp;mm across,
-  so the 4&nbsp;mm detector takes (4/5)<sup>2</sup> = 0.64 of the light, as the 0.637 says; the
-  rest of the shortfall of Light delivered is the lenses&rsquo; glass. The sampling&rsquo;s standard
-  error is about 0.003. (The numbers are those of RayCrafter&rsquo;s development version, which has
-  the light guide.)
+  The image of the core is 5&nbsp;mm across, so the detector takes about (4/5)<sup>2</sup> = 0.64 of
+  the light; glass accounts for the rest of the loss. <code>set_light_guide(enabled=False)</code>
+  switches the guide off. <a href="agents.html">AI agents</a> have a <code>set_light_guide</code>
+  tool with the same settings.
 </p>
 
+<h2 id="checked">Accuracy</h2>
+
 <p>
-  <a href="agents.html">AI agents</a> use the <code>set_light_guide</code> tool, with the same
-  arguments and <code>enabled</code> false to switch it off. The design it returns has a
-  <code>light_guide</code> entry with the core diameter and NA. <code>get_light_delivered</code> gives
-  the numbers above. Project files keep the light guide.
+  Light delivered agrees with Zemax OpticStudio to within 0.03 percentage points on four fibre
+  designs (<a href="https://raycrafter.org/evaluation/designs/from_raycrafter/light_guide_5mm_NA059_two_condensers/HTML_summary/index.html">an example</a>).
 </p>
 
-<h2 id="simplifications">What it simplifies</h2>
-
-<ul>
-  <li>
-    The drawn rays and the image analyses (the spot diagram, the detector&rsquo;s light) spread each
-    point&rsquo;s light evenly across the plane of the first lens&rsquo;s pupil, as they do for any
-    object point. Light delivered instead takes the light as even in radiance within the NA. The two
-    differ by a factor cos<sup>4</sup>&theta;, which is 2% at the cone&rsquo;s edge for NA 0.22 and
-    15% for NA 0.39, and more for a wide liquid light guide.
-  </li>
-
-  <li>The guide is round, and centred on the axis.</li>
-</ul>
-
-<h2 id="checked">Checking it</h2>
-
-<p>
-  RayCrafter&rsquo;s throughput for a light guide is checked against Zemax OpticStudio in the
-  &ldquo;Light guide throughput&rdquo; section of the
-  <a href="https://raycrafter.org/evaluation/designs/from_raycrafter/">comparison with Zemax</a>.
-  Four fibres of NA 0.59 (5&nbsp;mm and 3&nbsp;mm cores) go onto a 4&nbsp;mm detector through two
-  or three aspheric condensers, one design with the lenses the wrong way round. Zemax traces
-  262,144 rays from the fibre through each design. Light delivered agrees with its count to within
-  0.03 percentage points, and not one ray ends differently in the two programs
-  (<a href="https://raycrafter.org/evaluation/designs/from_raycrafter/light_guide_5mm_NA059_two_condensers/HTML_summary/index.html">an example</a>).
-</p>
-
-<p>
-  The light guide is in the development version of RayCrafter and not yet in a release.
+<p id="simplifications">
+  At high NA the Spot and Detector plots are only approximate; trust Light delivered.
 </p>
 </main>
 </div>

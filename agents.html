@@ -20,12 +20,15 @@
     <div class="sub">
       <a href="tour.html#window">The window</a>
       <a href="tour.html#tools">Tools and focus</a>
-      <a href="tour.html#lenses">Lenses and black boxes</a>
+      <a href="tour.html#lenses">Lenses</a>
       <a href="tour.html#other-elements">Windows, media and mirrors</a>
+      <a href="tour.html#scanners">Scanners</a>
+      <a href="tour.html#cubes">Cage cubes</a>
+      <a href="tour.html#telescopes">Telescopes</a>
       <a href="tour.html#gaps">Gaps and locks</a>
-      <a href="tour.html#assemblies">Assemblies and user parts</a>
+      <a href="tour.html#assemblies">Assemblies and saved parts</a>
       <a href="tour.html#apertures">Apertures, stop and detector</a>
-      <a href="tour.html#beams">Fields and the source plane</a>
+      <a href="tour.html#beams">Light and the source plane</a>
       <a href="tour.html#evaluation-plane">Evaluation plane</a>
       <a href="tour.html#beginner">Teaching</a>
       <a href="tour.html#views">Designs and views</a>
@@ -44,45 +47,47 @@
 <h2 style="margin-top:10px">AI agents</h2>
 
 <p class="lead">
-  RayCrafter includes an <a href="https://modelcontextprotocol.io">MCP</a> server, so an AI agent
-  such as Claude can search for lenses, build and edit a design, and read back the optics.
+  RayCrafter includes an <a href="https://modelcontextprotocol.io">MCP</a> server, so an AI agent such
+  as Claude or Codex can search for lenses, build and edit a design, and read back the optics.
 </p>
 
 <h2 id="how">How it works</h2>
 
 <ul>
   <li>
-    <b>With a RayCrafter window open</b>, the agent controls that window. You watch its changes
-    happen, you can move lenses yourself and ask the agent about the result, and you can undo its
-    edits (but not its starting or opening of another design). The status bar shows <i>AI agent link
-    on</i> and names each action.
+    <b>With a RayCrafter window open</b>, the agent works in that window. You see each change, can
+    edit alongside it, and can undo its edits.
   </li>
 
-  <li><b>With no window open</b>, the agent works on a design of its own, with no picture.</li>
-
-  <li>Every result says which of the two it came from.</li>
+  <li><b>With no window open</b>, it works on a design of its own, with no picture.</li>
 </ul>
 
-<h2 id="install">1. Connect RayCrafter to Claude</h2>
+<h2 id="install">1. Connect</h2>
 
 <p>
-  The MCP server comes with <a href="install.html">RayCrafter</a>; there is nothing more to install.
-  In RayCrafter, choose <b>Help → Connect to Claude…</b>. A page opens with the exact lines for your
-  install: click <b>Connect to Claude desktop</b> or <b>Connect to Claude Code</b>, copy the lines
-  and paste them where it says. If you later move or reinstall RayCrafter and Claude stops finding
-  it, open the page again: it shows the new lines and says if the old ones point at nothing.
+  The server comes with <a href="install.html">RayCrafter</a>. The Help menu opens a page with the
+  exact line to paste into a terminal for your install:
 </p>
 
+<ul>
+  <li><b>Help &rarr; Connect to Claude</b>: Claude desktop and Claude Code.</li>
+
+  <li>
+    <b>Help &rarr; Connect to Codex</b>: the Codex command line, its IDE extension and the ChatGPT
+    desktop app.
+  </li>
+</ul>
+
+<p>If the agent stops finding RayCrafter, open the page again.</p>
+
 <p>
-  For other MCP clients, the server is the command <code>raycrafter-mcp</code> (give its full path,
-  which <code>where raycrafter-mcp</code> on Windows or <code>which raycrafter-mcp</code> elsewhere
-  shows). If you installed nothing and use <code>uvx</code>, run <code>uvx --from raycrafter
-  raycrafter-mcp</code>.
+  For any other MCP client, the server is the command <code>raycrafter-mcp</code>. Without an
+  install, use <code>uvx --from raycrafter raycrafter-mcp</code>.
 </p>
 
 <h2 id="use">2. Ask for something</h2>
 
-<p>Start RayCrafter, then ask in plain words, for example:</p>
+<p>Start RayCrafter, then ask in plain words:</p>
 
 <ul>
   <li>
@@ -91,28 +96,21 @@
 
   <li>&ldquo;Which way round should this plano-convex lens go?&rdquo;</li>
 
-  <li>&ldquo;I have moved the second lens. What happened to the spot size?&rdquo;</li>
-
   <li>&ldquo;Replace these paraxial lenses with real ones and tell me what got worse.&rdquo;</li>
 
-  <li>&ldquo;How much of the light lands on a 3&nbsp;mm detector?&rdquo;</li>
+  <li>&ldquo;Add a GVS002 galvo pair and a scan lens, and scan it &plusmn;5&deg;.&rdquo;</li>
 
   <li>
     &ldquo;Keep this as one design, try a better scan lens as another, and compare them.&rdquo;
   </li>
 
   <li>&ldquo;How long will a 100&nbsp;fs pulse at 920&nbsp;nm be after these lenses?&rdquo;</li>
-
-  <li>
-    &ldquo;Give this ideal lens one wave of coma and tell me what happens to the spot at
-    5&deg;.&rdquo;
-  </li>
 </ul>
 
 <div class="note warn">
   <p>
-    <b>Check what it tells you.</b> Agents make mistakes, and RayCrafter is pre-alpha. Save your
-    work first.
+    <b>Check what it tells you.</b> Agents make mistakes, and RayCrafter is pre-alpha. Save your work
+    first.
   </p>
 </div>
 
@@ -123,80 +121,66 @@
     <tr>
       <td>Look</td>
       <td>
-        Read the design, search the catalogue, and read any of the
-        <a href="analyses.html">analyses</a>: spot sizes, focal lengths, collimation, glass and
-        dispersion, light delivered, wavefront, PSF, Seidel coefficients, colour, vignetting, field
-        of view, footprints and image simulation; find focal points and foci; see any plot as a
-        picture
+        Read the design, search the catalogue, read any of the <a href="analyses.html">analyses</a>
+        and see any plot as a picture
       </td>
     </tr>
     <tr>
       <td>Elements</td>
       <td>
-        Add, insert, move, flip, name, delete and replace lenses (black boxes too), windows, fold
-        mirrors and apertures; give a paraxial lens <a href="seidel-lens.html">Seidel
-        aberrations</a>; put an element exactly on a focal point or focus
+        Add, move, flip, name, replace and delete lenses, windows, apertures, obstructions, mirrors,
+        scanners and objectives; design singlets and curved mirrors; insert lenses from a file
       </td>
+    </tr>
+    <tr>
+      <td>Instruments</td>
+      <td>Build and change telescopes, cage cubes and 4f relays</td>
     </tr>
     <tr>
       <td>Gaps</td>
-      <td>
-        Set and lock gaps and the source plane; fill a gap with a medium; optimise a gap to
-        collimate or focus
-      </td>
+      <td>Set, lock and fill gaps; optimise one to collimate or focus</td>
     </tr>
     <tr>
       <td>Assemblies</td>
-      <td>
-        Make, split, flip and name assemblies and Plossl pairs; save, rename, delete and insert user
-        parts
-      </td>
+      <td>Make, split, flip and name assemblies and Plossl pairs; save and insert parts</td>
     </tr>
     <tr>
       <td>Light and focus</td>
       <td>
-        Add, change and remove fields; beams, object points or a light guide; beam profile and scan mirror; colours
-        and rays per field; autofocus; move or curve the image plane; set the evaluation plane
+        Set beams, object points, a <a href="light-guide.html">light guide</a> or a
+        <a href="tissue-phantom.html">tissue phantom</a>; scan; focus; move the image and evaluation
+        planes
       </td>
     </tr>
     <tr>
       <td>Stop and detector</td>
-      <td>
-        Choose the aperture stop and fill it; mark a back aperture; add, size and remove the
-        detector
-      </td>
+      <td>Choose and fill the aperture stop, mark a back aperture, set the detector</td>
     </tr>
     <tr>
       <td>Tolerancing</td>
-      <td>Set tolerances, run a tolerance analysis in the background and write its report</td>
+      <td>Set tolerances, run an analysis and write its report</td>
     </tr>
     <tr>
-      <td>Named designs</td>
-      <td>Keep, choose, rename, remove and compare variants of a design</td>
-    </tr>
-    <tr>
-      <td>Files</td>
+      <td>Designs and files</td>
       <td>
-        New design (also from an example), save and open projects, import, re-import and export
-        Zemax files, export STEP files
+        Keep and compare named designs; start, save and open projects; import and export Zemax files;
+        export STEP files
       </td>
     </tr>
   </table>
 </div>
 
 <p>
-  Agents cannot open the web report. Agents cannot undo. They can read and write design files
-  anywhere your user account can. Starting, opening or importing a design is refused while there are
-  unsaved changes, unless the agent says to discard them.
+  Agents cannot open the web report or undo. They can read and write design files anywhere your user
+  account can. They cannot replace a design with unsaved changes unless they say to discard them.
 </p>
 
 <h2 id="privacy">The link to the window</h2>
 
 <p>
-  The window listens only on your own computer. So that the server can find it, it writes a file in
-  <code>~/.raycrafter</code>, readable only by you, holding the port and a random token. The
-  <a href="python-api.html#window">Python API</a> uses the same link. To turn it off, start
-  RayCrafter with:
+  The window listens only on your own computer, and only programs run by you can find it. The
+  <a href="python-api.html#window">Python API</a> uses the same link. To turn it off, start RayCrafter
+  with:
 </p>
 
 <pre><code>raycrafter --no-agent-link</code></pre>

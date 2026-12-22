@@ -3,7 +3,7 @@
 Run from the RayCrafter repository so that its environment is used:
 
     cd path/to/raycrafter
-    QT_QPA_PLATFORM=offscreen uv run python path/to/raycrafter-docs/scripts/make_screenshots.py \
+    QT_SCALE_FACTOR=2 QT_QPA_PLATFORM=offscreen uv run python path/to/raycrafter-docs/scripts/make_screenshots.py \
         path/to/raycrafter-docs/img [NAME ...]
 
 NAME picks some of the pictures (``PICTURES``, e.g. ``seidel``); with none, all are made.
@@ -20,11 +20,17 @@ with a headless browser, for example:
 
 import sys
 import tempfile
+import time
 from pathlib import Path
 
+from PyQt6.QtCore import QEvent, QSettings
 from PyQt6.QtWidgets import QApplication
 
 from raycrafter import Bench
+from raycrafter.core import user_parts
+from raycrafter.gui import analysis_modes
+from raycrafter.gui.analysis_modes import Mode
+from raycrafter.gui.docked_views import DockedView
 from raycrafter.gui.main_window import MainWindow
 from raycrafter.gui.style import app_palette, force_light_colour_scheme
 from raycrafter.gui.tool_palette import Tool
@@ -41,6 +47,8 @@ def settle(app: QApplication, window: MainWindow) -> None:
         window.update_slow_plots()
         for _ in range(5):
             app.processEvents()
+        # Widgets replaced by new ones go only when their deferred deletion is handled.
+        app.sendPostedEvents(None, QEvent.Type.DeferredDelete)
 
 
 def save(widget, output_dir: Path, name: str) -> None:
@@ -49,10 +57,22 @@ def save(widget, output_dir: Path, name: str) -> None:
     print("wrote", name)
 
 
+def wait_for(app: QApplication, job, seconds: float = 40.0) -> None:
+    """Let a plot worked out on a thread (a ``PhantomJob``) finish and be drawn."""
+    end = time.monotonic() + seconds
+    while job.busy and time.monotonic() < end:
+        app.processEvents()
+        time.sleep(0.02)
+    assert not job.busy, "the plot is still being worked out"
+    for _ in range(5):
+        app.processEvents()
+
+
 def new_window(app: QApplication) -> MainWindow:
     """A shown window with an empty bench and one 10 mm beam (File > New), kept at its usual
     size."""
     window = MainWindow()
+    window.resize(1280, 840)
     window.model.new_design()
     window.side_view.rebuild_element_graphics()
     window.show()
@@ -72,6 +92,13 @@ def add_paraxial_lens(model, focal_length_mm: float, z: float) -> None:
     model.insert_element(model.make_paraxial_lens(focal_length_mm, z))
 
 
+def show_plots(window: MainWindow, mode: Mode, *panels) -> None:
+    """Switch to an analysis mode and bring these plots to the front of their panes."""
+    window.set_analysis_mode(mode)
+    for panel in panels:
+        window.show_tab(panel)
+
+
 def two_lenses(window: MainWindow) -> None:
     """Two achromats and two beams, at 0 and 3 degrees, coloured by angle."""
     model = window.model
@@ -88,14 +115,21 @@ def two_lenses(window: MainWindow) -> None:
 def main_window_pictures(app: QApplication, output_dir: Path) -> None:
     """The main window, and the panels its tools and menus show."""
     window = new_window(app)
+    window.model.new_design_from_example("Galilean telescope")
+    redraw_design(app, window)
+    window.side_view.fit_to_design()
+    show_plots(window, Mode.SUMMARY, window.spot_panel, window.footprint_panel, window.psf_panel)
+    settle(app, window)
+    save(window, output_dir, "main-window")
+    window.close()
+
+    window = new_window(app)
     two_lenses(window)
     redraw_design(app, window)
-    save(window, output_dir, "main-window")
-
-    window.spot_tabs.setCurrentIndex(1)
+    show_plots(window, Mode.RAYS, window.spot_panel)
     settle(app, window)
-    save(window, output_dir, "through-focus")
-    window.spot_tabs.setCurrentIndex(0)
+    save(window, output_dir, "rays-mode")
+    show_plots(window, Mode.SUMMARY)
 
     window.tools.choose_tool(Tool.ADD_FIELD)
     window.model.select_field(1)
@@ -113,10 +147,10 @@ def main_window_pictures(app: QApplication, output_dir: Path) -> None:
     window.model.add_aperture(diameter_mm=8.0)
     window.model.autofocus()
     redraw_design(app, window)
-    window.open_bench_viewer()
+    window.docked.show_view(DockedView.BENCH)
     settle(app, window)
-    save(window.bench_viewer, output_dir, "bench-viewer")
-    window.bench_viewer.close()
+    save(window, output_dir, "bench-viewer")
+    window.docked.show_view(DockedView.PLOTS)
 
 
 def gap_pictures(app: QApplication, output_dir: Path) -> None:
@@ -180,9 +214,9 @@ def detector_pictures(app: QApplication, output_dir: Path) -> None:
     model = window.model
     model.state.image_z += 12.0
     model.set_detector(shape="rectangle", width_mm=4.0, height_mm=3.0)
-    window.show_detector_tab()
-    window.mtf_tabs.setCurrentIndex(1)  # the ray fan: the MTF of so blurred a spot is unreadable
     redraw_design(app, window)
+    show_plots(window, Mode.RAYS, window.detector_panel)
+    settle(app, window)
     window.side_view.detector.set_selected(True)
     window.tools.on_detector_selected(True)
     app.processEvents()
@@ -197,8 +231,9 @@ def microscope_pictures(app: QApplication, output_dir: Path) -> None:
     model.replace_lens(1, model.make_lens("AC254-200-A"))
     model.state.fields[1].height_y_mm = 0.8
     model.autofocus()
-    window.field_tabs.setCurrentIndex(1)
     redraw_design(app, window)
+    show_plots(window, Mode.SUMMARY, window.spot_panel, window.distortion_panel, window.mtf_panel)
+    settle(app, window)
     save(window, output_dir, "microscope")
 
 
@@ -215,16 +250,9 @@ def analysis_tab_pictures(app: QApplication, output_dir: Path) -> None:
     model.select_field(1)
     model.autofocus()
 
-    window.spot_tabs.setCurrentWidget(window.focal_rays_panel)
-    window.mtf_tabs.setCurrentWidget(window.footprint_panel)
-    window.field_tabs.setCurrentWidget(window.colour_panel)
     redraw_design(app, window)
-    save(window, output_dir, "colour-and-focus")
-
-    window.spot_tabs.setCurrentWidget(window.psf_panel)
-    window.mtf_tabs.setCurrentWidget(window.rms_vs_field_panel)
-    window.field_tabs.setCurrentWidget(window.wavefront_panel)
-    redraw_design(app, window)
+    show_plots(window, Mode.WAVEFRONT, window.opd_fan_panel, window.psf_panel, window.mtf_panel)
+    settle(app, window)
     save(window, output_dir, "wavefront")
 
 
@@ -232,10 +260,10 @@ def scan_system_pictures(app: QApplication, output_dir: Path) -> None:
     """The 4f scan system example: collimated output, back aperture and vignetting."""
     window = new_window(app)
     window.model.new_design_from_example("4f scan system")
-    window.spot_tabs.setCurrentWidget(window.spot_panel)
-    window.mtf_tabs.setCurrentWidget(window.vignetting_panel)
-    window.field_tabs.setCurrentWidget(window.back_aperture_panel)
     redraw_design(app, window)
+    show_plots(
+        window, Mode.FIELD, window.footprint_panel, window.curvature_panel, window.back_aperture_panel
+    )
     window.side_view.fit_to_design()
     settle(app, window)
     save(window, output_dir, "scan-system")
@@ -252,6 +280,22 @@ def light_guide_pictures(app: QApplication, output_dir: Path) -> None:
     settle(app, window)
     save(window, output_dir, "light-guide")
     save(window.field_editor, output_dir, "light-guide-panel")
+    window.tools.choose_tool(Tool.MOVE)
+
+
+def phantom_pictures(app: QApplication, output_dir: Path) -> None:
+    """The "Relay imaging a tissue phantom" example with the phantom's controls."""
+    window = new_window(app)
+    window.model.new_design_from_example("Relay imaging a tissue phantom")
+    window.tools.choose_tool(Tool.ADD_FIELD)
+    redraw_design(app, window)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    end = time.monotonic() + 40
+    while window.phantom_results.is_computing and time.monotonic() < end:
+        app.processEvents()
+        time.sleep(0.02)
+    save(window, output_dir, "phantom")
     window.tools.choose_tool(Tool.MOVE)
 
 
@@ -292,8 +336,9 @@ def vignetting_pictures(app: QApplication, output_dir: Path) -> None:
     model.state.fields[1].angle_deg = 8.0
     model.select_field(0)
     model.autofocus()
-    window.mtf_tabs.setCurrentWidget(window.vignetting_panel)
     redraw_design(app, window)
+    show_plots(window, Mode.FIELD, window.vignetting_panel)
+    settle(app, window)
     save(window.vignetting_panel, output_dir, "vignetting")
 
 
@@ -348,7 +393,7 @@ def image_simulation_pictures(app: QApplication, output_dir: Path) -> None:
 
 
 def design_pictures(app: QApplication, output_dir: Path) -> None:
-    """Two named designs: the context bar that chooses them, and the comparison page."""
+    """Two named designs: their comparison page."""
     window = new_window(app)
     two_lenses(window)
     model = window.model
@@ -356,14 +401,49 @@ def design_pictures(app: QApplication, output_dir: Path) -> None:
     model.replace_lens(1, model.make_lens("LA1131-A"))
     model.autofocus()
     model.add_named_design("Singlet second", "LA1131-A as the second lens")
-    redraw_design(app, window)
-    window.design_bar.refresh()
-    app.processEvents()
-    save(window.context_bar, output_dir, "design-bar")
     designs = [ComparedDesign(d.name, d.note, d.state) for d in model.named_designs]
     page = Path(tempfile.gettempdir()) / "comparison.html"
     page.write_text(build_comparison_html(designs), encoding="utf-8")
     print("wrote", page)
+
+
+def drawer_pictures(app: QApplication, output_dir: Path) -> None:
+    """The drawers of the Scanner, Cube and Custom tools, over an empty bench."""
+    window = new_window(app)
+    for tool, name in (
+        (Tool.ADD_SCANNER, "scanner-drawer"),
+        (Tool.ADD_CAGE_CUBE, "cube-drawer"),
+        (Tool.ADD_CUSTOM_LENS, "custom-drawer"),
+    ):
+        window.tools.choose_tool(tool)
+        settle(app, window)
+        save(window, output_dir, name)
+        window.tools.choose_tool(Tool.MOVE)
+        settle(app, window)
+
+
+def scanner_pictures(app: QApplication, output_dir: Path) -> None:
+    """The parabolic scan engine example, with its spots on the alignment card."""
+    window = new_window(app)
+    window.model.new_design_from_example("Parabolic scan engine")
+    redraw_design(app, window)
+    show_plots(window, Mode.FIELD, window.alignment_card_panel)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save(window, output_dir, "scan-engine")
+
+
+def telescope_pictures(app: QApplication, output_dir: Path) -> None:
+    """A Schmidt-Cassegrain with an eyepiece, folded, and a double star in the eyepiece."""
+    window = new_window(app)
+    model = window.model
+    model.add_instrument("sct", {"eyepiece": "plossl", "eyepiece_view": "eye"})
+    redraw_design(app, window)
+    window.folded.show_folded()
+    show_plots(window, Mode.WAVEFRONT, window.wavefront_map_panel, window.psf_panel, window.eyepiece_view_panel)
+    settle(app, window)
+    wait_for(app, window.eyepiece_view_panel.job)
+    save(window, output_dir, "telescope")
 
 
 # Isolates the Seidel card of a report, shows it in waves and fits the page to it, for a
@@ -402,9 +482,8 @@ def seidel_lens_pictures(app: QApplication, output_dir: Path) -> None:
 
     window.model.state = bench.state()
     window.model.select_field(1)  # the field at 5 degrees: coma and astigmatism show
-    window.spot_tabs.setCurrentWidget(window.spot_panel)
-    window.mtf_tabs.setCurrentWidget(window.ray_fan_panel)
     redraw_design(app, window)
+    show_plots(window, Mode.RAYS, window.spot_panel, window.ray_fan_panel)
     window.side_view.fit_to_design()
     window.side_view.set_selected_element(0)
     window.aberrations.open()  # as the context bar's "Aberrations" button does
@@ -422,17 +501,27 @@ PICTURES = {
     "analysis-tabs": analysis_tab_pictures,
     "scan-system": scan_system_pictures,
     "light-guide": light_guide_pictures,
+    "phantom": phantom_pictures,
     "teaching": teaching_pictures,
     "vignetting": vignetting_pictures,
     "focus-notice": focus_notice_pictures,
     "glass": glass_pictures,
     "image-simulation": image_simulation_pictures,
     "designs": design_pictures,
+    "drawers": drawer_pictures,
+    "scan-engine": scanner_pictures,
+    "telescope": telescope_pictures,
     "seidel": seidel_lens_pictures,
 }
 
 
 def main(output_dir: Path, names: list[str]) -> None:
+    # Settings of its own, so that the pictures neither follow nor change your window's.
+    settings = str(Path(tempfile.mkdtemp()) / "window_settings.ini")
+    analysis_modes.window_settings = lambda: QSettings(settings, QSettings.Format.IniFormat)
+    # And a parts folder of its own, so that your saved parts are not in the pictures.
+    parts = Path(tempfile.mkdtemp())
+    user_parts.default_parts_folder = lambda: parts
     app = QApplication(sys.argv)
     force_light_colour_scheme(app)
     app.setPalette(app_palette())

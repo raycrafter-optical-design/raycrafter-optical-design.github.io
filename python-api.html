@@ -20,12 +20,15 @@
     <div class="sub">
       <a href="tour.html#window">The window</a>
       <a href="tour.html#tools">Tools and focus</a>
-      <a href="tour.html#lenses">Lenses and black boxes</a>
+      <a href="tour.html#lenses">Lenses</a>
       <a href="tour.html#other-elements">Windows, media and mirrors</a>
+      <a href="tour.html#scanners">Scanners</a>
+      <a href="tour.html#cubes">Cage cubes</a>
+      <a href="tour.html#telescopes">Telescopes</a>
       <a href="tour.html#gaps">Gaps and locks</a>
-      <a href="tour.html#assemblies">Assemblies and user parts</a>
+      <a href="tour.html#assemblies">Assemblies and saved parts</a>
       <a href="tour.html#apertures">Apertures, stop and detector</a>
-      <a href="tour.html#beams">Fields and the source plane</a>
+      <a href="tour.html#beams">Light and the source plane</a>
       <a href="tour.html#evaluation-plane">Evaluation plane</a>
       <a href="tour.html#beginner">Teaching</a>
       <a href="tour.html#views">Designs and views</a>
@@ -59,7 +62,7 @@
   Contents: <a href="#start">Start</a> · <a href="#catalogue">Find lenses</a> ·
   <a href="#lenses">Place and move lenses</a> · <a href="#gaps">Gaps and the source plane</a> ·
   <a href="#assemblies">Assemblies and user parts</a> · <a href="#apertures">Apertures and the
-  stop</a> · <a href="#fields">Fields</a> · <a href="#object">Finite objects</a> ·
+  stop</a> · <a href="#scanners">Scanners, mirrors and telescopes</a> · <a href="#fields">Fields</a> · <a href="#object">Finite objects</a> ·
   <a href="#focus">Focus and summary</a> · <a href="#detector">Detector</a> ·
   <a href="#plots">Plots</a> · <a href="#data">Raw results</a> · <a href="#field">Across the
   field</a> · <a href="#wavefront">Wavefront and colour</a> · <a href="#laser">Collimation and
@@ -148,7 +151,6 @@ bench.add_lens("AC254-100-A")
 bench.add_lens("AC254-050-A", front_z_mm=250)
 
 bench.plot("ray_diagram").savefig("ray-diagram.png")</code></pre>
-
 <figure><a href="img/api-ray-diagram.png" title="Open full size"><img src="img/api-ray-diagram.png" alt="ray diagram" loading="lazy"></a></figure>
 
 <p>
@@ -296,7 +298,7 @@ bench.lock_gap(0, locked=False)</code></pre>
 
 <p>
   The <b>source plane</b> is where every field&rsquo;s diameter, offset, angle and vergence are
-  defined: a light source, a scan mirror or a stop. By default it is locked to the first lens,
+  defined: a light source or a stop. By default it is locked to the first lens,
   0&nbsp;mm in front of it. Unlock it to set the distance.
 </p>
 
@@ -398,7 +400,6 @@ pair.plot("ray_diagram").savefig("plossl.png")
 pair.split_assembly(0)
 
 print([e.assembly_name for e in pair.elements])</code></pre>
-
 <figure><a href="img/api-plossl.png" title="Open full size"><img src="img/api-plossl.png" alt="plossl" loading="lazy"></a></figure>
 
 <h2 id="apertures">Apertures and the stop</h2>
@@ -436,8 +437,50 @@ iris_bench.set_image_z(350)
 iris_bench.plot("ray_diagram").savefig("stop.png")
 
 print(iris_bench.set_aperture(iris.index, diameter_mm=3).clear_diameter_mm)</code></pre>
-
 <figure><a href="img/api-stop.png" title="Open full size"><img src="img/api-stop.png" alt="stop" loading="lazy"></a></figure>
+
+<h2 id="scanners">Scanners, mirrors and telescopes</h2>
+
+<p>
+  <code>add_scanner</code> places a catalogue galvo or resonant scanner; a close-coupled pair comes
+  as two mirrors. <code>set_mirror_scan</code> sets how far each swings.
+</p>
+
+<pre class="python"><code>from raycrafter import Bench
+
+bench = Bench(empty=True)
+bench.set_field(0, diameter_mm=4)
+
+print([part["part_number"] for part in bench.list_scanners(maker="Thorlabs")][:4])
+
+fast, slow = bench.add_scanner("GVS002", z_mm=20)
+
+for mirror in (fast, slow):
+    bench.set_mirror_scan(mirror.id, max_angle_deg=3, angle_count=3)
+
+bench.add_lens("AC254-100-A", front_z_mm=130)
+bench.autofocus()
+
+print(len(bench.fields), "scan positions")</code></pre>
+
+<p>
+  <code>add_mirror(part_number=&hellip;)</code> places a catalogue off-axis parabola.
+  <code>add_instrument</code> builds a telescope, a cage cube or a 4f relay from its inputs;
+  <code>instrument_kinds()</code> lists them.
+</p>
+
+<pre class="python"><code>from raycrafter import Bench
+
+bench = Bench(empty=True)
+
+for kind in bench.instrument_kinds():
+    print(kind["kind"], [each["name"] for each in kind["inputs"]])
+
+scope = bench.add_instrument("newtonian", primary_diameter_mm=200, focal_ratio=5)
+
+bench.set_instrument_inputs(scope.id, focal_ratio=6)
+
+print(bench.summary().effective_focal_length_mm)</code></pre>
 
 <h2 id="fields">Fields (beams)</h2>
 
@@ -516,7 +559,6 @@ d = microscope.distortion()
 print(d.magnification, d.max_distortion_percent)
 
 microscope.plot("grid_distortion").savefig("grid-distortion.png")</code></pre>
-
 <figure><a href="img/api-grid-distortion.png" title="Open full size"><img src="img/api-grid-distortion.png" alt="grid distortion" loading="lazy"></a></figure>
 
 <h2 id="focus">Focus and summary</h2>
@@ -604,17 +646,11 @@ bench.plot("mtf").savefig("mtf.png")
 bench.plot("ray_fan", field_index=1).savefig("ray-fan.png")
 
 bench.plot("field_curvature").savefig("field-curvature.png")</code></pre>
-
 <figure><a href="img/api-fields-rays.png" title="Open full size"><img src="img/api-fields-rays.png" alt="fields rays" loading="lazy"></a></figure>
-
 <figure><a href="img/api-spot.png" title="Open full size"><img src="img/api-spot.png" alt="spot" loading="lazy"></a></figure>
-
 <figure><a href="img/api-through-focus.png" title="Open full size"><img src="img/api-through-focus.png" alt="through focus" loading="lazy"></a></figure>
-
 <figure><a href="img/api-mtf.png" title="Open full size"><img src="img/api-mtf.png" alt="mtf" loading="lazy"></a></figure>
-
 <figure><a href="img/api-ray-fan.png" title="Open full size"><img src="img/api-ray-fan.png" alt="ray fan" loading="lazy"></a></figure>
-
 <figure><a href="img/api-field-curvature.png" title="Open full size"><img src="img/api-field-curvature.png" alt="field curvature" loading="lazy"></a></figure>
 
 <h2 id="detector">Detector</h2>
@@ -644,7 +680,6 @@ bench.plot("detector").savefig("detector.png")
 bench.remove_detector()
 
 bench.autofocus()</code></pre>
-
 <figure><a href="img/api-detector.png" title="Open full size"><img src="img/api-detector.png" alt="detector" loading="lazy"></a></figure>
 
 <h2 id="data">Raw results as NumPy arrays</h2>
@@ -710,7 +745,6 @@ for i, name in enumerate(["on axis", "2 deg"]):
 ax.set(xlabel="image plane offset (mm)", ylabel="RMS spot radius (µm)")
 ax.legend()
 fig.savefig("custom-through-focus.png")</code></pre>
-
 <figure><a href="img/api-custom-through-focus.png" title="Open full size"><img src="img/api-custom-through-focus.png" alt="custom through focus" loading="lazy"></a></figure>
 
 <p>
@@ -753,7 +787,6 @@ print([(blocker.name, blocker.element_index) for blocker in light.blockers])
 wide.add_field(angle_deg=8)  # plot() sweeps out to the largest field angle
 wide.select_field(0)
 wide.plot("vignetting").savefig("vignetting.png")</code></pre>
-
 <figure><a href="img/api-vignetting.png" title="Open full size"><img src="img/api-vignetting.png" alt="vignetting" loading="lazy"></a></figure>
 
 <p>
@@ -774,7 +807,6 @@ print([round(each.fraction_inside, 3) for each in back.field_footprints])
 print(round(back.max_walk_mm, 3))  # how far the beam's centre moves as it scans
 
 scan.plot("back_aperture").savefig("back-aperture.png")</code></pre>
-
 <figure><a href="img/api-back-aperture.png" title="Open full size"><img src="img/api-back-aperture.png" alt="back aperture" loading="lazy"></a></figure>
 
 <p><code>set_back_aperture(element_index)</code> marks an element.</p>
@@ -807,7 +839,6 @@ print(diagram.aperture_diameter_mm, round(diagram.max_radius_mm, 2))
 print([round(each.fraction_inside, 2) for each in diagram.footprints])
 
 wide.plot("footprint_diagram").savefig("footprint-diagram.png")</code></pre>
-
 <figure><a href="img/api-footprint-diagram.png" title="Open full size"><img src="img/api-footprint-diagram.png" alt="footprint diagram" loading="lazy"></a></figure>
 
 <h2 id="wavefront">Wavefront and colour</h2>
@@ -845,9 +876,7 @@ shift = singlet.focal_shift()
 print(shift.design_wavelengths_nm, shift.design_shift_mm.round(3))  # best focus from the image plane
 
 singlet.plot("focal_rays").savefig("focal-rays.png")</code></pre>
-
 <figure><a href="img/api-psf.png" title="Open full size"><img src="img/api-psf.png" alt="psf" loading="lazy"></a></figure>
-
 <figure><a href="img/api-focal-rays.png" title="Open full size"><img src="img/api-focal-rays.png" alt="focal rays" loading="lazy"></a></figure>
 
 <p>
@@ -884,7 +913,6 @@ dispersion = pair.dispersion()
 print(round(dispersion.gdd_fs2), round(dispersion.pulse_duration_fs(100), 1))  # from 100 fs
 
 pair.plot("dispersion").savefig("dispersion.png")</code></pre>
-
 <figure><a href="img/api-dispersion.png" title="Open full size"><img src="img/api-dispersion.png" alt="dispersion" loading="lazy"></a></figure>
 
 <p>
@@ -937,7 +965,6 @@ w, h = simulated.half_width_mm, simulated.half_height_mm
 ax.imshow(simulated.shown, extent=(-w, w, -h, h))
 ax.set(xlabel="x (mm)", ylabel="y (mm)")
 fig.savefig("image-simulation.png")</code></pre>
-
 <figure><a href="img/api-image-simulation.png" title="Open full size"><img src="img/api-image-simulation.png" alt="image simulation" loading="lazy"></a></figure>
 
 <p>
@@ -955,7 +982,6 @@ singlet.select_field(0)
 singlet.autofocus()
 
 singlet.plot("teaching").savefig("teaching.png")</code></pre>
-
 <figure><a href="img/api-teaching.png" title="Open full size"><img src="img/api-teaching.png" alt="teaching" loading="lazy"></a></figure>
 
 <h2 id="designs">Named designs</h2>
@@ -1037,7 +1063,6 @@ for label, rms in curves.items():
 ax.set(xlabel="beam diameter (mm)", ylabel="RMS spot radius at best focus (µm)")
 ax.legend()
 fig.savefig("sweep.png")</code></pre>
-
 <figure><a href="img/api-sweep.png" title="Open full size"><img src="img/api-sweep.png" alt="sweep" loading="lazy"></a></figure>
 
 <h2 id="window">Drive the open window</h2>
@@ -1064,7 +1089,6 @@ live.add_lens("AC254-050-A", front_z_mm=180)
 live.add_field(angle_deg=1.5, colour="#d62728")
 live.select_field(0)
 live.autofocus()</code></pre>
-
 <figure><a href="img/api-window.png" title="Open full size"><img src="img/api-window.png" alt="The RayCrafter window" loading="lazy"></a></figure>
 
 <p>Move a lens from the script and the window follows:</p>
@@ -1076,7 +1100,6 @@ live = Bench.connect()  # needs RayCrafter to be running
 live.move_element(1, front_z_mm=140)
 
 live.autofocus()</code></pre>
-
 <figure><a href="img/api-window-moved.png" title="Open full size"><img src="img/api-window-moved.png" alt="The RayCrafter window" loading="lazy"></a></figure>
 
 <h3>Which index is which?</h3>
@@ -1092,10 +1115,7 @@ live.autofocus()</code></pre>
 live = Bench.connect()  # needs RayCrafter to be running
 
 print([(e.index, e.part_number) for e in live.elements])</code></pre>
-
 <figure><a href="img/api-viewer.png" title="Open full size"><img src="img/api-viewer.png" alt="The RayCrafter window" loading="lazy"></a></figure>
-
-<figure class="small"><a href="img/api-viewer-bench.png" title="Open full size"><img src="img/api-viewer-bench.png" alt="The Bench list" loading="lazy"></a></figure>
 
 <h2 id="files">Files and reports</h2>
 
@@ -1323,10 +1343,59 @@ except ValueError as error:
     </tr>
     <tr>
       <td>
-        <code>add_mirror([z_mm, incidence_deg, turn_deg, shape, diameter_mm, &hellip;])</code>,
-        <code>insert_mirror(z_mm, &hellip;)</code>, <code>set_mirror(element, &hellip;)</code>
+        <code>add_mirror([z_mm, incidence_deg, turn_deg, shape, diameter_mm, radius_mm, conic,
+        part_number, &hellip;])</code>, <code>insert_mirror(z_mm, &hellip;)</code>,
+        <code>set_mirror(element, &hellip;)</code>
       </td>
-      <td>A flat fold mirror</td>
+      <td>A flat, curved or catalogue off-axis mirror</td>
+    </tr>
+    <tr>
+      <td>
+        <code>list_scanners([maker])</code>, <code>add_scanner(part_number, [z_mm, light_to,
+        mirror_index])</code>, <code>insert_scanner(&hellip;)</code>
+      </td>
+      <td>Catalogue scanners</td>
+    </tr>
+    <tr>
+      <td>
+        <code>set_mirror_scan(element, [scanning, max_angle_deg, angle_count,
+        pivot_depth_mm])</code>, <code>set_scan_pattern(pattern)</code>
+      </td>
+      <td>Make a mirror scan</td>
+    </tr>
+    <tr>
+      <td>
+        <code>instrument_kinds()</code>, <code>add_instrument(kind, [front_z_mm, &hellip;])</code>,
+        <code>set_instrument_inputs(&hellip;)</code>, <code>detach_instrument(&hellip;)</code>
+      </td>
+      <td>Telescopes, cage cubes, 4f relay</td>
+    </tr>
+    <tr>
+      <td>
+        <code>add_objective(focal_length_mm, numerical_aperture, [&hellip;])</code>,
+        <code>set_objective(&hellip;)</code>
+      </td>
+      <td>A datasheet objective</td>
+    </tr>
+    <tr>
+      <td>
+        <code>make_singlet_part(focal_length_mm, diameter_mm, [&hellip;])</code>,
+        <code>make_mirror_part(&hellip;)</code>
+      </td>
+      <td>Design a lens or mirror, saved as a user part</td>
+    </tr>
+    <tr>
+      <td>
+        <code>set_lens_rotation(element, rotation_deg)</code>, <code>set_plate_tilt(&hellip;)</code>
+      </td>
+      <td>Turn a cylinder, tilt a flat plate</td>
+    </tr>
+    <tr>
+      <td>
+        <code>add_obstruction([shape, diameter_mm, vane_count, &hellip;])</code>,
+        <code>set_obstruction(&hellip;)</code>
+      </td>
+      <td>A central obstruction and spider vanes</td>
     </tr>
     <tr>
       <td><code>position_in_space(z_mm, [x_mm, y_mm])</code></td>
@@ -1422,7 +1491,7 @@ except ValueError as error:
     </tr>
     <tr>
       <td><code>save_user_part(element_index, name, [overwrite])</code></td>
-      <td>Save an assembly</td>
+      <td>Save a lens or assembly</td>
     </tr>
     <tr>
       <td><code>user_parts()</code>, <code>insert_user_part(name, front_z_mm)</code></td>
@@ -1465,10 +1534,9 @@ except ValueError as error:
     </tr>
     <tr>
       <td>
-        <code>set_beam_profile([profile, fill_factor])</code>, <code>set_scan_mirror([enabled,
-        &hellip;])</code>
+        <code>set_beam_profile([profile, fill_factor])</code>
       </td>
-      <td>Uniform or Gaussian beams; a scan mirror</td>
+      <td>Uniform or Gaussian beams</td>
     </tr>
     <tr>
       <td>
@@ -1596,6 +1664,21 @@ except ValueError as error:
       <td>Seidel coefficients by surface, and their sums</td>
     </tr>
     <tr>
+      <td><code>zernike([field_index])</code></td>
+      <td>Zernike terms of the wavefront</td>
+    </tr>
+    <tr>
+      <td><code>light_sheet([field_index])</code></td>
+      <td>A cylindrical lens&rsquo;s line focus: thickness and length</td>
+    </tr>
+    <tr>
+      <td>
+        <code>star_test()</code>, <code>star_field()</code>, <code>eyepiece_view([target, pickering,
+        &hellip;])</code>
+      </td>
+      <td>What a telescope shows</td>
+    </tr>
+    <tr>
       <td><code>teaching_overlays([field_index])</code></td>
       <td>Chief and marginal rays, pupils, cardinal points</td>
     </tr>
@@ -1665,6 +1748,10 @@ except ValueError as error:
     <tr>
       <td><code>load_zmx(file_path, [discard_unsaved])</code>, <code>save_zmx(file_path)</code></td>
       <td>Import, export Zemax files</td>
+    </tr>
+    <tr>
+      <td><code>insert_from_file(file_path, front_z_mm)</code></td>
+      <td>Add a ZMX or Optiland file&rsquo;s lenses to the design</td>
     </tr>
     <tr>
       <td><code>reimport_original_zmx([discard_changes])</code></td>

@@ -20,12 +20,15 @@
     <div class="sub">
       <a href="tour.html#window">The window</a>
       <a href="tour.html#tools">Tools and focus</a>
-      <a href="tour.html#lenses">Lenses and black boxes</a>
+      <a href="tour.html#lenses">Lenses</a>
       <a href="tour.html#other-elements">Windows, media and mirrors</a>
+      <a href="tour.html#scanners">Scanners</a>
+      <a href="tour.html#cubes">Cage cubes</a>
+      <a href="tour.html#telescopes">Telescopes</a>
       <a href="tour.html#gaps">Gaps and locks</a>
-      <a href="tour.html#assemblies">Assemblies and user parts</a>
+      <a href="tour.html#assemblies">Assemblies and saved parts</a>
       <a href="tour.html#apertures">Apertures, stop and detector</a>
-      <a href="tour.html#beams">Fields and the source plane</a>
+      <a href="tour.html#beams">Light and the source plane</a>
       <a href="tour.html#evaluation-plane">Evaluation plane</a>
       <a href="tour.html#beginner">Teaching</a>
       <a href="tour.html#views">Designs and views</a>
@@ -43,41 +46,47 @@
 <main>
 <h2 style="margin-top:10px">Shortcuts</h2>
 
-<p class="lead">
-  Keys and mouse actions in the RayCrafter window. On a Mac, Ctrl is Cmd and Alt is Option.
-</p>
+<p class="lead">On a Mac, Ctrl is Cmd and Alt is Option.</p>
 
 <h2 id="tools">Tools</h2>
 
 <div class="table">
   <table>
     <tr>
-      <td><kbd>V</kbd></td>
-      <td>Move</td>
+      <td><kbd>V</kbd> or <kbd>Esc</kbd></td>
+      <td>Move (<kbd>Esc</kbd> or right-click also cancels placing)</td>
     </tr>
     <tr>
-      <td><kbd>P</kbd></td>
-      <td>Paraxial lens</td>
+      <td><kbd>P</kbd>, <kbd>L</kbd></td>
+      <td>Paraxial lens, catalogue lens</td>
     </tr>
     <tr>
-      <td><kbd>L</kbd>, <kbd>W</kbd>, <kbd>I</kbd></td>
-      <td>Catalogue lens, window, immersion medium</td>
+      <td><kbd>U</kbd>, <kbd>O</kbd></td>
+      <td>Custom lens, datasheet objective</td>
     </tr>
     <tr>
-      <td><kbd>U</kbd></td>
-      <td>My parts (user parts)</td>
+      <td><kbd>W</kbd>, <kbd>I</kbd></td>
+      <td>Window, immersion medium</td>
     </tr>
     <tr>
-      <td><kbd>A</kbd>, <kbd>M</kbd>, <kbd>D</kbd></td>
-      <td>Aperture, fold mirror, detector</td>
+      <td><kbd>A</kbd>, <kbd>B</kbd></td>
+      <td>Aperture, obstruction</td>
+    </tr>
+    <tr>
+      <td><kbd>M</kbd>, <kbd>S</kbd>, <kbd>C</kbd></td>
+      <td>Mirror, scanner, cage cube</td>
+    </tr>
+    <tr>
+      <td><kbd>D</kbd></td>
+      <td>Detector</td>
     </tr>
     <tr>
       <td><kbd>R</kbd></td>
-      <td>Fields</td>
+      <td>Light editor</td>
     </tr>
-    <tr>
-      <td><kbd>Esc</kbd> or right-click</td>
-      <td>Cancel placing, and go back to Move</td>
+    <tr id="palette">
+      <td>Right-click <b>Custom</b> or <b>Aperture</b></td>
+      <td>The other tools behind the button (or click its corner triangle)</td>
     </tr>
   </table>
 </div>
@@ -88,11 +97,15 @@
   <table>
     <tr>
       <td><kbd>F</kbd></td>
-      <td>Flip the lens, assembly or black box under the pointer</td>
+      <td>Flip what is under the pointer</td>
     </tr>
     <tr>
       <td><kbd>Delete</kbd> or <kbd>Backspace</kbd></td>
-      <td>Delete what is under the pointer (or empty a selected filled gap)</td>
+      <td>Delete what is under the pointer, or empty a selected filled gap</td>
+    </tr>
+    <tr>
+      <td><kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>V</kbd></td>
+      <td>Copy, paste an element or assembly</td>
     </tr>
     <tr>
       <td><kbd>Alt</kbd> while dragging</td>
@@ -103,21 +116,8 @@
       <td>Show its supplier, diameter and focal length</td>
     </tr>
     <tr>
-      <td>Drag</td>
-      <td>Move a lens, aperture, mirror, or the source, image or evaluation plane</td>
-    </tr>
-    <tr>
-      <td>Click</td>
-      <td>
-        Select an element (its settings appear in the context bar), the image line, or a filled gap
-      </td>
-    </tr>
-    <tr>
       <td>Right-click</td>
-      <td>
-        An element&rsquo;s menu (flip, name, stop, back aperture, replace, move to, assemblies, user
-        parts), or a gap&rsquo;s (lock, medium, collimate, focus)
-      </td>
+      <td>Menu for an element or a gap</td>
     </tr>
     <tr>
       <td>Click a gap label</td>
@@ -126,40 +126,17 @@
   </table>
 </div>
 
-<h2 id="palette">On the tool palette</h2>
+<h2 id="menus">Plots, menus and designs</h2>
 
 <div class="table">
   <table>
     <tr>
-      <td>Right-click <b>Lens</b></td>
-      <td>Choose catalogue lens, window or immersion</td>
-    </tr>
-    <tr>
-      <td>Right-click <b>Focus</b></td>
-      <td>Choose smallest spot or smallest wavefront error</td>
-    </tr>
-  </table>
-</div>
-
-<h2 id="menus">Menus and designs</h2>
-
-<div class="table">
-  <table>
-    <tr>
-      <td><kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>O</kbd>, <kbd>S</kbd></td>
-      <td>New, open, save</td>
-    </tr>
-    <tr>
-      <td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td>
-      <td>Undo</td>
-    </tr>
-    <tr>
-      <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td>
-      <td>Redo (also <kbd>Ctrl</kbd>+<kbd>Y</kbd> on Windows)</td>
+      <td><kbd>Ctrl</kbd>+<kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>, <kbd>4</kbd></td>
+      <td>Summary, Rays, Field, Wavefront plots</td>
     </tr>
     <tr>
       <td><kbd>Ctrl</kbd>+<kbd>B</kbd></td>
-      <td>View bench</td>
+      <td>Bench list</td>
     </tr>
     <tr>
       <td><kbd>Ctrl</kbd>+<kbd>I</kbd></td>
@@ -173,6 +150,18 @@
       <td><kbd>Alt</kbd>+<kbd>&larr;</kbd>, <kbd>&rarr;</kbd></td>
       <td>Previous, next named design</td>
     </tr>
+    <tr>
+      <td><kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>O</kbd>, <kbd>S</kbd></td>
+      <td>New, open, save</td>
+    </tr>
+    <tr>
+      <td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td>
+      <td>Undo</td>
+    </tr>
+    <tr>
+      <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td>
+      <td>Redo (also <kbd>Ctrl</kbd>+<kbd>Y</kbd> on Windows)</td>
+    </tr>
   </table>
 </div>
 
@@ -182,7 +171,7 @@
   <table>
     <tr>
       <td>Scroll, drag</td>
-      <td>Zoom and pan the Focus rays plot and the image simulation</td>
+      <td>Zoom and pan the Focus rays and Stars plots and the image simulation</td>
     </tr>
     <tr>
       <td>Drag</td>
@@ -198,7 +187,7 @@
     </tr>
     <tr>
       <td>Arrow keys</td>
-      <td>Step through the designs on a comparison page</td>
+      <td>Step through the designs, with a plot enlarged on a comparison page</td>
     </tr>
   </table>
 </div>
