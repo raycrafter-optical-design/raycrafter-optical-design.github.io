@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenses · RayCrafter docs</title>
+<meta name="description" content="Lenses in RayCrafter: catalogue, ideal, custom and cylindrical lenses, objectives and black boxes, moving and replacing lenses, and focal points.">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <b>User guide</b>
+  <a href="guide.html">Contents</a>
+  <b>Start here</b>
+  <a href="first-design.html">Your first design</a>
+  <b>Guided examples</b>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  <b>Reference</b>
+  <a href="window.html">The window</a>
+  <a href="lenses.html" class="here">Lenses</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+</nav>
+<main>
+<h2 id="lenses" style="margin-top:10px">Lenses</h2>
+
+<p class="lead">Catalogue lenses, ideal lenses and your own, and how to move, replace and line them up.</p>
+
+<p>
+  Contents: <a href="#add-lens">Add a catalogue lens</a> &middot;
+  <a href="#paraxial">Ideal (paraxial) lens</a> &middot;
+  <a href="#custom">Design your own lens or mirror</a> &middot;
+  <a href="#cylinders">Cylindrical lenses</a> &middot;
+  <a href="#objective">Objective from a datasheet</a> &middot;
+  <a href="#black-boxes">Black boxes</a> &middot;
+  <a href="#move-lens">Move, flip, copy, delete</a> &middot;
+  <a href="#replace">Replace a lens</a> &middot;
+  <a href="#focal-points">Focal points and snapping</a> &middot;
+  <a href="#on-focus">Is a plane on a focal point?</a>
+</p>
+
+<h3 id="add-lens">Add a catalogue lens</h3>
+
+<ol class="steps">
+  <li>Choose <b>Lens</b>. The catalogue opens at the bottom left.</li>
+  <li>Type part of a part number (<code>AC254</code>), or filter and open the groups.</li>
+  <li>Select a lens, then click on the axis.</li>
+</ol>
+
+<p>
+  Thorlabs and Edmund Optics are covered: singlets, achromats, aspheres,
+  <a href="#cylinders">cylinders</a> and <a href="mirrors-scanners.html#oap">off-axis parabolas</a>. <b>Other</b> has
+  complete designs, such as camera lenses, eyepieces and patent objectives. Lens missing? Set the coating filter to
+  <b>All coatings</b>: only lenses that suit your wavelengths are listed at first.
+</p>
+
+<figure>
+  <a href="img/lens-browser.png" title="Open full size"><img src="img/lens-browser.png" alt="The lens catalogue open at the bottom left, searching for AC254-1"></a>
+  <figcaption>Searching for AC254-1.</figcaption>
+</figure>
+
+<h3 id="paraxial">Ideal (paraxial) lens</h3>
+
+<p>
+  Choose <b>Paraxial</b> and click on the axis, then set the focal length and diameter in the context
+  bar. Its <b>Aberrations</b> panel gives it <a href="seidel-lens.html">Seidel aberrations</a>.
+</p>
+
+<h3 id="custom">Design your own lens or mirror</h3>
+
+<p>
+  Choose <b>Custom</b>. With <b>Add custom lens</b> you design a glass singlet from its focal length,
+  diameter, glass and shape: best form, plano, biconvex or meniscus, spherical, aspheric or
+  cylindrical. <b>Add custom mirror</b> does the same for a curved mirror. Click on the axis to
+  place it; <b>Save part</b> keeps it for every design.
+</p>
+
+<figure>
+  <a href="img/custom-drawer.png" title="Open full size"><img src="img/custom-drawer.png" alt="The custom lens form: focal length, diameter, glass, shape, asphere and thickness, with the resulting radii"></a>
+  <figcaption>Designing a best-form singlet.</figcaption>
+</figure>
+
+<p>
+  To use a lens designed elsewhere, choose <b>File &rarr; Insert custom optics</b> and pick a Zemax
+  <code>.zmx</code> or Optiland <code>.json</code> file. Its lenses are placed as one assembly.
+</p>
+
+<h3 id="cylinders">Cylindrical lenses</h3>
+
+<p>
+  A cylinder is placed with its power in y. Select it and set <b>turned</b> to 90&deg; to put the
+  power in x. Click <b>y/z</b> in the corner of the side view to see the bench from above
+  (<b>x/z</b>). Focal lengths are given for each section, and at a line focus the PSF plot shows the
+  <a href="analyses.html#light-sheet">light sheet</a>.
+</p>
+
+<h3 id="objective">Objective from a datasheet</h3>
+
+<p>
+  No prescription for your objective? Press <kbd>O</kbd> and type its focal length, NA, immersion
+  and working distance. You get a perfect objective with the right back aperture.
+</p>
+
+<h3 id="black-boxes">Black boxes</h3>
+
+<p>
+  Some Thorlabs scan lenses and the Pacific Optica Cousa objective are sold without a prescription.
+  RayCrafter traces them from a model fitted to the vendor&rsquo;s data. Find them under the vendor
+  <b>Whitebox</b>. They need air on both sides and a wavelength in their range, and cannot be
+  exported to ZMX or STEP.
+</p>
+
+<h3 id="move-lens">Move, flip, copy, delete</h3>
+
+<p>
+  Drag a lens along the axis; drag it past its neighbour to swap them. Right-click for the rest, or
+  point at it and press <kbd>F</kbd> (flip) or <kbd>Delete</kbd>.
+</p>
+
+<h3 id="replace">Replace a lens</h3>
+
+<p>Right-click a lens:</p>
+
+<ul>
+  <li><b>Replace with same f&hellip;</b> lists lenses within 10% of its focal length.</li>
+  <li><b>Swap lens&hellip;</b> lists lenses of any focal length.</li>
+  <li><b>Replace with paraxial</b> puts an ideal lens in its place.</li>
+</ul>
+
+<p>
+  Pick one and press <b>Replace</b>. The new lens is placed so that the focus hardly moves.
+</p>
+
+<h3 id="focal-points">Focal points and snapping</h3>
+
+<p>
+  Point at a lens to see its focal points, <b>F</b> and <b>F&prime;</b>. As you drag, parts snap to
+  other focal points, foci, scanners and point sources; hold <kbd>Alt</kbd> to drag freely.
+  Right-click &rarr; <b>Move to</b> puts a part exactly on one of these planes.
+</p>
+
+<figure>
+  <a href="img/focal-points.png" title="Open full size"><img src="img/focal-points.png" alt="Two paraxial lenses forming a relay, with F and F prime of the second lens marked"></a>
+  <figcaption>A relay, with the second lens&rsquo;s focal points marked.</figcaption>
+</figure>
+
+<h3 id="on-focus">Is a plane on a focal point?</h3>
+
+<p>
+  A gap label says <b>= F</b> or <b>= F&prime;</b> when the plane at its end is on a focal point. If
+  replacing or flipping a lens moves a plane off one, a bar offers <b>Move back</b>.
+</p>
+
+<figure>
+  <a href="img/focus-notice.png" title="Open full size"><img src="img/focus-notice.png" alt="A bar above the side view saying the object plane was on F and is now 1.00 mm in front of it, with Move back and Dismiss buttons"></a>
+  <figcaption>After replacing a 10&nbsp;mm objective with a 9&nbsp;mm one.</figcaption>
+</figure>
+<nav class="pager">
+  <a href="window.html" rel="prev">← The window</a>
+  <a href="mirrors-scanners.html" rel="next">Mirrors, scanners and other parts →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>

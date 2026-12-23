@@ -26,24 +26,6 @@ nav.side a { display: block; color: var(--text); text-decoration: none; padding:
   border-radius: 8px; }
 nav.side a:hover { background: var(--panel); }
 nav.side a.here { background: var(--panel); border-color: var(--border); font-weight: 600; }
-nav.side .sub { margin: 3px 0 6px 12px; border-left: 1px solid var(--border); padding-left: 3px; }
-nav.side .sub a { font-size: 14.5px; color: var(--text-secondary); padding: 2px 8px; }
-nav.side .sub a:hover { color: var(--text); }
-
-/* Groups in the contents list open and close. The arrow in the heading shows which. */
-nav.side details { margin: 3px 0 4px 6px; }
-nav.side details > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px;
-  padding: 4px 9px; border: 1px solid transparent; border-radius: 8px; font-size: 15px; font-style: italic;
-  color: var(--text-secondary); }
-nav.side details > summary::-webkit-details-marker { display: none; }
-nav.side details > summary::before { content: "\25B8"; flex: none; width: 10px; font-size: 11px; font-style: normal;
-  color: var(--medallion-ring); }
-nav.side details[open] > summary::before { content: "\25BE"; }
-nav.side details > summary:hover { background: var(--panel); color: var(--text); }
-nav.side details > summary:focus-visible { outline-offset: -2px; }
-nav.side details > .sub { margin: 2px 0 4px 10px; }
-nav.side details details { margin: 2px 0 2px 0; }
-nav.side details details > summary { font-size: 14.5px; }
 
 /* The page itself: one sheet of paper. */
 main { min-width: 0; background: var(--paper); border: 1px solid var(--border); border-radius: 8px;
@@ -91,6 +73,13 @@ kbd { display: inline-block; font: 0.76em/1.5 var(--mono); background: var(--med
 .spaced-list { padding-left: 20px; }
 .spaced-list li { margin: 12px 0; }
 
+/* Links to the previous and next page, at the foot of each page of the user guide. */
+.pager { display: flex; justify-content: space-between; gap: 8px 24px; margin-top: 46px; padding-top: 14px;
+  border-top: 1px solid var(--border); font-size: 16px; line-height: 1.35; }
+.pager a { text-decoration: none; }
+.pager a:hover { text-decoration: underline; }
+.pager a[rel="next"] { margin-left: auto; text-align: right; }
+
 .table { overflow-x: auto; }
 table { border-collapse: collapse; font-size: 16px; line-height: 1.45; width: 100%; }
 th, td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid var(--border-soft); }
@@ -110,7 +99,7 @@ footer svg { display: block; width: 22px; height: 22px; fill: currentColor; }
 }
 @media print {
   html { background: none; }
-  nav.side { display: none; }
+  nav.side, .pager { display: none; }
   .wrap { display: block; }
   main { border: none; box-shadow: none; padding: 0; background: none; }
 }
@@ -152,6 +141,7 @@ nav.side:empty { display: none; }
 
 /* Tiles: a link to each page of a section, as a card with an optional picture. */
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 22px 0; }
+h3 + .tiles { margin-top: 10px; }
 .tiles.wide { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .tile { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; color: var(--text);
   text-decoration: none; background: var(--panel); border: 1px solid var(--border); border-top: 3px solid var(--accent);

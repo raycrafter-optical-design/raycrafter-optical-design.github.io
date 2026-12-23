@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analysis plots · RayCrafter docs</title>
-<meta name="description" content="RayCrafter's analysis plots: spot, MTF, wavefront, field of view, vignetting, colour, transmission, pulse dispersion and image simulation.">
+<meta name="description" content="RayCrafter's analysis plots: spot, ray fan, field of view, distortion, vignetting, back aperture, wavefront, PSF and MTF.">
 <link rel="stylesheet" href="theme/theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -15,26 +15,21 @@
 <nav class="side">
   <b>User guide</b>
   <a href="guide.html">Contents</a>
-  <details>
-    <summary>Using RayCrafter</summary>
-    <div class="sub">
-      <a href="tour.html#window">The window</a>
-      <a href="tour.html#tools">Tools and focus</a>
-      <a href="tour.html#lenses">Lenses</a>
-      <a href="tour.html#other-elements">Windows, media and mirrors</a>
-      <a href="tour.html#scanners">Scanners</a>
-      <a href="tour.html#cubes">Cage cubes</a>
-      <a href="tour.html#telescopes">Telescopes</a>
-      <a href="tour.html#gaps">Gaps and locks</a>
-      <a href="tour.html#assemblies">Assemblies and saved parts</a>
-      <a href="tour.html#apertures">Apertures, stop and detector</a>
-      <a href="tour.html#beams">Light and the source plane</a>
-      <a href="tour.html#evaluation-plane">Evaluation plane</a>
-      <a href="tour.html#beginner">Teaching</a>
-      <a href="tour.html#views">Designs and views</a>
-    </div>
-  </details>
+  <b>Start here</b>
+  <a href="first-design.html">Your first design</a>
+  <b>Guided examples</b>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  <b>Reference</b>
+  <a href="window.html">The window</a>
+  <a href="lenses.html">Lenses</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
   <a href="analyses.html" class="here">Analysis plots</a>
+  <a href="results.html">Other results</a>
   <a href="light-guide.html">Light guide (fibre end)</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
   <a href="files.html">Files and reports</a>
@@ -46,16 +41,12 @@
 <main>
 <h2 style="margin-top:10px">Analysis plots</h2>
 
-<p class="lead">What each plot under the side view shows, and the other results.</p>
+<p class="lead">What each plot under the side view shows. For the numbers in the status bar, image simulation and tolerancing, see <a href="results.html">other results</a>.</p>
 
 <p>
   Contents: <a href="#layout">Choosing plots</a> · <a href="#rays">Rays</a> ·
   <a href="#field">Field</a> · <a href="#wavefront">Wavefront</a> ·
-  <a href="#telescope-plots">Telescopes</a> · <a href="#report-only">In the report only</a> ·
-  <a href="#f-number">f-number</a> · <a href="#collimated">Collimated output</a> ·
-  <a href="#light-delivered">Light delivered</a> · <a href="#glass">Glass, coatings and
-  dispersion</a> · <a href="#image-simulation">Image simulation</a> ·
-  <a href="#tolerancing">Tolerance analysis</a>
+  <a href="#telescope-plots">Telescopes</a> · <a href="#report-only">In the report only</a>
 </p>
 
 <div class="note">
@@ -117,14 +108,14 @@
 
   <li>
     <b>Plane.</b> The plots are of the image plane, or of the
-    <a href="tour.html#evaluation-plane">evaluation plane</a> while it is ticked (not Detector,
+    <a href="light.html#evaluation-plane">evaluation plane</a> while it is ticked (not Detector,
     Footprints, Card or Back aperture).
   </li>
 
   <li>
     <b>Angles.</b> Plots against field angle swing the selected field about the
-    <a href="tour.html#source">source plane</a>, or about the stop if the fields
-    <a href="tour.html#stop">fill it</a>.
+    <a href="light.html#source">source plane</a>, or about the stop if the fields
+    <a href="light.html#stop">fill it</a>.
   </li>
 
   <li>
@@ -144,7 +135,7 @@
   <li><b>Spot</b>: where the rays land, each field centred on its own spot. The circle is the Airy disc.</li>
 
   <li>
-    <b>Detector</b>: where the light meets the <a href="tour.html#detector">detector</a>, and the
+    <b>Detector</b>: where the light meets the <a href="light.html#detector">detector</a>, and the
     share that lands on it. Needs a detector or a tissue phantom.
   </li>
 
@@ -211,7 +202,7 @@
 <h3 id="back-aperture">Back aperture</h3>
 
 <p>
-  First mark a <a href="tour.html#back-aperture">back aperture</a>. <b>Footprint</b> shows each beam
+  First mark a <a href="light.html#back-aperture">back aperture</a>. <b>Footprint</b> shows each beam
   on it and the share inside. <b>Beam centre</b> shows how far the beam moves as it is scanned: a
   flat line at zero means the scanner is imaged onto it. <b>Power</b> shows the share that gets
   through.
@@ -249,14 +240,14 @@
 <h3 id="light-sheet">Light sheet</h3>
 
 <p>
-  At the line focus of a <a href="tour.html#cylinders">cylindrical lens</a>, the PSF plot shows the
+  At the line focus of a <a href="lenses.html#cylinders">cylindrical lens</a>, the PSF plot shows the
   light sheet instead: its thickness, and how far it stays thin. Zernike, Star test, Eyepiece, the
   Seidel coefficients, teaching overlays and image simulation do not work with cylinders.
 </p>
 
 <h2 id="telescope-plots">Telescopes</h2>
 
-<p>These appear with a <a href="tour.html#telescopes">telescope</a> on the bench:</p>
+<p>These appear with a <a href="mirrors-scanners.html#telescopes">telescope</a> on the bench:</p>
 
 <ul>
   <li><b>Star test</b>: a star inside, at and outside focus.</li>
@@ -286,89 +277,10 @@
     against wavelength.
   </li>
 </ul>
-
-<h2 id="f-number">f-number</h2>
-
-<p>
-  <b>Ratio</b> in the status bar is the focal length divided by the width of the beam that gets
-  through.
-</p>
-
-<div class="note warn">
-  <p>
-    <b>This can differ from Zemax.</b> When a rim clips the beam, RayCrafter&rsquo;s f-number grows;
-    Zemax&rsquo;s usually ignores apertures.
-    <a href="https://raycrafter.org/evaluation/designs/from_raycrafter/clipped_negative_lens/HTML_summary/index.html">An
-    example</a>.
-  </p>
-</div>
-
-<h2 id="collimated">Collimated output</h2>
-
-<p>
-  When the light leaves collimated (RMS divergence below 1&nbsp;mrad), the status bar shows its
-  <b>divergence</b>, <b>diameter</b> and <b>angular magnification</b> instead of a spot size. To
-  collimate a design, <a href="tour.html#optimise-gap">let RayCrafter find the gap</a>.
-</p>
-
-<h2 id="light-delivered">Light delivered</h2>
-
-<p>
-  With object points or a light guide, the status bar shows <b>Light
-  delivered</b>: of the light the objective collects, the share that reaches the detector (or the
-  image plane). Click it to see where the rest is lost. The objective is everything up to the
-  <a href="tour.html#back-aperture">back aperture</a>, or else the first element. For
-  scattered light, see the <a href="tissue-phantom.html">tissue phantom</a>.
-</p>
-
-<h2 id="glass">Glass, coatings and pulse dispersion</h2>
-
-<p>
-  Click <b>Glass/coatings</b> in the status bar for each lens&rsquo;s transmission and <b>group delay
-  dispersion</b> (GDD), and for what they do to a short pulse.
-</p>
-
-<figure class="small">
-  <a href="img/glass.png" title="Open full size"><img src="img/glass.png" alt="A table of transmission and GDD for two lenses at 920 nm, and the output duration of a 100 fs pulse"></a>
-  <figcaption>Two near-infrared achromats at 920&nbsp;nm.</figcaption>
-</figure>
-
-<ul>
-  <li>
-    Each coating is taken to reflect as much as its vendor&rsquo;s published limit. Outside its
-    range, the surface counts as uncoated.
-  </li>
-
-  <li>GDD counts glass on the bench only: no coatings, air or third-order dispersion.</li>
-</ul>
-
-<h2 id="image-simulation">Image simulation</h2>
-
-<p>
-  <b>View &rarr; Image simulation</b> shows a picture as the design images it, with blur, distortion,
-  colour fringes and shading. Choose a picture or load your own, set its width, and press
-  <b>Render</b>. Press it again after changing the design.
-</p>
-
-<figure>
-  <a href="img/image-simulation.png" title="Open full size"><img src="img/image-simulation.png" alt="A chessboard and its image through a single lens, with colour fringes and blur"></a>
-  <figcaption>A chessboard through a plano-convex lens, in white light.</figcaption>
-</figure>
-
-<p>It has no diffraction, so a very good system looks perfect.</p>
-
-<h2 id="tolerancing">Tolerance analysis</h2>
-
-<p>
-  <b>Analyse &rarr; Tolerance analysis</b> asks how good a real build will be, with every lens a
-  little off. Set the mounting tolerances (the defaults are
-  estimates for Thorlabs lens tubes) and press
-  <b>Run</b>. A report opens in your browser: which tolerances matter most, how tight each must be,
-  and how good the simulated builds are. It is saved beside the design file; <b>Analyse &rarr; Saved
-  tolerance reports</b> opens it again. Save the design first, or the report is only temporary.
-</p>
-
-<p>Tolerancing has not been compared with Zemax.</p>
+<nav class="pager">
+  <a href="designs.html" rel="prev">← Designs and views</a>
+  <a href="results.html" rel="next">Other results →</a>
+</nav>
 </main>
 </div>
 
@@ -376,5 +288,9 @@
   Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
   <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
 </footer>
+<script>
+if (['f-number', 'collimated', 'light-delivered', 'glass', 'image-simulation', 'tolerancing'].includes(location.hash.slice(1)))
+  location.replace('results.html' + location.hash);
+</script>
 </body>
 </html>

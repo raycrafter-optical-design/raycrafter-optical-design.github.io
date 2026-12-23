@@ -7,7 +7,8 @@ served with GitHub Pages at raycrafter.org. Plain HTML: no build step.
   (`guide.html`), Teaching (`teaching.html`) and Validation (`validation.html`). All but Install
   have a link in the top bar; Install is reached from the home page's Install button
 - `scripts/nav.html`: each section's contents list. A page belongs to the section whose list links
-  to it. After editing it, or adding a page, run `python3 scripts/set_nav.py`
+  to it. After editing it, or adding a page, run `python3 scripts/set_nav.py`, which copies the list
+  into each page and writes the previous/next links at the foot of the user guide's pages
 - `theme/`: the theme shared with the Zemax comparison and tissue phantom sites, which link it from
   raycrafter.org. `theme.css` holds the colours, lettering and top bar style, and `topbar.js` draws
   the top bar. A mistake here shows on all three sites, so preview a page of each before pushing.

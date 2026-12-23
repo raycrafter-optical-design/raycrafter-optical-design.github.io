@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light, apertures and detector · RayCrafter docs</title>
+<meta name="description" content="Fields, the source plane, object points, apertures, obstructions, the stop, the back aperture, the detector and the evaluation plane in RayCrafter.">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <b>User guide</b>
+  <a href="guide.html">Contents</a>
+  <b>Start here</b>
+  <a href="first-design.html">Your first design</a>
+  <b>Guided examples</b>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  <b>Reference</b>
+  <a href="window.html">The window</a>
+  <a href="lenses.html">Lenses</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="light.html" class="here">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+</nav>
+<main>
+<h2 style="margin-top:10px">Light, apertures and detector</h2>
+
+<p class="lead">What light enters the design, what limits it on the way, and where it is measured.</p>
+
+<p>
+  Contents: <a href="#beams">Light and the source plane</a> &middot;
+  <a href="#apertures">Apertures, stop and detector</a> &middot;
+  <a href="#evaluation-plane">Evaluation plane</a>
+</p>
+
+<h2 id="beams">Light and the source plane</h2>
+
+<h3 id="fields">Fields</h3>
+
+<p>
+  A <b>field</b> is one beam or object point. With nothing selected, the context bar edits the
+  selected field, or <b>All fields</b>. For everything else open the light editor: the button at the
+  bottom right, or <kbd>R</kbd>.
+</p>
+
+<figure class="small">
+  <a href="img/field-panel.png" title="Open full size"><img src="img/field-panel.png" alt="The light editor: light type, the table of fields, offsets, profile, colour, rays per field and an end view of the beams"></a>
+  <figcaption>The light editor.</figcaption>
+</figure>
+
+<ul>
+  <li>
+    <b>Light</b>: beams (an object at infinity), <a href="#finite-object">object points</a>, a
+    <a href="light-guide.html">light guide</a> or a <a href="tissue-phantom.html">tissue
+    phantom</a>.
+  </li>
+
+  <li>
+    <b>The table</b>: click a value and type. <b>+</b> copies the selected field, <b>&minus;</b>
+    removes it, and <b>&lambda;</b> traces every angle at each wavelength you type.
+  </li>
+
+  <li><b>Uniform</b> or <b>Gaussian</b>: the beam&rsquo;s profile.</li>
+
+  <li><b>Colour by</b>: wavelength, angle, offset or your own choice. It changes only the drawing.</li>
+
+  <li><b>Rays per field</b>: how many are drawn. It does not change the analyses.</li>
+</ul>
+
+<h3 id="source">The source plane</h3>
+
+<p>
+  A beam&rsquo;s width, offset, angle and vergence (how much it converges) are set at the <b>source plane</b>, and beams at
+  several angles pivot on it. It sits at the front of the first lens and moves with it. To put it
+  elsewhere, right-click the <b>source</b> label, unlock it, then drag it or type the gap.
+</p>
+
+<h3 id="finite-object">Object points</h3>
+
+<p>
+  Set <b>Light</b> to <b>Object points</b>. Each field is then a point on the source plane, now
+  called <b>object</b>, with a height and an NA. The status bar adds the magnification and
+  <a href="results.html#light-delivered">Light delivered</a>.
+</p>
+
+<figure>
+  <a href="img/microscope.png" title="Open full size"><img src="img/microscope.png" alt="A microscope with an object plane, a paraxial objective and a real tube lens, with the spot, distortion and MTF plots"></a>
+  <figcaption>The Basic microscope example with a real tube lens.</figcaption>
+</figure>
+
+<h2 id="apertures">Apertures, stop and detector</h2>
+
+<h3 id="add-aperture">Aperture</h3>
+
+<p>
+  Choose <b>Aperture</b> and click on the axis. It starts open: select it and close it with the
+  slider. It has no thickness, so it can go inside a locked gap or an assembly.
+</p>
+
+<h3 id="obstructions">Obstruction</h3>
+
+<p>
+  Press <kbd>B</kbd> for a disc, ellipse or rectangle that blocks the middle of the beam, with spider
+  vanes if you want them.
+</p>
+
+<h3 id="stop">Aperture stop</h3>
+
+<p>
+  Right-click a lens, aperture or curved mirror &rarr; <b>Aperture stop</b>. This does not change the
+  light until you tick <b>Fields fill the stop</b> in the <a href="#fields">light editor</a>: every
+  field is then aimed to fill it, or a set percentage of it.
+</p>
+
+<figure>
+  <a href="img/aperture-stop.png" title="Open full size"><img src="img/aperture-stop.png" alt="Two beams filling an aperture stop between two paraxial lenses"></a>
+  <figcaption>Two beams filling a 6&nbsp;mm stop. Both chief rays pass through its centre.</figcaption>
+</figure>
+
+<h3 id="back-aperture">Back aperture</h3>
+
+<p>
+  Right-click a lens or aperture &rarr; <b>Back aperture</b> to see the beams on it in the
+  <a href="analyses.html#back-aperture">Back aperture</a> plot. It changes no optics.
+</p>
+
+<h3 id="detector">Detector and image surface</h3>
+
+<p>
+  Choose <b>Detector</b>, set its shape and size, and click: the image plane moves there. The
+  <b>Detector</b> plot shows how much of each field lands on it. Set <b>NA</b> or <b>Half-angle</b>
+  if the sensor only accepts light within a cone.
+</p>
+
+<figure>
+  <a href="img/detector.png" title="Open full size"><img src="img/detector.png" alt="A rectangular detector on a defocused image plane, with the Detector plot showing 100% of one field and 11% of another on it"></a>
+  <figcaption>A 4 &times; 3&nbsp;mm detector takes all of one beam and 11% of the other.</figcaption>
+</figure>
+
+<p>
+  Click the image line to curve the image surface (<b>Tangential R</b>, <b>Sagittal R</b>,
+  <b>Bowl</b>) or give it a clear radius.
+</p>
+
+<h2 id="evaluation-plane">Evaluation plane</h2>
+
+<p>
+  The analyses describe the image plane. To look somewhere else, such as an intermediate image, tick
+  <b>Evaluation plane</b> above the plots, then drag the indigo line or type its z. The button beside
+  the box moves it to the nearest focus. The design does not change.
+</p>
+<nav class="pager">
+  <a href="gaps.html" rel="prev">← Gaps and assemblies</a>
+  <a href="designs.html" rel="next">Designs and views →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>

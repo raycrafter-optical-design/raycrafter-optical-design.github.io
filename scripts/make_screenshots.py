@@ -491,8 +491,40 @@ def seidel_lens_pictures(app: QApplication, output_dir: Path) -> None:
     save(window, output_dir, "seidel-panel")
 
 
+def walkthrough_pictures(app: QApplication, output_dir: Path) -> None:
+    """The guide's walkthroughs: the finished beam expander of "Your first design", and the
+    scan path example with its aperture closed to an 18 mm back aperture."""
+    window = new_window(app)
+    model = window.model
+    model.state.fields[0].diameter_mm = 5.0
+    model.add_lens("AC254-050-A")
+    model.add_lens("AC254-150-A")
+    model.flip_lens(1)
+    model.set_gap(0, 189.490)  # what "Collimate output…" finds with the second lens turned round
+    model.set_gap_locked(0, True)
+    model.autofocus()
+    redraw_design(app, window)
+    show_plots(window, Mode.SUMMARY, window.spot_panel, window.footprint_panel, window.opd_fan_panel)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save(window, output_dir, "first-design")
+
+    window = new_window(app)
+    model = window.model
+    model.new_design_from_example("Galvo pair, scan and tube lens")
+    model.set_aperture_diameter(4, 18.0)
+    redraw_design(app, window)
+    show_plots(
+        window, Mode.FIELD, window.footprint_panel, window.curvature_panel, window.back_aperture_panel
+    )
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save(window, output_dir, "example-scan")
+
+
 PICTURES = {
     "main-window": main_window_pictures,
+    "walkthroughs": walkthrough_pictures,
     "gaps": gap_pictures,
     "focal-points": focal_point_pictures,
     "stop": stop_pictures,

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirrors, scanners and other parts · RayCrafter docs</title>
+<meta name="description" content="Windows, immersion media, mirrors, off-axis parabolas, scanners, cage cubes and telescopes in RayCrafter.">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <b>User guide</b>
+  <a href="guide.html">Contents</a>
+  <b>Start here</b>
+  <a href="first-design.html">Your first design</a>
+  <b>Guided examples</b>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  <b>Reference</b>
+  <a href="window.html">The window</a>
+  <a href="lenses.html">Lenses</a>
+  <a href="mirrors-scanners.html" class="here">Mirrors, scanners and other parts</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+</nav>
+<main>
+<h2 style="margin-top:10px">Mirrors, scanners and other parts</h2>
+
+<p class="lead">Everything on the bench that is not a lens: windows, immersion media, mirrors, scanners, cage cubes and whole telescopes.</p>
+
+<p>
+  Contents: <a href="#other-elements">Windows, media and mirrors</a> &middot;
+  <a href="#scanners">Scanners</a> &middot;
+  <a href="#cubes">Cage cubes</a> &middot;
+  <a href="#telescopes">Telescopes</a>
+</p>
+
+<h2 id="other-elements">Windows, media and mirrors</h2>
+
+<h3 id="windows">Windows</h3>
+
+<p>
+  Choose <b>Window</b> and set the diameter, thickness, material and coating. Select a placed window
+  to <b>tilt</b> it, up to 60&deg;.
+</p>
+
+<h3 id="media">Immersion media</h3>
+
+<p>
+  Choose <b>Immersion</b>, pick a medium, and click a gap to fill it. Select a filled gap and press
+  <kbd>Delete</kbd> to empty it.
+</p>
+
+<h3 id="mirrors">Mirrors</h3>
+
+<p>
+  Choose <b>Mirror</b> and set its shape in the context bar: a flat <b>fold mirror</b>, or a curved
+  one (<b>Sphere</b>, <b>Parabola</b>, <b>Other conic</b>). Tick <b>Scan&nbsp;&plusmn;</b> to make a
+  flat mirror scan.
+</p>
+
+<p>
+  The side view stays straight, whatever the mirrors do. Click <b>Fold</b> in its corner to see the
+  path folded, or <a href="designs.html#view-3d">3D</a> to see it in space.
+</p>
+
+<h3 id="oap">Off-axis parabolas</h3>
+
+<p>
+  Off-axis parabolas are in the lens catalogue, under <b>Off-axis parabolas</b>, and snap by their focal points as
+  lenses do. <b>Flip orientation</b> swaps which side the focus is on. Dotted lines show the true
+  focus (<b>View &rarr; Focus guides</b>).
+</p>
+
+<h2 id="scanners">Scanners</h2>
+
+<p>
+  <b>Scanner</b> has 34 real galvo and resonant scanners from Thorlabs, ScannerMAX and Novanta, with their
+  mirror outlines, pivots and largest angles. Choose one, then click on the axis.
+</p>
+
+<figure>
+  <a href="img/scanner-drawer.png" title="Open full size"><img src="img/scanner-drawer.png" alt="The scanner drawer: a list of parts, the two mirrors of a GVS002 drawn to scale, and its specifications"></a>
+  <figcaption>A close-coupled galvo pair. Each of its mirrors can also be used alone.</figcaption>
+</figure>
+
+<p>Select a placed scanner to set, in the context bar:</p>
+
+<ul>
+  <li><b>Orientation</b>: the way it sends the light.</li>
+  <li><b>Scan&nbsp;&plusmn;</b> and <b>Angles</b>: how far it scans, and how many positions are drawn.</li>
+  <li><b>Fill</b>: the beam&rsquo;s width as a share of the mirror&rsquo;s.</li>
+  <li><b>Pattern</b>, with two or more scanners.</li>
+</ul>
+
+<p>
+  The scanners set the beams&rsquo; angles, so the light must be beams of one wavelength. RayCrafter
+  warns when the beam is too wide for a scanner.
+</p>
+
+<figure>
+  <a href="img/scan-engine.png" title="Open full size"><img src="img/scan-engine.png" alt="The parabolic scan engine example: two galvos, two off-axis parabolas and a scan lens, with the scanned spots on the alignment card"></a>
+  <figcaption>
+    The Parabolic scan engine example: two off-axis parabolas between two galvos, then a scan lens.
+    Bottom left: the scanned spots on the alignment card.
+  </figcaption>
+</figure>
+
+<h2 id="cubes">Cage cubes</h2>
+
+<p>
+  <b>Cube</b> has six Thorlabs cage cubes. Choose what it <b>holds</b> (a mirror, a dichroic that
+  reflects or transmits, or nothing) and turn it with the two round buttons. The cube clips the light
+  as its real bores do. Click a placed cube to change it.
+</p>
+
+<figure>
+  <a href="img/cube-drawer.png" title="Open full size"><img src="img/cube-drawer.png" alt="The cage cube drawer: a list of cubes, a cut-away picture of a DFM1/M with a mirror, and its cross-section"></a>
+  <figcaption>A DFM1/M holding a mirror.</figcaption>
+</figure>
+
+<h2 id="telescopes">Telescopes</h2>
+
+<p>
+  The <b>Instruments</b> menu builds a complete telescope from a few numbers: <b>Newtonian</b>,
+  <b>refractor</b>, <b>Schmidt-Cassegrain</b> or <b>Hubble</b>. It starts a new design.
+</p>
+
+<ul>
+  <li>Select it and click <b>Inputs&hellip;</b> in the context bar to change its numbers.</li>
+  <li>
+    Its parts are locked together. Right-click &rarr; <b>Detach instrument</b> to edit them one by
+    one.
+  </li>
+  <li>
+    Choose an <b>eyepiece</b> beside it to see double stars or Jupiter
+    <a href="analyses.html#telescope-plots">through it</a>.
+  </li>
+</ul>
+
+<figure>
+  <a href="img/telescope.png" title="Open full size"><img src="img/telescope.png" alt="A Schmidt-Cassegrain telescope with an eyepiece, drawn folded, with its wavefront map, PSF and the double star Albireo in the eyepiece"></a>
+  <figcaption>A Schmidt-Cassegrain and its eyepiece. Bottom right: the double star Albireo.</figcaption>
+</figure>
+<nav class="pager">
+  <a href="lenses.html" rel="prev">← Lenses</a>
+  <a href="gaps.html" rel="next">Gaps and assemblies →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>

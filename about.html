@@ -21,9 +21,9 @@
 <h2 style="margin-top:10px">What is RayCrafter?</h2>
 
 <p class="lead">
-  RayCrafter is not another lens design package. It is design software tailored for optical systems built
-  with off-the-shelf parts. Built-in catalogues provide access to commonly available lenses, scanners, and key optomechanical components.
-  These can quickly be assembled into accurate models. The process is interactive and user-friendly.
+  RayCrafter is optical design software for systems built from off-the-shelf parts. You work with
+  whole lenses, not surfaces: pick one from the catalogue, place it on the axis, and the rays and
+  plots follow as you drag it.
 </p>
 
 <figure>
@@ -31,19 +31,24 @@
 </figure>
 
 <p>
-  Custom microscopes and other instruments are often built purely from off-the-shelf lenses.
-  RayCrafter caters to this need.
-  It works at the level of lenses rather than surfaces, allowing it to offer a streamlined and intuitive user experience.
-  It is also a teaching tool: students can explore ideal lenses, add aberrations to them, replace them with real lenses, and so on.
+  Most custom microscopes are built entirely from catalogue lenses, yet lens design software is
+  made for designing the lenses themselves. RayCrafter is made for the other job: choosing parts,
+  spacing them, and finding out how good the result is before you order anything.
 </p>
+
+<ul>
+  <li><b>Fast.</b> Catalogues of lenses, scanners and cage cubes are built in. A design takes minutes: <a href="first-design.html">try one</a>.</li>
+  <li><b>Trustworthy.</b> Its results are checked against Zemax OpticStudio.</li>
+  <li><b>Good for teaching.</b> Start with ideal lenses, add aberrations one at a time, then swap in real lenses.</li>
+</ul>
 
 <h2 id="zemax">Powered by Optiland, checked against Zemax</h2>
 
 <p>
   RayCrafter is based on <a href="https://github.com/HarrisonKramer/optiland">Optiland</a>, an open-source Python optical design library.
-  RayCrafter is <a href="https://raycrafter.org/evaluation/">checked against Zemax OpticStudio</a> on dozens of test designs: some made in Zemax and
-  others in RayCrafter.
-  Over 1000 results are compared (focal lengths, spot sizes, ray and wavefront errors, Strehl ratios, MTF, distortion, field curvature, and more) with excellent overall agreement.
+  It is <a href="https://raycrafter.org/evaluation/">checked against Zemax OpticStudio</a> on over
+  100 designs, some made in Zemax and others in RayCrafter. More than 2000 results are compared,
+  from focal lengths and spot sizes to Strehl ratios, MTF and distortion, and about 95% match.
 </p>
 
 <div class="note warn">
@@ -68,15 +73,15 @@
   </li>
 
   <li>
-    <b>More than lenses.</b> <a href="tour.html#mirrors">Fold mirrors</a>,
-    <a href="tour.html#windows">windows</a>, <a href="tour.html#media">immersion media</a>,
-    <a href="tour.html#apertures">apertures</a> and an aperture stop the light can fill, a
-    <a href="tour.html#detector">detector</a> and a curved image surface.
+    <b>More than lenses.</b> <a href="mirrors-scanners.html#mirrors">Fold mirrors</a>,
+    <a href="mirrors-scanners.html#windows">windows</a>, <a href="mirrors-scanners.html#media">immersion media</a>,
+    <a href="light.html#apertures">apertures</a> and an aperture stop the light can fill, a
+    <a href="light.html#detector">detector</a> and a curved image surface.
   </li>
 
   <li>
-    <b>Light.</b> Any number of <a href="tour.html#fields">beams</a>, uniform or Gaussian, each with
-    its own width, angle, vergence, offset and wavelength; <a href="tour.html#finite-object">points
+    <b>Light.</b> Any number of <a href="light.html#fields">beams</a>, uniform or Gaussian, each with
+    its own width, angle, vergence, offset and wavelength; <a href="light.html#finite-object">points
     of a finite object</a>; galvo scanners. RayCrafter also includes fibre outputs and even a
     <a href="tissue-phantom.html">tissue phantom model</a>.
   </li>
@@ -84,20 +89,20 @@
   <li>
     <b>Analysis.</b> <a href="analyses.html">Spot, through-focus, MTF, ray fan, field curvature,
     distortion, PSF and Strehl ratio, vignetting, colour, Seidel coefficients</a> and more, at the
-    image plane or at any <a href="tour.html#evaluation-plane">evaluation plane</a>;
-    <a href="analyses.html#tolerancing">tolerance analysis</a>; a <a href="tour.html#view-3d">3D
+    image plane or at any <a href="light.html#evaluation-plane">evaluation plane</a>;
+    <a href="results.html#tolerancing">tolerance analysis</a>; a <a href="designs.html#view-3d">3D
     view</a>.
   </li>
 
   <li>
-    <b>Lasers and scanning.</b> <a href="analyses.html#collimated">Collimated output</a>, the beams
+    <b>Lasers and scanning.</b> <a href="results.html#collimated">Collimated output</a>, the beams
     on a <a href="analyses.html#back-aperture">back aperture</a>,
-    <a href="analyses.html#glass">glass losses and pulse dispersion</a>, and the
-    <a href="analyses.html#light-delivered">light delivered</a> to a detector.
+    <a href="results.html#glass">glass losses and pulse dispersion</a>, and the
+    <a href="results.html#light-delivered">light delivered</a> to a detector.
   </li>
 
   <li>
-    <b>Compare designs.</b> Keep <a href="tour.html#designs">named variants</a> in one project and
+    <b>Compare designs.</b> Keep <a href="designs.html#designs">named variants</a> in one project and
     view them side by side.
   </li>
 
@@ -109,12 +114,12 @@
 
   <li>
     <b>Scripts and AI agents.</b> A <a href="python-api.html">Python API</a>, an
-    <a href="tour.html#ipython">iPython console</a> in the window, and an <a href="agents.html">MCP
+    <a href="designs.html#ipython">iPython console</a> in the window, and an <a href="agents.html">MCP
     server</a> so that AI agents can build, critique and optimise designs.
   </li>
 
   <li>
-    <b>Teaching.</b> <a href="tour.html#teaching">Teaching overlays</a>,
+    <b>Teaching.</b> <a href="designs.html#teaching">Teaching overlays</a>,
     <a href="lessons/index.html">optics tutorials</a> and a <a href="seidel-lens.html">lens with
     Seidel aberrations</a> on sliders.
   </li>

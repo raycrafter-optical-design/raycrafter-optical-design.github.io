@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An imaging path · RayCrafter docs</title>
+<meta name="description" content="A guided example: a microscope imaging a sample onto a camera, with a real tube lens, a detector and the light that reaches it.">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <b>User guide</b>
+  <a href="guide.html">Contents</a>
+  <b>Start here</b>
+  <a href="first-design.html">Your first design</a>
+  <b>Guided examples</b>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html" class="here">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  <b>Reference</b>
+  <a href="window.html">The window</a>
+  <a href="lenses.html">Lenses</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+</nav>
+<main>
+
+<h2 style="margin-top:10px">An imaging path</h2>
+
+<p class="lead">
+  A microscope imaging a sample onto a camera. Does the image fit the sensor, and how much light
+  arrives?
+</p>
+
+<h2 id="open">1. Open the example</h2>
+
+<p>
+  Choose <b>File &rarr; New from Example &rarr; Basic microscope</b>. Two ideal lenses, a
+  10&nbsp;mm objective and a 200&nbsp;mm tube lens, image a sample at &times;20.
+</p>
+
+<p>
+  The light here is <a href="light.html#finite-object">object points</a>, not beams: one point on
+  the axis and one 0.5&nbsp;mm off it, each sending a cone of NA&nbsp;0.25 into the objective. The
+  status bar shows the magnification, and <b>Light delivered</b>: 98% of what the objective
+  collects reaches the image.
+</p>
+
+<h2 id="real">2. Use a real tube lens</h2>
+
+<p>
+  Right-click the tube lens, choose <b>Replace with same f&hellip;</b> and pick
+  <code>ACT508-200-A</code>. Then click <b>Spot</b> at the bottom left to refocus.
+</p>
+<figure>
+  <a href="img/microscope.png" title="Open full size"><img src="img/microscope.png" alt="The Basic microscope example with a catalogue tube lens: two object points imaged at 20 times, with spot diagram, distortion and MTF plots"></a>
+  <figcaption>The example with a real tube lens.</figcaption>
+</figure>
+
+<p>
+  On the axis nothing changes. At the edge of the field the spot grows to 8.5&nbsp;&micro;m RMS,
+  still well inside the 26&nbsp;&micro;m Airy radius: this achromat is good enough.
+</p>
+
+<h2 id="detector">3. Add the camera</h2>
+
+<p>
+  Press <kbd>D</kbd>, choose a 13.3&nbsp;&times;&nbsp;13.3&nbsp;mm rectangle and click on the
+  bench. The <a href="light.html#detector">detector</a> goes on the image plane.
+</p>
+
+<p>
+  At &times;20 the 1&nbsp;mm field makes a 20&nbsp;mm image, too big for the sensor. The
+  <b>Detector</b> plot shows the off-axis point missing it altogether, and Light delivered falls to
+  55%. Click it to see where the rest goes: 42% lands beside the detector.
+</p>
+
+<h2 id="fit">4. Make it fit</h2>
+
+<p>
+  Replace the tube lens again, this time with <b>Swap lens&hellip;</b> and
+  <code>AC508-100-A</code>, and refocus. The magnification halves to &times;10, the image is
+  10&nbsp;mm across and both points land on the sensor. Light delivered is back to 98%, and the
+  distortion is 0.4%.
+</p>
+
+<h2 id="picture">5. See the picture</h2>
+
+<p>
+  <b>View &rarr; <a href="results.html#image-simulation">Image simulation</a></b> shows a test
+  picture as this design would image it.
+</p>
+
+<h2 id="next">Take it further</h2>
+
+<ul>
+  <li>Replace the ideal objective with <a href="lenses.html#objective">one from a datasheet</a> or a real design from the catalogue.</li>
+  <li>Imaging light from a fibre? Use a <a href="light-guide.html">light guide</a>.</li>
+  <li>Collecting fluorescence from deep in tissue? Use the <a href="tissue-phantom.html">tissue phantom</a>.</li>
+</ul>
+<nav class="pager">
+  <a href="example-scan.html" rel="prev">← A scan path</a>
+  <a href="example-real.html" rel="next">From ideal to real →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>

@@ -15,26 +15,21 @@
 <nav class="side">
   <b>User guide</b>
   <a href="guide.html">Contents</a>
-  <details>
-    <summary>Using RayCrafter</summary>
-    <div class="sub">
-      <a href="tour.html#window">The window</a>
-      <a href="tour.html#tools">Tools and focus</a>
-      <a href="tour.html#lenses">Lenses</a>
-      <a href="tour.html#other-elements">Windows, media and mirrors</a>
-      <a href="tour.html#scanners">Scanners</a>
-      <a href="tour.html#cubes">Cage cubes</a>
-      <a href="tour.html#telescopes">Telescopes</a>
-      <a href="tour.html#gaps">Gaps and locks</a>
-      <a href="tour.html#assemblies">Assemblies and saved parts</a>
-      <a href="tour.html#apertures">Apertures, stop and detector</a>
-      <a href="tour.html#beams">Light and the source plane</a>
-      <a href="tour.html#evaluation-plane">Evaluation plane</a>
-      <a href="tour.html#beginner">Teaching</a>
-      <a href="tour.html#views">Designs and views</a>
-    </div>
-  </details>
+  <b>Start here</b>
+  <a href="first-design.html">Your first design</a>
+  <b>Guided examples</b>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  <b>Reference</b>
+  <a href="window.html">The window</a>
+  <a href="lenses.html">Lenses</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
   <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
   <a href="light-guide.html">Light guide (fibre end)</a>
   <a href="tissue-phantom.html" class="here">Scattering tissue phantom</a>
   <a href="files.html">Files and reports</a>
@@ -61,21 +56,21 @@
 
 <ol class="steps">
   <li>
-    Open the <a href="tour.html#fields">light editor</a> (<kbd>R</kbd>) and set <b>Light</b> to
+    Open the <a href="light.html#fields">light editor</a> (<kbd>R</kbd>) and set <b>Light</b> to
     <b>Tissue phantom (beta)</b>.
   </li>
   <li>Choose a <b>Preset</b>, or type your tissue&rsquo;s values.</li>
   <li>Set the <b>Emitter</b>&rsquo;s shape, size and <b>depth</b>: the depth you focus at.</li>
   <li>
-    Mark the objective&rsquo;s <a href="tour.html#back-aperture">back aperture</a>. Everything in
+    Mark the objective&rsquo;s <a href="light.html#back-aperture">back aperture</a>. Everything in
     front of it counts as the objective; with none marked, the first element that is not a window
     does.
   </li>
 </ol>
 
 <p>
-  The tissue&rsquo;s top is the <a href="tour.html#source">object plane</a>. For a coverslip, put a
-  <a href="tour.html#windows">window</a> right against it. Without one, fill the first gap with what is
+  The tissue&rsquo;s top is the <a href="light.html#source">object plane</a>. For a coverslip, put a
+  <a href="mirrors-scanners.html#windows">window</a> right against it. Without one, fill the first gap with what is
   above the tissue: water for a dipping objective.
 </p>
 
@@ -210,6 +205,10 @@ for depth in result.depths:
   microscopy,&rdquo; <i>Optics Express</i> 19(16), 15348&ndash;15362 (2011).
   <a href="https://doi.org/10.1364/OE.19.015348">doi:10.1364/OE.19.015348</a>
 </p>
+<nav class="pager">
+  <a href="light-guide.html" rel="prev">← Light guide (fibre end)</a>
+  <a href="files.html" rel="next">Files and reports →</a>
+</nav>
 </main>
 </div>
 
