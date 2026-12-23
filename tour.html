@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Using RayCrafter · RayCrafter docs</title>
-<meta name="description" content="This page has been split into six: the window, lenses, mirrors and scanners, gaps, light, and designs.">
+<meta name="description" content="This page has been split into eight: the window, lenses, mirrors and scanners, gaps, light, and designs.">
 <link rel="stylesheet" href="theme/theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,17 +13,19 @@
 
 <div class="wrap">
 <nav class="side">
-  <b>User guide</b>
   <a href="guide.html">Contents</a>
-  <b>Start here</b>
+  <details open>
+  <summary>Start here</summary>
   <a href="first-design.html">Your first design</a>
-  <b>Guided examples</b>
   <a href="example-scan.html">A scan path</a>
   <a href="example-imaging.html">An imaging path</a>
   <a href="example-real.html">From ideal to real</a>
-  <b>Reference</b>
+  </details>
+  <details open>
+  <summary>Reference</summary>
   <a href="window.html">The window</a>
-  <a href="lenses.html">Lenses</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="lenses.html">Catalogue lenses and blackboxes</a>
   <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
   <a href="gaps.html">Gaps and assemblies</a>
   <a href="light.html">Light, apertures and detector</a>
@@ -33,23 +35,28 @@
   <a href="light-guide.html">Light guide (fibre end)</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
   <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html">AI agents</a>
   <a href="shortcuts.html">Shortcuts</a>
   <a href="known-problems.html">Known problems</a>
+  </details>
 </nav>
+<script src="sidenav.js"></script>
 <main>
 <h2 style="margin-top:10px">Using RayCrafter</h2>
 
-<p>This page has been split into six:</p>
+<p>This page has been split into eight:</p>
 
 <ul>
   <li><a href="window.html">The window</a></li>
-  <li><a href="lenses.html">Lenses</a></li>
+  <li><a href="ideal-lenses.html">Ideal &amp; custom lenses</a></li>
+  <li><a href="lenses.html">Catalogue lenses and blackboxes</a></li>
   <li><a href="mirrors-scanners.html">Mirrors, scanners and other parts</a></li>
   <li><a href="gaps.html">Gaps and assemblies</a></li>
   <li><a href="light.html">Light, apertures and detector</a></li>
   <li><a href="designs.html">Designs and views</a></li>
+  <li><a href="instruments.html">Instruments</a></li>
 </ul>
 
 <script>
@@ -57,11 +64,15 @@
   // Old anchors of this page, by the page that now holds them.
   var pages = {
     "window.html": ["window", "tools", "palette", "focus"],
-    "lenses.html": ["lenses", "add-lens", "paraxial", "custom", "cylinders", "objective", "black-boxes", "move-lens", "replace", "focal-points", "on-focus"],
-    "mirrors-scanners.html": ["other-elements", "windows", "media", "mirrors", "oap", "scanners", "cubes", "telescopes"],
+    "ideal-lenses.html": ["paraxial", "custom", "objective"],
+    "lenses.html": ["lenses", "add-lens", "cylinders", "black-boxes", "move-lens", "replace", "focal-points", "on-focus"],
+    "mirrors-scanners.html": ["other-elements", "windows", "media", "mirrors", "oap", "scanners", "cubes"],
+    "instruments.html": ["telescopes"],
     "gaps.html": ["gaps", "optimise-gap", "assemblies", "user-parts"],
     "light.html": ["beams", "fields", "source", "finite-object", "apertures", "add-aperture", "obstructions", "stop", "back-aperture", "detector", "evaluation-plane"],
-    "designs.html": ["views", "designs", "view-3d", "bench", "ipython", "beginner", "teaching", "tutorials"]
+    "designs.html": ["views", "designs", "view-3d", "bench"],
+    "python-api.html": ["ipython"],
+    "teaching.html": ["beginner", "teaching", "tutorials"]
   };
   var id = location.hash.slice(1);
   for (var page in pages) {

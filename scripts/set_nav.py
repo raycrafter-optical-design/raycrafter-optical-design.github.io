@@ -32,7 +32,9 @@ NAVS = {
     for match in re.finditer(r'<nav class="side" data-section="(\w+)">.*?</nav>', NAV_FILE, flags=re.S)
 }
 TOPBAR = re.compile(r'<script src="theme/topbar\.js"[^>]*></script>')
-SIDE = re.compile(r'<nav class="side">.*?</nav>', flags=re.S)
+# sidenav.js, straight after the list, keeps the list's place from page to page.
+SIDE_SCRIPT = '<script src="sidenav.js"></script>'
+SIDE = re.compile(rf'<nav class="side">.*?</nav>(?:\n{re.escape(SIDE_SCRIPT)})?', flags=re.S)
 PAGER = re.compile(r'<nav class="pager">.*?</nav>\n?', flags=re.S)
 # Pages that belong to a section without being in its list: tour.html only redirects old links.
 UNLISTED = {"tour.html": "guide"}
@@ -54,7 +56,8 @@ def nav_for(page_name: str, section: str) -> str:
     nav = NAVS[section]
     if nav.count("<a ") < 2:
         return '<nav class="side"></nav>'
-    return nav.replace(f'<a href="{page_name}">', f'<a href="{page_name}" class="here">', 1)
+    nav = nav.replace(f'<a href="{page_name}">', f'<a href="{page_name}" class="here">', 1)
+    return f"{nav}\n{SIDE_SCRIPT}"
 
 
 def pager_for(page_name: str) -> str:

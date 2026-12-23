@@ -22,6 +22,18 @@ nav.side { position: sticky; top: 16px; align-self: start; max-height: calc(100v
 nav.side b { display: block; font-size: 15px; font-weight: 400; font-style: italic; color: var(--text-secondary);
   padding: 0 10px; margin: 0 0 6px; }
 nav.side b ~ b { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; }
+/* Parts of the list that open and close (sidenav.js remembers which are closed). */
+nav.side details { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; }
+nav.side summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+  list-style: none; font-size: 15px; font-style: italic; color: var(--text-secondary); padding: 3px 10px;
+  margin-bottom: 3px; border-radius: 8px; }
+nav.side summary::-webkit-details-marker { display: none; }
+nav.side summary::after { content: ""; width: 6px; height: 6px; margin-right: 3px; border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
+nav.side details[open] > summary::after { transform: rotate(45deg); }
+nav.side summary:hover { background: var(--panel); color: var(--text); }
+/* A closed part that holds the current page. */
+nav.side details:not([open]):has(a.here) > summary { color: var(--text); font-weight: 600; }
 nav.side a { display: block; color: var(--text); text-decoration: none; padding: 5px 9px; border: 1px solid transparent;
   border-radius: 8px; }
 nav.side a:hover { background: var(--panel); }
@@ -43,6 +55,11 @@ figure a { display: block; }
 figure img { display: block; width: 100%; height: auto; padding: 5px; background: var(--panel);
   border: 1px solid var(--canvas-border); border-radius: 8px; box-shadow: var(--shadow); }
 figure.small img { max-width: 490px; }
+/* Part of the window, at about its size on the screen. */
+figure.detail img { max-width: 640px; }
+figure.detail.dialog img { max-width: 320px; }
+/* Two of them side by side, one above the other on a narrow screen. */
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 20px; align-items: start; }
 figcaption { font-size: 15.5px; font-style: italic; color: var(--text-secondary); margin-top: 8px; }
 
 /* Numbered steps, each number in a medallion. */
@@ -146,7 +163,7 @@ h3 + .tiles { margin-top: 10px; }
 .tile { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; color: var(--text);
   text-decoration: none; background: var(--panel); border: 1px solid var(--border); border-top: 3px solid var(--accent);
   border-radius: 8px; transition: box-shadow 0.15s, transform 0.15s; }
-.tile:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+a.tile:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
 .tile img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top;
   margin: -2px 0 8px; border: 1px solid var(--canvas-border); border-radius: 6px; background: var(--paper); }
 .tile img.contain { object-fit: contain; object-position: center; }
@@ -160,7 +177,7 @@ main.home { max-width: 1160px; margin: 0 auto; padding: 0 16px; background: none
 .hero .intro { display: flex; align-items: center; justify-content: center; gap: 28px; max-width: 900px; margin: 0 auto; text-align: left; }
 .hero .lead { max-width: 62ch; margin: 0; }
 .hero .small { font-size: 15px; font-style: italic; color: var(--text-secondary); margin: 10px 0 0; }
-.actions { display: flex; justify-content: center; gap: 12px; margin: 0; flex: none; }
+.actions { display: flex; flex-direction: column; gap: 12px; margin: 0; flex: none; text-align: center; }
 .button { display: inline-block; padding: 8px 22px; border-radius: 8px; border: 1px solid var(--accent-dark);
   background: var(--accent); color: var(--paper); text-decoration: none; font-size: 18px; font-weight: 600; }
 .button:hover { background: var(--accent-dark); }

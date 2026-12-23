@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mirrors, scanners and other parts · RayCrafter docs</title>
-<meta name="description" content="Windows, immersion media, mirrors, off-axis parabolas, scanners, cage cubes and telescopes in RayCrafter.">
+<meta name="description" content="Windows, immersion media, mirrors, off-axis parabolas, scanners and cage cubes in RayCrafter.">
 <link rel="stylesheet" href="theme/theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,17 +13,19 @@
 
 <div class="wrap">
 <nav class="side">
-  <b>User guide</b>
   <a href="guide.html">Contents</a>
-  <b>Start here</b>
+  <details open>
+  <summary>Start here</summary>
   <a href="first-design.html">Your first design</a>
-  <b>Guided examples</b>
   <a href="example-scan.html">A scan path</a>
   <a href="example-imaging.html">An imaging path</a>
   <a href="example-real.html">From ideal to real</a>
-  <b>Reference</b>
+  </details>
+  <details open>
+  <summary>Reference</summary>
   <a href="window.html">The window</a>
-  <a href="lenses.html">Lenses</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="lenses.html">Catalogue lenses and blackboxes</a>
   <a href="mirrors-scanners.html" class="here">Mirrors, scanners and other parts</a>
   <a href="gaps.html">Gaps and assemblies</a>
   <a href="light.html">Light, apertures and detector</a>
@@ -33,21 +35,23 @@
   <a href="light-guide.html">Light guide (fibre end)</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
   <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html">AI agents</a>
   <a href="shortcuts.html">Shortcuts</a>
   <a href="known-problems.html">Known problems</a>
+  </details>
 </nav>
+<script src="sidenav.js"></script>
 <main>
 <h2 style="margin-top:10px">Mirrors, scanners and other parts</h2>
 
-<p class="lead">Everything on the bench that is not a lens: windows, immersion media, mirrors, scanners, cage cubes and whole telescopes.</p>
+<p class="lead">Everything on the bench that is not a lens: windows, immersion media, mirrors, scanners and cage cubes.</p>
 
 <p>
   Contents: <a href="#other-elements">Windows, media and mirrors</a> &middot;
   <a href="#scanners">Scanners</a> &middot;
-  <a href="#cubes">Cage cubes</a> &middot;
-  <a href="#telescopes">Telescopes</a>
+  <a href="#cubes">Cage cubes</a>
 </p>
 
 <h2 id="other-elements">Windows, media and mirrors</h2>
@@ -133,32 +137,8 @@
   <a href="img/cube-drawer.png" title="Open full size"><img src="img/cube-drawer.png" alt="The cage cube drawer: a list of cubes, a cut-away picture of a DFM1/M with a mirror, and its cross-section"></a>
   <figcaption>A DFM1/M holding a mirror.</figcaption>
 </figure>
-
-<h2 id="telescopes">Telescopes</h2>
-
-<p>
-  The <b>Instruments</b> menu builds a complete telescope from a few numbers: <b>Newtonian</b>,
-  <b>refractor</b>, <b>Schmidt-Cassegrain</b> or <b>Hubble</b>. It starts a new design.
-</p>
-
-<ul>
-  <li>Select it and click <b>Inputs&hellip;</b> in the context bar to change its numbers.</li>
-  <li>
-    Its parts are locked together. Right-click &rarr; <b>Detach instrument</b> to edit them one by
-    one.
-  </li>
-  <li>
-    Choose an <b>eyepiece</b> beside it to see double stars or Jupiter
-    <a href="analyses.html#telescope-plots">through it</a>.
-  </li>
-</ul>
-
-<figure>
-  <a href="img/telescope.png" title="Open full size"><img src="img/telescope.png" alt="A Schmidt-Cassegrain telescope with an eyepiece, drawn folded, with its wavefront map, PSF and the double star Albireo in the eyepiece"></a>
-  <figcaption>A Schmidt-Cassegrain and its eyepiece. Bottom right: the double star Albireo.</figcaption>
-</figure>
 <nav class="pager">
-  <a href="lenses.html" rel="prev">← Lenses</a>
+  <a href="lenses.html" rel="prev">← Catalogue lenses and blackboxes</a>
   <a href="gaps.html" rel="next">Gaps and assemblies →</a>
 </nav>
 </main>
@@ -168,5 +148,9 @@
   Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
   <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
 </footer>
+<script>
+if (location.hash === '#telescopes')
+  location.replace('instruments.html' + location.hash);
+</script>
 </body>
 </html>

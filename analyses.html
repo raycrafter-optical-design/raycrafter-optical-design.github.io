@@ -13,17 +13,19 @@
 
 <div class="wrap">
 <nav class="side">
-  <b>User guide</b>
   <a href="guide.html">Contents</a>
-  <b>Start here</b>
+  <details open>
+  <summary>Start here</summary>
   <a href="first-design.html">Your first design</a>
-  <b>Guided examples</b>
   <a href="example-scan.html">A scan path</a>
   <a href="example-imaging.html">An imaging path</a>
   <a href="example-real.html">From ideal to real</a>
-  <b>Reference</b>
+  </details>
+  <details open>
+  <summary>Reference</summary>
   <a href="window.html">The window</a>
-  <a href="lenses.html">Lenses</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="lenses.html">Catalogue lenses and blackboxes</a>
   <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
   <a href="gaps.html">Gaps and assemblies</a>
   <a href="light.html">Light, apertures and detector</a>
@@ -33,11 +35,14 @@
   <a href="light-guide.html">Light guide (fibre end)</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
   <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html">AI agents</a>
   <a href="shortcuts.html">Shortcuts</a>
   <a href="known-problems.html">Known problems</a>
+  </details>
 </nav>
+<script src="sidenav.js"></script>
 <main>
 <h2 style="margin-top:10px">Analysis plots</h2>
 
@@ -46,7 +51,7 @@
 <p>
   Contents: <a href="#layout">Choosing plots</a> · <a href="#rays">Rays</a> ·
   <a href="#field">Field</a> · <a href="#wavefront">Wavefront</a> ·
-  <a href="#telescope-plots">Telescopes</a> · <a href="#report-only">In the report only</a>
+  <a href="#report-only">In the report only</a>
 </p>
 
 <div class="note">
@@ -94,8 +99,8 @@
     <tr>
       <td><b>Wavefront</b></td>
       <td>OPD fan, Wavefront map, Zernike</td>
-      <td>PSF, Star test</td>
-      <td>MTF, Stars, Eyepiece</td>
+      <td>PSF</td>
+      <td>MTF</td>
     </tr>
   </table>
 </div>
@@ -241,25 +246,9 @@
 
 <p>
   At the line focus of a <a href="lenses.html#cylinders">cylindrical lens</a>, the PSF plot shows the
-  light sheet instead: its thickness, and how far it stays thin. Zernike, Star test, Eyepiece, the
-  Seidel coefficients, teaching overlays and image simulation do not work with cylinders.
+  light sheet instead: its thickness, and how far it stays thin. Zernike, the Seidel
+  coefficients, teaching overlays and image simulation do not work with cylinders.
 </p>
-
-<h2 id="telescope-plots">Telescopes</h2>
-
-<p>These appear with a <a href="mirrors-scanners.html#telescopes">telescope</a> on the bench:</p>
-
-<ul>
-  <li><b>Star test</b>: a star inside, at and outside focus.</li>
-
-  <li><b>Stars</b>: stars across the field, enlarged, showing coma, vignetting and colour.</li>
-
-  <li>
-    <b>Eyepiece</b>: a double star, or Jupiter as it is now, as the eye sees it. Set the seeing
-    (Pickering scale) and zoom, and press <b>Animate</b> (under <b>Options</b> if the plot is
-    narrow).
-  </li>
-</ul>
 
 <h2 id="report-only">In the report only</h2>
 
@@ -291,6 +280,8 @@
 <script>
 if (['f-number', 'collimated', 'light-delivered', 'glass', 'image-simulation', 'tolerancing'].includes(location.hash.slice(1)))
   location.replace('results.html' + location.hash);
+if (location.hash === '#telescope-plots')
+  location.replace('instruments.html' + location.hash);
 </script>
 </body>
 </html>

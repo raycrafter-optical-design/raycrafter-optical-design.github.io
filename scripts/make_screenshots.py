@@ -23,8 +23,10 @@ import tempfile
 import time
 from pathlib import Path
 
-from PyQt6.QtCore import QEvent, QSettings
-from PyQt6.QtWidgets import QApplication
+from PyQt6.QtCore import QEvent, QPoint, QPointF, QRect, QSettings, QTimer
+from PyQt6.QtGui import QPainter, QPixmap
+from PyQt6.QtTest import QTest
+from PyQt6.QtWidgets import QAbstractButton, QApplication, QMessageBox
 
 from raycrafter import Bench
 from raycrafter.core import user_parts
@@ -55,6 +57,91 @@ def save(widget, output_dir: Path, name: str) -> None:
     """Save a screenshot of one widget as a PNG."""
     widget.grab().save(str(output_dir / f"{name}.png"))
     print("wrote", name)
+
+
+def save_detail(picture: QPixmap, area: QRect, output_dir: Path, name: str) -> None:
+    """Save part of a picture; ``area`` is in the widget's own pixels, not the screen's."""
+    ratio = picture.devicePixelRatio()
+    scaled = QRect(*(round(value * ratio) for value in area.getRect()))
+    picture.copy(scaled).save(str(output_dir / f"{name}.png"))
+    print("wrote", name)
+
+
+def area_of(window: MainWindow, *widgets, margin: int = 6) -> QRect:
+    """The part of the window that holds all these widgets, with a margin (px)."""
+    area = QRect()
+    for widget in widgets:
+        area = area.united(QRect(widget.mapTo(window, QPoint(0, 0)), widget.size()))
+    return area.adjusted(-margin, -margin, margin, margin).intersected(window.rect())
+
+
+def pane_of(window: MainWindow, panel) -> QRect:
+    """The part of the window that holds a plot with its heading."""
+    return area_of(window, window.tabs_holding(panel), margin=0)
+
+
+def point_on_bench(window: MainWindow, z: float, y: float) -> QPoint:
+    """Where a point of the side view (mm) is in the window."""
+    view = window.side_view
+    scene = view.getPlotItem().vb.mapViewToScene(QPointF(z, y))
+    return view.viewport().mapTo(window, view.mapFromScene(scene))
+
+
+def with_menus(app: QApplication, window: MainWindow, place: QPoint, *menus) -> tuple[QPixmap, QRect]:
+    """The window with a menu open at ``place``, and the area the menus cover. ``menus`` are
+    (menu, text of its entry to highlight); each after the first is that entry's submenu.
+
+    A menu is a window of its own, so it is drawn onto the window's picture.
+    """
+    picture, area = window.grab(), QRect()
+    for menu, text in menus:
+        entry = next(action for action in menu.actions() if action.text() == text)
+        menu.popup(window.mapToGlobal(place))
+        menu.setActiveAction(entry)
+        app.processEvents()
+        painter = QPainter(picture)
+        painter.drawPixmap(place, menu.grab())
+        painter.end()
+        area = area.united(QRect(place, menu.size()))
+        place = place + QPoint(menu.width() - 4, menu.actionGeometry(entry).top() - 4)
+    for menu, _text in reversed(menus):
+        menu.close()
+    app.processEvents()
+    return picture, area
+
+
+def save_examples_menu(app: QApplication, window: MainWindow, example: str, output_dir: Path, name: str) -> None:
+    """Help > Examples, open at one example."""
+    bar = window.menuBar()
+    help_place = bar.mapTo(window, bar.actionGeometry(window.help_menu.menuAction()).bottomLeft())
+    examples = next(action for action in window.help_menu.actions() if action.text() == "Examples")
+    picture, area = with_menus(
+        app, window, help_place, (window.help_menu, "Examples"), (examples.menu(), example)
+    )
+    area = area.adjusted(-60, -24, 16, 12).intersected(window.rect())
+    save_detail(picture, area, output_dir, name)
+
+
+def save_replace_menu(app: QApplication, window: MainWindow, index: int, output_dir: Path, name: str) -> None:
+    """A lens's menu, open at "Replace with same f…"."""
+    place = point_on_bench(window, window.model.state.elements[index].z + 3.0, 4.0)
+    menu = window.build_element_menu(index)
+    picture, area = with_menus(app, window, place, (menu, "Replace with same f…"))
+    save_detail(picture, area.adjusted(-220, -110, 60, 12).intersected(window.rect()), output_dir, name)
+
+
+def save_status(window: MainWindow, output_dir: Path, name: str, width: int, right: bool = False) -> None:
+    """The left or right end of the bar along the bottom of the window, ``width`` px of it."""
+    left = window.width() - width if right else 44
+    top = window.focus_button.mapTo(window, QPoint(0, 0)).y() - 9
+    save_detail(window.grab(), QRect(left, top, width, window.height() - top), output_dir, name)
+
+
+def replace_lens(app: QApplication, window: MainWindow, index: int, part_number: str) -> None:
+    """Replace a lens and refocus, as the walkthroughs do."""
+    window.model.replace_lens(index, window.model.make_lens(part_number))
+    window.model.autofocus()
+    redraw_design(app, window)
 
 
 def wait_for(app: QApplication, job, seconds: float = 40.0) -> None:
@@ -522,9 +609,230 @@ def walkthrough_pictures(app: QApplication, output_dir: Path) -> None:
     save(window, output_dir, "example-scan")
 
 
+def first_design_step_pictures(app: QApplication, output_dir: Path) -> None:
+    """Details of the window for steps 1 to 3 of "Your first design", made by following them."""
+    window = new_window(app)
+    model, side_view = window.model, window.side_view
+
+    # 1: the beam's settings in the context bar.
+    model.state.fields[0].diameter_mm = 5.0
+    redraw_design(app, window)
+    save_detail(window.grab(), QRect(0, 22, 686, 110), output_dir, "first-design-width")
+
+    # 2: the lens tool and its catalogue, then both lenses on the axis.
+    window.tools.choose_tool(Tool.ADD_CATALOGUE_LENS)
+    window.lens_browser.search_box.setText("AC254-050-A")
+    settle(app, window)
+    window.lens_browser.select_part_number("AC254-050-A")
+    settle(app, window)
+    QTest.qWait(1000)  # the catalogue slides in
+    save_detail(window.grab(), QRect(0, 150, 600, 510), output_dir, "first-design-catalogue")
+    window.tools.choose_tool(Tool.MOVE)
+    model.add_lens("AC254-050-A")
+    model.add_lens("AC254-150-A")
+    model.set_gap(0, 150.0)
+    model.state.image_z = 300.0  # the light comes to no focus yet, so autofocus would refuse
+    redraw_design(app, window)
+    side_view.fit_to_design()
+    settle(app, window)
+
+    def label_position() -> QPoint:
+        """The middle of the gap label between the lenses, in the window."""
+        centre = side_view.gap_dimensions.label_scene_centre(0)
+        return side_view.viewport().mapTo(window, side_view.mapFromScene(centre))
+
+    def around_label(height_above: int, height_below: int) -> QRect:
+        """A strip of the window, wide enough for both lenses, about the gap label."""
+        label = label_position()
+        return QRect(label.x() - 320, label.y() - height_above, 640, height_above + height_below)
+
+    save_detail(window.grab(), around_label(230, 30), output_dir, "first-design-lenses")
+
+    # 3: the gap's menu, the result dialog, and the locked gap.
+    menu = window.build_gap_menu(0)
+    collimate = next(a for a in menu.actions() if a.text() == "Collimate output…")
+    pointer = label_position() + QPoint(6, 8)  # low on the label, so that the menu leaves it in sight
+    menu.popup(window.mapToGlobal(pointer))
+    menu.setActiveAction(collimate)
+    app.processEvents()
+    picture = window.grab()
+    painter = QPainter(picture)
+    painter.drawPixmap(pointer, menu.grab())
+    painter.end()
+    save_detail(picture, around_label(170, menu.height() + 16), output_dir, "first-design-gap-menu")
+    menu.close()
+
+    def picture_dialog_and_flip() -> None:
+        box = app.activeModalWidget()
+        assert isinstance(box, QMessageBox), "the collimate dialog should be open"
+        save(box, output_dir, "first-design-collimate")
+        next(b for b in box.buttons() if b.text() == "Flip and apply").click()
+
+    QTimer.singleShot(500, picture_dialog_and_flip)
+    collimate.trigger()  # returns when the dialog is closed
+    settle(app, window)
+    save_detail(window.grab(), around_label(170, 30), output_dir, "first-design-locked")
+
+
+def example_scan_pictures(app: QApplication, output_dir: Path) -> None:
+    """Details of the window for the steps of "A scan path"."""
+    window = new_window(app)
+    settle(app, window)
+    example = "Galvo pair, scan and tube lens"
+    save_examples_menu(app, window, example, output_dir, "example-scan-menu")
+    model = window.model
+    model.new_design_from_example(example)
+    redraw_design(app, window)
+    panel = window.back_aperture_panel
+    show_plots(window, Mode.FIELD, window.footprint_panel, window.curvature_panel, panel)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save(window.side_view, output_dir, "example-scan-bench")
+    save_status(window, output_dir, "example-scan-status", 580)
+    save_detail(
+        window.grab(), area_of(window, window.mode_buttons).adjusted(-84, 0, 118, 0), output_dir, "example-scan-field"
+    )
+
+    def save_view(text: str, name: str) -> None:
+        """One of the Back aperture plot's three views."""
+        next(b for b in panel.heading_controls.findChildren(QAbstractButton) if b.text() == text).click()
+        settle(app, window)
+        save_detail(window.grab(), pane_of(window, panel), output_dir, name)
+
+    save_view("Footprint", "example-scan-footprint")
+    save_view("Beam centre", "example-scan-beam-centre")
+
+    model.set_aperture_diameter(4, 18.0)
+    redraw_design(app, window)
+    window.side_view.set_selected_element(4)
+    settle(app, window)
+    save_detail(window.grab(), QRect(0, 22, 500, 52), output_dir, "example-scan-aperture")
+    save_view("Power", "example-scan-power")
+
+    model.add_named_design("5.7 mm beam", "")
+    for index in range(len(model.state.fields)):
+        model.state.fields[index].diameter_mm = 5.0
+    model.add_named_design("5 mm beam", "")
+    window.resize(1600, 840)  # room for the design buttons, which a narrow window collapses to one
+    window.design_bar.refresh()
+    window.side_view.set_selected_element(None)
+    redraw_design(app, window)
+    save_detail(window.grab(), QRect(window.width() - 420, 22, 420, 52), output_dir, "example-scan-designs")
+
+
+def example_imaging_pictures(app: QApplication, output_dir: Path) -> None:
+    """Details of the window for the steps of "An imaging path"."""
+    window = new_window(app)
+    settle(app, window)
+    save_examples_menu(app, window, "Basic microscope", output_dir, "example-imaging-menu")
+    model = window.model
+    model.new_design_from_example("Basic microscope")
+    redraw_design(app, window)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save_status(window, output_dir, "example-imaging-status", 562)
+    save_status(window, output_dir, "example-imaging-delivered", 270, right=True)
+
+    save_replace_menu(app, window, 1, output_dir, "example-imaging-replace")
+    window.replacer.replace_with_catalogue_lens(1, True)
+    window.lens_browser.search_box.setText("ACT508-200-A")
+    settle(app, window)
+    window.lens_browser.select_part_number("ACT508-200-A")
+    QTest.qWait(1000)  # the catalogue slides in
+    save_detail(window.grab(), area_of(window, window.lens_browser), output_dir, "example-imaging-catalogue")
+    window.tools.choose_tool(Tool.MOVE)
+    replace_lens(app, window, 1, "ACT508-200-A")
+    model.select_field(1)  # the point at the edge of the field
+    redraw_design(app, window)
+    show_plots(window, Mode.SUMMARY, window.spot_panel, window.distortion_panel, window.mtf_panel)
+    settle(app, window)
+    save(window, output_dir, "example-imaging-tube")
+    model.select_field(0)
+
+    model.set_detector(shape="rectangle", width_mm=13.3, height_mm=13.3)
+    redraw_design(app, window)
+    show_plots(window, Mode.RAYS, window.detector_panel)
+    window.side_view.fit_to_design()
+    window.side_view.detector.set_selected(True)
+    window.tools.on_detector_selected(True)
+    settle(app, window)
+    save_detail(window.grab(), QRect(60, 22, 598, 52), output_dir, "example-imaging-detector")
+    save_detail(window.grab(), pane_of(window, window.detector_panel), output_dir, "example-imaging-missed")
+    window.collection_readout.show_dialog()
+    settle(app, window)
+    losses = window.collection_readout.dialog
+    save_detail(losses.grab(), QRect(0, 0, losses.width(), 305), output_dir, "example-imaging-losses")
+    window.collection_readout.dialog.close()
+
+    replace_lens(app, window, 1, "AC508-100-A")
+    settle(app, window)
+    save_detail(window.grab(), pane_of(window, window.detector_panel), output_dir, "example-imaging-fits")
+
+    window.show_image_simulation()
+    simulation = window.image_window
+    app.processEvents()
+    simulation.render_image()
+    simulation.wait_until_rendered()
+    settle(app, window)
+    save(simulation, output_dir, "example-imaging-picture")
+    simulation.close()
+
+
+def example_real_pictures(app: QApplication, output_dir: Path) -> None:
+    """Details of the window for the steps of "From ideal to real", and its comparison page (for
+    a headless browser, 1100 px wide; ``example-real-compare`` is the summary alone, 182 to 690 px
+    down the page)."""
+    window = new_window(app)
+    model = window.model
+    model.state.fields[0].diameter_mm = 20.0
+    add_paraxial_lens(model, 100.0, z=100.0)
+    model.autofocus()
+    show_plots(window, Mode.WAVEFRONT, window.psf_panel)
+    redraw_design(app, window)
+    window.side_view.fit_to_design()
+    window.side_view.set_selected_element(0)
+    settle(app, window)
+    save_detail(window.grab(), QRect(0, 22, 436, 180), output_dir, "example-real-ideal")
+    save_status(window, output_dir, "example-real-focus", 460)
+    save_detail(window.grab(), pane_of(window, window.psf_panel), output_dir, "example-real-psf-ideal")
+    model.add_named_design("Ideal", "")
+    window.design_bar.refresh()
+
+    window.side_view.set_selected_element(None)
+    save_replace_menu(app, window, 0, output_dir, "example-real-replace")
+    replace_lens(app, window, 0, "LA1509-A")
+    settle(app, window)
+    save_detail(window.grab(), pane_of(window, window.psf_panel), output_dir, "example-real-psf-singlet")
+    model.add_named_design("Singlet", "LA1509-A")
+
+    replace_lens(app, window, 0, "AC254-100-A")
+    menu = window.tool_palette.focus_criteria_menu
+    corner = window.focus_button.mapTo(window, QPoint(0, 0))
+    menu.ensurePolished()
+    picture, area = with_menus(
+        app,
+        window,
+        corner - QPoint(0, menu.sizeHint().height()),
+        (menu, "Smallest wavefront error (RMS)"),
+    )
+    area = area.united(area_of(window, window.focus_button)).adjusted(-10, -30, 200, 4)
+    save_detail(picture, area.intersected(window.rect()), output_dir, "example-real-criterion")
+    model.autofocus(criterion="wavefront")
+    redraw_design(app, window)
+    model.add_named_design("Achromat", "AC254-100-A")
+    designs = [ComparedDesign(d.name, d.note, d.state) for d in model.named_designs]
+    page = Path(tempfile.gettempdir()) / "example_real_comparison.html"
+    page.write_text(build_comparison_html(designs), encoding="utf-8")
+    print("wrote", page)
+
+
 PICTURES = {
     "main-window": main_window_pictures,
     "walkthroughs": walkthrough_pictures,
+    "first-design-steps": first_design_step_pictures,
+    "example-scan-steps": example_scan_pictures,
+    "example-imaging-steps": example_imaging_pictures,
+    "example-real-steps": example_real_pictures,
     "gaps": gap_pictures,
     "focal-points": focal_point_pictures,
     "stop": stop_pictures,

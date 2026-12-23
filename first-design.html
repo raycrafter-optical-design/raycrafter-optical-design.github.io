@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your first design · RayCrafter docs</title>
-<meta name="description" content="A ten-minute walkthrough: build a 3x beam expander from two catalogue achromats, collimate it and read the result.">
+<meta name="description" content="A walkthrough: build a 3x beam expander from two catalogue achromats, collimate it and read the result.">
 <link rel="stylesheet" href="theme/theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,17 +13,19 @@
 
 <div class="wrap">
 <nav class="side">
-  <b>User guide</b>
   <a href="guide.html">Contents</a>
-  <b>Start here</b>
+  <details open>
+  <summary>Start here</summary>
   <a href="first-design.html" class="here">Your first design</a>
-  <b>Guided examples</b>
   <a href="example-scan.html">A scan path</a>
   <a href="example-imaging.html">An imaging path</a>
   <a href="example-real.html">From ideal to real</a>
-  <b>Reference</b>
+  </details>
+  <details open>
+  <summary>Reference</summary>
   <a href="window.html">The window</a>
-  <a href="lenses.html">Lenses</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="lenses.html">Catalogue lenses and blackboxes</a>
   <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
   <a href="gaps.html">Gaps and assemblies</a>
   <a href="light.html">Light, apertures and detector</a>
@@ -33,17 +35,20 @@
   <a href="light-guide.html">Light guide (fibre end)</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
   <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html">AI agents</a>
   <a href="shortcuts.html">Shortcuts</a>
   <a href="known-problems.html">Known problems</a>
+  </details>
 </nav>
+<script src="sidenav.js"></script>
 <main>
 
 <h2 style="margin-top:10px">Your first design</h2>
 
 <p class="lead">
-  Ten minutes: a &times;3 beam expander from two catalogue achromats, collimated and checked.
+  A &times;3 beam expander from two catalogue achromats.
 </p>
 
 <h2 id="bench">1. Start with an empty bench</h2>
@@ -53,6 +58,11 @@
   beam, 10&nbsp;mm wide, and no lenses. With nothing selected, the context bar along the top shows
   the beam: set its <b>width</b> to 5&nbsp;mm.
 </p>
+
+<figure class="detail">
+  <img src="img/first-design-width.png" alt="The left of the context bar: Field 0, with its width set to 5.0 mm and its angle to 0 degrees">
+  <figcaption>The beam&rsquo;s width, in the context bar at the top left of the window.</figcaption>
+</figure>
 
 <h2 id="place">2. Place two lenses</h2>
 
@@ -66,10 +76,20 @@
   <li>Press <kbd>Esc</kbd> to go back to the Move tool.</li>
 </ol>
 
+<figure class="detail">
+  <img src="img/first-design-catalogue.png" alt="The tool palette with the lens tool lit, and the lens catalogue beside it with AC254-050-A typed in the search box and selected in the list">
+  <figcaption>The lens tool in the palette, and the catalogue it opens. Type in the search box, then select the lens in the list.</figcaption>
+</figure>
+
 <p>
   The beam now passes through both lenses, and the gap between them is written under the axis.
   Drag either lens to see the rays follow.
 </p>
+
+<figure class="detail">
+  <img src="img/first-design-lenses.png" alt="A green beam passing through two lenses, with 150.00 mm written under the axis between them">
+  <figcaption>Both lenses on the axis, with the gap between them written below. Yours will be a different length.</figcaption>
+</figure>
 
 <h2 id="collimate">3. Collimate it</h2>
 
@@ -78,6 +98,11 @@
   right-click the gap label between the lenses and choose <b>Collimate output&hellip;</b>
 </p>
 
+<figure class="detail">
+  <img src="img/first-design-gap-menu.png" alt="The menu of the gap label, open below it, with Collimate output highlighted">
+  <figcaption>Right-click the gap label for its menu.</figcaption>
+</figure>
+
 <p>
   RayCrafter finds the best gap, 191.4&nbsp;mm, which leaves the beam diverging by
   56&nbsp;&micro;rad. It also reports that <i>AC254-150-A turned round does clearly better</i>:
@@ -85,9 +110,19 @@
   beam, and the second lens went in backwards. Click <b>Flip and apply</b>.
 </p>
 
+<figure class="detail dialog">
+  <img src="img/first-design-collimate.png" alt="The collimate dialog: gap 150.000 mm to 191.420 mm, AC254-150-A turned round does clearly better, with the buttons Flip and apply, Apply and Cancel">
+  <figcaption>The result, with the suggestion to turn the second lens round.</figcaption>
+</figure>
+
 <p>
   The gap label is now boxed. It is <a href="gaps.html">locked</a>, so the two lenses move as one.
 </p>
+
+<figure class="detail">
+  <img src="img/first-design-locked.png" alt="The two lenses with the gap label between them, 189.49 mm, in a red box">
+  <figcaption>The box round the gap label shows that it is locked.</figcaption>
+</figure>
 
 <h2 id="read">4. Read the result</h2>
 
@@ -138,7 +173,7 @@
   <li><a href="example-scan.html">A scan path</a>: a scanner, scan lens, tube lens and objective.</li>
   <li><a href="example-imaging.html">An imaging path</a>: an object, a detector and the light that reaches it.</li>
   <li><a href="example-real.html">From ideal to real</a>: sketch with perfect lenses, then swap in real ones.</li>
-  <li><b>File &rarr; New from Example</b> has finished designs to take apart.</li>
+  <li><b>Help &rarr; Examples</b> has finished designs to take apart.</li>
 </ul>
 <nav class="pager">
   <a href="guide.html" rel="prev">← Contents</a>

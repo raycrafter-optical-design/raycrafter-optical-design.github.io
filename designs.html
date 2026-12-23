@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Designs and views · RayCrafter docs</title>
-<meta name="description" content="Named designs, the 3D view, the bench list, the iPython console, teaching overlays and optics tutorials in RayCrafter.">
+<meta name="description" content="Named designs, the 3D view and the bench list in RayCrafter.">
 <link rel="stylesheet" href="theme/theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,17 +13,19 @@
 
 <div class="wrap">
 <nav class="side">
-  <b>User guide</b>
   <a href="guide.html">Contents</a>
-  <b>Start here</b>
+  <details open>
+  <summary>Start here</summary>
   <a href="first-design.html">Your first design</a>
-  <b>Guided examples</b>
   <a href="example-scan.html">A scan path</a>
   <a href="example-imaging.html">An imaging path</a>
   <a href="example-real.html">From ideal to real</a>
-  <b>Reference</b>
+  </details>
+  <details open>
+  <summary>Reference</summary>
   <a href="window.html">The window</a>
-  <a href="lenses.html">Lenses</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="lenses.html">Catalogue lenses and blackboxes</a>
   <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
   <a href="gaps.html">Gaps and assemblies</a>
   <a href="light.html">Light, apertures and detector</a>
@@ -33,11 +35,14 @@
   <a href="light-guide.html">Light guide (fibre end)</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
   <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html">AI agents</a>
   <a href="shortcuts.html">Shortcuts</a>
   <a href="known-problems.html">Known problems</a>
+  </details>
 </nav>
+<script src="sidenav.js"></script>
 <main>
 <h2 id="views" style="margin-top:10px">Designs and views</h2>
 
@@ -79,40 +84,6 @@
 <figure>
   <a href="img/bench-viewer.png" title="Open full size"><img src="img/bench-viewer.png" alt="The Bench list in place of two of the plots, showing two lenses, an aperture, two fields and the image plane"></a>
 </figure>
-
-<h3 id="ipython">iPython console</h3>
-
-<p>
-  <b>Analyse &rarr; iPython console</b> opens a Python prompt beside the side view, where
-  <code>rc</code> is a <a href="python-api.html">Bench</a> connected to the window.
-</p>
-
-<h2 id="beginner">Teaching</h2>
-
-<h3 id="teaching">Teaching overlays</h3>
-
-<p>
-  <b>View &rarr; Teaching overlays</b> draws chief and marginal rays, the stop and pupils, focal
-  points and principal planes on the side view. Point at one for a one-line explanation.
-</p>
-
-<figure>
-  <a href="img/teaching-rays.png" title="Open full size"><img src="img/teaching-rays.png" alt="Side view with the chief ray, the marginal rays, the stop and the entrance and exit pupils drawn over faded rays"></a>
-  <figcaption>Chief and marginal rays, stop and pupils.</figcaption>
-</figure>
-
-<figure>
-  <a href="img/teaching-cardinal.png" title="Open full size"><img src="img/teaching-cardinal.png" alt="Side view with focal points, principal planes, nodal points and the focal distances marked"></a>
-  <figcaption>Focal points, principal planes and focal distances of a pair of lenses.</figcaption>
-</figure>
-
-<h3 id="tutorials">Optics tutorials</h3>
-
-<p>
-  <b>Teaching &rarr; Optics tutorials</b> opens guided lessons in your browser. Each step puts its
-  design on the bench for you to change; your own design comes back at the end. You can also
-  <a href="lessons/index.html">read them online</a>.
-</p>
 <nav class="pager">
   <a href="light.html" rel="prev">← Light, apertures and detector</a>
   <a href="analyses.html" rel="next">Analysis plots →</a>

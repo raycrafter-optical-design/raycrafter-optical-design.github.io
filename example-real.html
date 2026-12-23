@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>From ideal to real · RayCrafter docs</title>
-<meta name="description" content="A guided example: sketch with an ideal lens, replace it with catalogue lenses, compare them and tolerance the result.">
+<meta name="description" content="A guided example: sketch with an ideal lens, replace it with catalogue lenses and compare them.">
 <link rel="stylesheet" href="theme/theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,17 +13,19 @@
 
 <div class="wrap">
 <nav class="side">
-  <b>User guide</b>
   <a href="guide.html">Contents</a>
-  <b>Start here</b>
+  <details open>
+  <summary>Start here</summary>
   <a href="first-design.html">Your first design</a>
-  <b>Guided examples</b>
   <a href="example-scan.html">A scan path</a>
   <a href="example-imaging.html">An imaging path</a>
   <a href="example-real.html" class="here">From ideal to real</a>
-  <b>Reference</b>
+  </details>
+  <details open>
+  <summary>Reference</summary>
   <a href="window.html">The window</a>
-  <a href="lenses.html">Lenses</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="lenses.html">Catalogue lenses and blackboxes</a>
   <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
   <a href="gaps.html">Gaps and assemblies</a>
   <a href="light.html">Light, apertures and detector</a>
@@ -33,18 +35,20 @@
   <a href="light-guide.html">Light guide (fibre end)</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
   <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html">AI agents</a>
   <a href="shortcuts.html">Shortcuts</a>
   <a href="known-problems.html">Known problems</a>
+  </details>
 </nav>
+<script src="sidenav.js"></script>
 <main>
 
 <h2 style="margin-top:10px">From ideal to real</h2>
 
 <p class="lead">
-  Sketch with a perfect lens, then find the catalogue lens that comes closest, and check it
-  survives being built.
+  Sketch with a perfect lens, then find the catalogue lens that comes closest.
 </p>
 
 <h2 id="ideal">1. Sketch with an ideal lens</h2>
@@ -54,6 +58,16 @@
   <li>Press <kbd>P</kbd>, click on the axis, and set the focal length to <b>100</b>&nbsp;mm.</li>
   <li>Press <kbd>Esc</kbd>, then click <b>Spot</b> at the bottom left to focus.</li>
 </ol>
+
+<figure class="detail">
+  <img src="img/example-real-ideal.png" alt="The context bar with the focal length set to 100.0 mm, above a thin lens on the bench" style="max-width: 436px">
+  <figcaption>The lens&rsquo;s focal length, in the context bar while the lens is selected.</figcaption>
+</figure>
+
+<figure class="detail">
+  <img src="img/example-real-focus.png" alt="The left of the status bar, starting with the Spot button" style="max-width: 460px">
+  <figcaption>The <b>Spot</b> button, at the bottom left of the window.</figcaption>
+</figure>
 
 <p>
   Press <kbd>Ctrl</kbd>+<kbd>4</kbd> for the Wavefront plots. The
@@ -68,11 +82,27 @@
   <b>Replace with same f&hellip;</b>, pick the plano-convex <code>LA1509-A</code> and refocus.
 </p>
 
+<figure class="detail">
+  <img src="img/example-real-replace.png" alt="The menu of the lens, with Replace with same f highlighted" style="max-width: 508px">
+  <figcaption>Right-click the lens for its menu.</figcaption>
+</figure>
+
 <p>
   The Strehl ratio falls to 0.13 and the spot grows to 19&nbsp;&micro;m RMS: spherical aberration.
   Point at the lens and press <kbd>F</kbd> to turn it round and it is worse still, 0.03. Press
   <kbd>F</kbd> again, and keep the design as <i>Singlet</i>.
 </p>
+
+<div class="pair">
+<figure class="detail">
+  <img src="img/example-real-psf-ideal.png" alt="The PSF of the ideal lens: one bright spot, Strehl 1.000" style="max-width: 384px">
+  <figcaption>The ideal lens: Strehl ratio 1.</figcaption>
+</figure>
+<figure class="detail">
+  <img src="img/example-real-psf-singlet.png" alt="The PSF of the singlet: a faint centre with wide rings around it, Strehl 0.126" style="max-width: 384px">
+  <figcaption>The singlet: Strehl ratio 0.13. Note the wider scale.</figcaption>
+</figure>
+</div>
 
 <h2 id="achromat">3. Try an achromat</h2>
 
@@ -82,6 +112,11 @@
   smallest wavefront error instead, and it reaches 0.93. Keep this as <i>Achromat</i>.
 </p>
 
+<figure class="detail">
+  <img src="img/example-real-criterion.png" alt="The menu above the Spot button: Smallest spot (RMS radius) and Smallest wavefront error (RMS)" style="max-width: 474px">
+  <figcaption>The arrow beside <b>Spot</b> chooses what to focus for.</figcaption>
+</figure>
+
 <p>
   Turned round, the same achromat gives 0.05. Orientation matters as much as the choice of lens.
 </p>
@@ -90,22 +125,9 @@
 
 <p>Click <b>Compare</b> to see the three designs side by side in your browser.</p>
 <figure>
-  <a href="img/comparison.png" title="Open full size"><img src="img/comparison.png" alt="The top of a comparison page: designs side by side with their key numbers"></a>
-  <figcaption>A comparison page.</figcaption>
+  <a href="img/example-real-compare.png" title="Open full size"><img src="img/example-real-compare.png" alt="The summary table of the comparison page: the ideal lens, singlet and achromat side by side, with the achromat best for spot size and Strehl ratio"></a>
+  <figcaption>The summary at the top of the comparison page. Plots of the three designs follow below it.</figcaption>
 </figure>
-
-<h2 id="tolerance">5. Will it survive being built?</h2>
-
-<p>
-  Choose <b>Analyse &rarr; <a href="results.html#tolerancing">Tolerance analysis</a></b> and press
-  <b>Run</b>. RayCrafter builds the design many times over, each with the lens a little off-centre,
-  tilted and out of place, as a real mount would leave it.
-</p>
-
-<p>
-  For this lens the verdict is <i>excellent</i>: nine builds in ten reach a Strehl ratio of 0.91 or
-  better, and no tolerance needs tightening.
-</p>
 
 <h2 id="next">Take it further</h2>
 

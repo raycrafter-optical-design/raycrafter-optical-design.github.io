@@ -13,17 +13,19 @@
 
 <div class="wrap">
 <nav class="side">
-  <b>User guide</b>
   <a href="guide.html" class="here">Contents</a>
-  <b>Start here</b>
+  <details open>
+  <summary>Start here</summary>
   <a href="first-design.html">Your first design</a>
-  <b>Guided examples</b>
   <a href="example-scan.html">A scan path</a>
   <a href="example-imaging.html">An imaging path</a>
   <a href="example-real.html">From ideal to real</a>
-  <b>Reference</b>
+  </details>
+  <details open>
+  <summary>Reference</summary>
   <a href="window.html">The window</a>
-  <a href="lenses.html">Lenses</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="lenses.html">Catalogue lenses and blackboxes</a>
   <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
   <a href="gaps.html">Gaps and assemblies</a>
   <a href="light.html">Light, apertures and detector</a>
@@ -33,11 +35,14 @@
   <a href="light-guide.html">Light guide (fibre end)</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
   <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
   <a href="python-api.html">Python API</a>
   <a href="agents.html">AI agents</a>
   <a href="shortcuts.html">Shortcuts</a>
   <a href="known-problems.html">Known problems</a>
+  </details>
 </nav>
+<script src="sidenav.js"></script>
 <main>
 <h2 style="margin-top:10px">User guide</h2>
 
@@ -50,12 +55,8 @@
 <div class="tiles">
   <a class="tile" href="first-design.html">
     <b>Your first design</b>
-    <span>Ten minutes: build a beam expander from two catalogue lenses, collimate it and check it.</span>
+    <span>A &times;3 beam expander from two catalogue achromats.</span>
   </a>
-</div>
-
-<h3>Guided examples</h3>
-<div class="tiles">
   <a class="tile" href="example-scan.html">
     <b>A scan path</b>
     <span>Galvos, scan lens and tube lens: does the beam stay on the back aperture?</span>
@@ -66,7 +67,7 @@
   </a>
   <a class="tile" href="example-real.html">
     <b>From ideal to real</b>
-    <span>Sketch with a perfect lens, find the real one that comes closest, and tolerance it.</span>
+    <span>Sketch with a perfect lens, then find the real one that comes closest.</span>
   </a>
 </div>
 
@@ -76,13 +77,17 @@
     <b>The window</b>
     <span>The parts of the window, the tool palette and focus.</span>
   </a>
+  <a class="tile" href="ideal-lenses.html">
+    <b>Ideal &amp; custom lenses</b>
+    <span>Paraxial lenses, perfect objectives and simple singlets, for sketching and teaching.</span>
+  </a>
   <a class="tile" href="lenses.html">
-    <b>Lenses</b>
-    <span>Add, design, move and replace lenses, and find their focal points.</span>
+    <b>Catalogue lenses and blackboxes</b>
+    <span>Lenses you can buy: add, move and replace them, and find their focal points.</span>
   </a>
   <a class="tile" href="mirrors-scanners.html">
     <b>Mirrors, scanners and other parts</b>
-    <span>Windows, immersion media, mirrors, scanners, cage cubes and telescopes.</span>
+    <span>Windows, immersion media, mirrors, scanners and cage cubes.</span>
   </a>
   <a class="tile" href="gaps.html">
     <b>Gaps and assemblies</b>
@@ -94,7 +99,7 @@
   </a>
   <a class="tile" href="designs.html">
     <b>Designs and views</b>
-    <span>Named designs, the 3D view, the bench list, the iPython console and the teaching tools.</span>
+    <span>Named designs, the 3D view and the bench list.</span>
   </a>
   <a class="tile" href="analyses.html">
     <b>Analysis plots</b>
@@ -115,6 +120,10 @@
   <a class="tile" href="files.html">
     <b>Files and reports</b>
     <span>Project files, Zemax import and export, CAD and SVG files, and the web report.</span>
+  </a>
+  <a class="tile" href="instruments.html">
+    <b>Instruments</b>
+    <span>Build a complete telescope, and see stars and Jupiter through it.</span>
   </a>
   <a class="tile" href="python-api.html">
     <b>Python API</b>
