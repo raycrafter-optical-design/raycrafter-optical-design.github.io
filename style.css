@@ -11,6 +11,13 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+/* Each <img> carries its file's width and height (scripts/set_image_sizes.py), which hold its place
+   while it loads; the height then follows the width it is given here. */
+img { max-width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
 
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: 220px minmax(0, 1fr);
   gap: 20px; }
@@ -42,10 +49,15 @@ nav.side a.here { background: var(--panel); border-color: var(--border); font-we
 /* The page itself: one sheet of paper. */
 main { min-width: 0; background: var(--paper); border: 1px solid var(--border); border-radius: 8px;
   padding: 18px 36px 48px; box-shadow: var(--shadow); }
-/* Section headings are ruled off, like the titles of the software's panels. */
-h2 { font-size: 28px; margin: 46px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+/* The page's title, then its section headings, ruled off like the titles of the software's panels. */
+.wrap > main > h1 { font-size: 34px; margin: 12px 0 16px; }
+h2 { font-size: 26px; margin: 46px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 h3 { font-size: 20px; margin: 28px 0 4px; }
-/* Text runs the full width of the sheet, the same as the pictures, so the two line up. */
+/* Text keeps to a line of about 85 letters, which is as long as reads comfortably. Pictures, tables
+   and code may run the full width of the sheet. */
+.wrap > main > :is(p, ul, ol, dl, .note, .spaced-list) { max-width: 35em; }
+.wrap > main > p.lead { max-width: 32em; }
+.wrap > main > ul.pages { max-width: none; }
 li::marker { color: var(--medallion-ring); }
 .lead { color: var(--text-secondary); font-size: 19.5px; }
 
@@ -60,7 +72,7 @@ figure.detail img { max-width: 640px; }
 figure.detail.dialog img { max-width: 320px; }
 /* Two of them side by side, one above the other on a narrow screen. */
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 20px; align-items: start; }
-figcaption { font-size: 15.5px; font-style: italic; color: var(--text-secondary); margin-top: 8px; }
+figcaption { font-size: 16px; line-height: 1.45; font-style: italic; color: var(--text-secondary); margin-top: 8px; }
 
 /* Numbered steps, each number in a medallion. */
 .steps { counter-reset: s; padding: 0; list-style: none; }
@@ -109,10 +121,23 @@ footer a:hover { text-decoration: none; }
 footer a[aria-label] { display: inline-block; vertical-align: middle; margin-left: 4px; }
 footer svg { display: block; width: 22px; height: 22px; fill: currentColor; }
 
+/* On a narrow screen the list is folded behind a button (sidenav.js), so the page comes first. */
+nav.side .nav-toggle { display: none; }
 @media (max-width: 800px) {
   .wrap { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 0 10px; }
   nav.side { position: static; max-height: none; }
   main { padding: 8px 16px 32px; }
+  .wrap > main > h1 { font-size: 28px; }
+  nav.side .nav-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+    padding: 5px 9px; cursor: pointer; background: none; border: 1px solid transparent; border-radius: 8px;
+    font: inherit; color: var(--text); text-align: left; }
+  nav.side .nav-toggle i { color: var(--text-secondary); }
+  nav.side .nav-toggle::after { content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 3px; border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  nav.side .nav-toggle[aria-expanded="true"]::after { transform: rotate(-135deg); margin-bottom: -3px; }
+  nav.side.folded { padding: 6px 8px; }
+  nav.side.folded > :not(.nav-toggle) { display: none; }
+  nav.side:not(.folded) .nav-toggle { margin-bottom: 8px; border-bottom-color: var(--border); border-radius: 8px 8px 0 0; }
 }
 @media print {
   html { background: none; }
@@ -168,24 +193,75 @@ a.tile:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
   margin: -2px 0 8px; border: 1px solid var(--canvas-border); border-radius: 6px; background: var(--paper); }
 .tile img.contain { object-fit: contain; object-position: center; }
 .tile b { font-size: 20px; font-weight: 600; line-height: 1.25; }
-.tile span { font-size: 15.5px; line-height: 1.45; color: var(--text-secondary); }
+.tile span { font-size: 16px; line-height: 1.45; color: var(--text-secondary); }
+/* A tile that is not a link: no coloured edge, and a note of where the thing is found. */
+div.tile { border-top: 1px solid var(--border); }
+.tile small { font-size: 14.5px; font-style: italic; color: var(--text-secondary); margin-top: auto; padding-top: 6px; }
+.tile .more { font-size: 15.5px; color: var(--accent-dark); margin-top: auto; padding-top: 6px; }
 
-/* The home page: a short introduction and pictures. */
+/* A plain list of pages: each one's name and a line about it. */
+.pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 2px 28px; margin: 10px 0 22px;
+  padding: 0; list-style: none; }
+.pages li { padding: 7px 0; border-bottom: 1px solid var(--border-soft); line-height: 1.4; }
+.pages a { font-weight: 600; }
+.pages span { display: block; font-size: 16px; color: var(--text-secondary); }
+
+/* A grid of small plots, each with its name (the analysis page). */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin: 18px 0 6px; }
+.gallery figure { margin: 0; }
+.gallery a { display: block; color: inherit; text-decoration: none; }
+.gallery img { aspect-ratio: 4 / 3; object-fit: contain; padding: 4px; background: #fff; box-shadow: none; }
+.gallery a:hover img { box-shadow: var(--shadow); }
+.gallery figcaption { font-style: normal; font-weight: 600; color: var(--text); text-align: center; margin-top: 5px; }
+
+/* The home page: an introduction and the clip, then what the software does, section by section. */
 main.home { max-width: 1160px; margin: 0 auto; padding: 0 16px; background: none; border: none; box-shadow: none; }
-.hero { text-align: center; padding: 26px 0 8px; }
-.hero h1 { font-size: 44px; margin: 0 0 12px; }
-.hero .intro { display: flex; align-items: center; justify-content: center; gap: 28px; max-width: 900px; margin: 0 auto; text-align: left; }
-.hero .lead { max-width: 62ch; margin: 0; }
-.hero .small { font-size: 15px; font-style: italic; color: var(--text-secondary); margin: 10px 0 0; }
-.actions { display: flex; flex-direction: column; gap: 12px; margin: 0; flex: none; text-align: center; }
-.button { display: inline-block; padding: 8px 22px; border-radius: 8px; border: 1px solid var(--accent-dark);
-  background: var(--accent); color: var(--paper); text-decoration: none; font-size: 18px; font-weight: 600; }
+.hero { text-align: center; padding: 30px 0 4px; }
+.hero h1 { font-size: 46px; line-height: 1.15; margin: 0 0 14px; }
+.hero .lead { max-width: 36em; margin: 0 auto; font-size: 21px; }
+.hero .small { font-size: 15.5px; font-style: italic; color: var(--text-secondary); margin: 12px 0 0; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 22px 0 0; }
+.button { display: inline-block; padding: 9px 26px; border-radius: 8px; border: 1px solid var(--accent-dark);
+  background: var(--accent); color: var(--paper); text-decoration: none; font-size: 19px; font-weight: 600; }
 .button:hover { background: var(--accent-dark); }
 .button.quiet { background: var(--paper); color: var(--accent-dark); border-color: var(--border); }
 .button.quiet:hover { background: var(--panel); }
 
+/* The clip of a lens being moved (clip.js), framed like the pictures. */
+.clip { max-width: 960px; margin: 30px auto 0; }
+.clip video, .clip img { display: block; width: 100%; height: auto; padding: 5px; background: var(--panel);
+  border: 1px solid var(--canvas-border); border-radius: 10px; box-shadow: var(--shadow); }
+.clip figcaption { text-align: center; }
+.clip button { font: inherit; font-size: 15px; font-style: normal; margin-left: 8px; padding: 1px 10px; cursor: pointer;
+  color: var(--accent-dark); background: var(--paper); border: 1px solid var(--border); border-radius: 6px; }
+
+/* The home page's sections, each a sheet of paper. */
+.home section.sheet { background: var(--paper); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: var(--shadow); padding: 30px 36px 34px; margin: 34px 0 0; }
+.home h2 { font-size: 30px; margin: 0 0 6px; padding: 0; border: none; text-align: center; }
+.home .sub { max-width: 36em; margin: 0 auto 8px; text-align: center; color: var(--text-secondary); font-size: 19px; }
+.home .tiles { margin-bottom: 0; }
+
+/* Three numbers in a row: how the software compares with Zemax. */
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 22px 0 0; padding: 0;
+  list-style: none; text-align: center; }
+.figures li { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px 12px 16px; }
+.figures b { display: block; font-size: 40px; font-weight: 600; line-height: 1.15; color: var(--accent-dark); }
+.figures span { color: var(--text-secondary); font-size: 16.5px; line-height: 1.4; display: block; }
+
+/* A picture beside some text, side by side on a wide screen. */
+.beside { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 36px; align-items: center; }
+.beside h2, .beside .sub { text-align: left; margin-left: 0; }
+.beside figure { margin: 0; }
+.beside ul { padding-left: 20px; margin: 10px 0; }
+.beside li { margin: 6px 0; }
+/* What a reader might ask an agent, as lines of speech. */
+.asks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.asks li { background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 8px; padding: 10px 14px; font-style: italic; }
+
 /* The carousel (carousel.js): one picture at a time, moved only by the reader. */
-.carousel { max-width: 920px; margin: 30px auto 10px; }
+.carousel { max-width: 920px; margin: 18px auto 0; }
 .carousel .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   border-radius: 10px; }
 .carousel .slides::-webkit-scrollbar { display: none; }
@@ -204,6 +280,10 @@ main.home { max-width: 1160px; margin: 0 auto; padding: 0 16px; background: none
 
 @media (max-width: 800px) {
   main.home { padding: 0 10px; }
+  .hero { padding-top: 14px; }
   .hero h1 { font-size: 32px; }
-  .hero .intro { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .hero .lead { font-size: 19px; }
+  .home section.sheet { padding: 20px 16px 22px; margin-top: 22px; }
+  .home h2 { font-size: 25px; }
+  .figures b { font-size: 32px; }
 }

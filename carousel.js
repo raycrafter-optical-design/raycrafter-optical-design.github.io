@@ -8,7 +8,8 @@
     const current = () => Math.round(track.scrollLeft / track.clientWidth);
     const show = (i) => {
       i = (i + slides.length) % slides.length;
-      track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      track.scrollTo({ left: i * track.clientWidth, behavior: still ? "auto" : "smooth" });
     };
     const mark = () => dots.forEach((dot, i) => dot.toggleAttribute("aria-current", i === current()));
     carousel.querySelector(".prev").addEventListener("click", () => show(current() - 1));

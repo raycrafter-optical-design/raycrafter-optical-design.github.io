@@ -51,6 +51,16 @@ th { color: var(--text-secondary); }
 .rc-sections a:hover { background: var(--panel); }
 /* The current section sits on a framed tab, like the chosen tool in the software's palette. */
 .rc-sections a[aria-current] { background: var(--paper); border-color: var(--border); font-weight: 600; }
+/* Install is a button, apart from the section tabs: it is where a new reader should go. */
+.rc-topbar a.rc-install { padding: 4px 14px; border: 1px solid var(--accent-dark); border-radius: 8px;
+  background: var(--accent); color: var(--paper); font-weight: 600; }
+.rc-topbar a.rc-install:hover { background: var(--accent-dark); }
+.rc-topbar a.rc-install[aria-current] { background: var(--paper); color: var(--text); border-color: var(--border); }
+/* "Skip to content": out of sight until it has the keyboard's focus. */
+.rc-skip { position: absolute; left: 8px; top: -60px; z-index: 10; padding: 8px 14px; border-radius: 8px;
+  background: var(--paper); border: 1px solid var(--accent-dark); color: var(--accent-dark); font: 600 17px/1.3 var(--serif); }
+.rc-skip:focus { top: 8px; }
+main:focus { outline: none; }
 .rc-github { display: flex; padding: 4px; color: var(--text-secondary) !important; }
 .rc-github:hover { color: var(--text) !important; }
 .rc-github svg { display: block; width: 22px; height: 22px; fill: currentColor; }
@@ -61,5 +71,6 @@ th { color: var(--text-secondary); }
   .rc-brand::before { width: 32px; height: 32px; }
   .rc-sections { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .rc-sections a { padding: 4px 9px; white-space: nowrap; }
+  .rc-topbar a.rc-install { padding: 2px 12px; }
 }
-@media print { .rc-topbar { display: none; } }
+@media print { .rc-topbar, .rc-skip { display: none; } }

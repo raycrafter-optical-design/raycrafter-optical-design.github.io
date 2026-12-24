@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analysis plots · RayCrafter docs</title>
 <meta name="description" content="RayCrafter's analysis plots: spot, ray fan, field of view, distortion, vignetting, back aperture, wavefront, PSF and MTF.">
+<meta property="og:title" content="Analysis plots">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="RayCrafter's analysis plots: spot, ray fan, field of view, distortion, vignetting, back aperture, wavefront, PSF and MTF.">
+<meta property="og:url" content="https://raycrafter.org/analyses.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
 <link rel="stylesheet" href="theme/theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -44,12 +52,12 @@
 </nav>
 <script src="sidenav.js"></script>
 <main>
-<h2 style="margin-top:10px">Analysis plots</h2>
+<h1>Analysis plots</h1>
 
 <p class="lead">What each plot under the side view shows. For the numbers in the status bar, image simulation and tolerancing, see <a href="results.html">other results</a>.</p>
 
 <p>
-  Contents: <a href="#layout">Choosing plots</a> · <a href="#rays">Rays</a> ·
+  Contents: <a href="#gallery">At a glance</a> · <a href="#layout">Choosing plots</a> · <a href="#rays">Rays</a> ·
   <a href="#field">Field</a> · <a href="#wavefront">Wavefront</a> ·
   <a href="#report-only">In the report only</a>
 </p>
@@ -62,6 +70,24 @@
     each design can be opened in RayCrafter.
   </p>
 </div>
+
+<h2 id="gallery">The plots at a glance</h2>
+
+<div class="gallery">
+  <figure><a href="#rays"><img src="img/api-spot.png" alt="A spot diagram: dots where the rays land, inside the Airy circle" loading="lazy" width="571" height="554"><figcaption>Spot</figcaption></a></figure>
+  <figure><a href="#rays"><img src="img/api-ray-fan.png" alt="A ray fan: ray error against pupil coordinate" loading="lazy" width="867" height="490"><figcaption>Ray fan</figcaption></a></figure>
+  <figure><a href="#rays"><img src="img/api-through-focus.png" alt="Spot size against image plane offset, a V with its point at best focus" loading="lazy" width="561" height="554"><figcaption>Through-focus</figcaption></a></figure>
+  <figure><a href="#focus"><img src="img/api-focal-rays.png" alt="A close-up of rays of three colours crossing near the image plane" loading="lazy" width="584" height="550"><figcaption>Focus rays</figcaption></a></figure>
+  <figure><a href="#rays"><img src="img/api-detector.png" alt="Two spots of light, one on a rectangular detector and one off it" loading="lazy" width="561" height="554"><figcaption>Detector</figcaption></a></figure>
+  <figure><a href="#footprint-diagram"><img src="img/api-footprint-diagram.png" alt="Two beams inside the circle of a lens" loading="lazy" width="776" height="499"><figcaption>Footprints</figcaption></a></figure>
+  <figure><a href="#field"><img src="img/api-field-curvature.png" alt="Tangential and sagittal focus against field angle" loading="lazy" width="844" height="490"><figcaption>Field curvature</figcaption></a></figure>
+  <figure><a href="#distortion"><img src="img/api-grid-distortion.png" alt="A square grid, barely distorted" loading="lazy" width="542" height="550"><figcaption>Distortion</figcaption></a></figure>
+  <figure><a href="#vignetting"><img src="img/api-vignetting.png" alt="The share of light transmitted, falling with field angle" loading="lazy" width="1239" height="404"><figcaption>Vignetting</figcaption></a></figure>
+  <figure><a href="#back-aperture"><img src="img/api-back-aperture.png" alt="A beam filling a round back aperture" loading="lazy" width="542" height="550"><figcaption>Back aperture</figcaption></a></figure>
+  <figure><a href="#wavefront"><img src="img/api-psf.png" alt="A point spread function: a bright spot on black" loading="lazy" width="655" height="532"><figcaption>PSF</figcaption></a></figure>
+  <figure><a href="#contrast"><img src="img/api-mtf.png" alt="Modulation falling with spatial frequency, on the diffraction limit" loading="lazy" width="570" height="554"><figcaption>MTF</figcaption></a></figure>
+</div>
+<p class="shots-note">These twelve are drawn by the <a href="python-api.html#plots">Python API</a>; the window shows the same plots. Click one to read about it.</p>
 
 <h2 id="layout">Choosing plots</h2>
 
@@ -132,7 +158,7 @@
 <h2 id="rays">Rays</h2>
 
 <figure id="focus">
-  <a href="img/rays-mode.png" title="Open full size"><img src="img/rays-mode.png" alt="The Rays group: spot, ray fan and through-focus plots of two achromats"></a>
+  <a href="img/rays-mode.png" title="Open full size"><img src="img/rays-mode.png" alt="The Rays group: spot, ray fan and through-focus plots of two achromats" loading="lazy" width="2560" height="1680"></a>
   <figcaption>The Rays group.</figcaption>
 </figure>
 
@@ -200,7 +226,7 @@
 </p>
 
 <figure class="small">
-  <a href="img/vignetting.png" title="Open full size"><img src="img/vignetting.png" alt="Transmitted light and relative illumination falling with field angle, and the share lost at the second lens rising"></a>
+  <a href="img/vignetting.png" title="Open full size"><img src="img/vignetting.png" alt="Transmitted light and relative illumination falling with field angle, and the share lost at the second lens rising" loading="lazy" width="862" height="710"></a>
   <figcaption>A small second lens cuts off beams at more than about 3.6&deg;.</figcaption>
 </figure>
 
@@ -214,7 +240,7 @@
 </p>
 
 <figure>
-  <a href="img/scan-system.png" title="Open full size"><img src="img/scan-system.png" alt="The 4f scan system example, with a collimated output and the beams on the back aperture"></a>
+  <a href="img/scan-system.png" title="Open full size"><img src="img/scan-system.png" alt="The 4f scan system example, with a collimated output and the beams on the back aperture" loading="lazy" width="2560" height="1680"></a>
   <figcaption>
     The 4f scan system example: the scanned beams coincide on the back aperture.
   </figcaption>
@@ -223,7 +249,7 @@
 <h2 id="wavefront">Wavefront</h2>
 
 <figure id="contrast">
-  <a href="img/wavefront.png" title="Open full size"><img src="img/wavefront.png" alt="The Wavefront group for a single lens: OPD fan at three wavelengths, point spread function and MTF"></a>
+  <a href="img/wavefront.png" title="Open full size"><img src="img/wavefront.png" alt="The Wavefront group for a single lens: OPD fan at three wavelengths, point spread function and MTF" loading="lazy" width="2560" height="1680"></a>
   <figcaption>A plano-convex lens: OPD fan at three wavelengths, PSF and MTF.</figcaption>
 </figure>
 

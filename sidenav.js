@@ -8,6 +8,29 @@
   if (!nav || !nav.children.length) return;
   var key = "sidenav:" + nav.querySelector("b, summary").textContent;
 
+  // On a narrow screen the list would push the page far down, so it starts folded behind a button
+  // that names the current page. On a wide screen the button is hidden (style.css) and the fold
+  // does nothing. Without this script the list is simply shown in full.
+  var current = nav.querySelector("a.here");
+  var toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "nav-toggle";
+  toggle.setAttribute("aria-expanded", "false");
+  var label = document.createElement("span");
+  label.textContent = "Contents";
+  if (current) {
+    var name = document.createElement("i");
+    name.textContent = " · " + current.textContent;
+    label.append(name);
+  }
+  toggle.append(label);
+  nav.prepend(toggle);
+  nav.classList.add("folded");
+  toggle.addEventListener("click", function () {
+    var folded = nav.classList.toggle("folded");
+    toggle.setAttribute("aria-expanded", String(!folded));
+  });
+
   // Before the scroll position, which depends on what is open. Kept between visits.
   nav.querySelectorAll("details").forEach(function (part) {
     var partKey = "sidenav-closed:" + part.querySelector("summary").textContent;

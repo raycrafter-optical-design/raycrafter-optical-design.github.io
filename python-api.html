@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Python API · RayCrafter docs</title>
 <meta name="description" content="Script RayCrafter from Python: worked IPython examples of the Bench API.">
+<meta property="og:title" content="Python API">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Script RayCrafter from Python: worked IPython examples of the Bench API.">
+<meta property="og:url" content="https://raycrafter.org/python-api.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
 <link rel="stylesheet" href="theme/theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -44,7 +52,7 @@
 </nav>
 <script src="sidenav.js"></script>
 <main>
-<h2 style="margin-top:10px">Python API</h2>
+<h1>Python API</h1>
 
 <p class="lead">
   Designs can be scripted with one object, <code>Bench</code>: a row of lenses and apertures on an
@@ -151,7 +159,7 @@ bench.add_lens("AC254-100-A")
 bench.add_lens("AC254-050-A", front_z_mm=250)
 
 bench.plot("ray_diagram").savefig("ray-diagram.png")</code></pre>
-<figure><a href="img/api-ray-diagram.png" title="Open full size"><img src="img/api-ray-diagram.png" alt="ray diagram" loading="lazy"></a></figure>
+<figure><a href="img/api-ray-diagram.png" title="Open full size"><img src="img/api-ray-diagram.png" alt="ray diagram" loading="lazy" width="1684" height="554"></a></figure>
 
 <p>
   <code>move_element</code> behaves like a drag: lenses stop at their neighbours, and swap places if
@@ -400,7 +408,7 @@ pair.plot("ray_diagram").savefig("plossl.png")
 pair.split_assembly(0)
 
 print([e.assembly_name for e in pair.elements])</code></pre>
-<figure><a href="img/api-plossl.png" title="Open full size"><img src="img/api-plossl.png" alt="plossl" loading="lazy"></a></figure>
+<figure><a href="img/api-plossl.png" title="Open full size"><img src="img/api-plossl.png" alt="plossl" loading="lazy" width="1684" height="554"></a></figure>
 
 <h2 id="apertures">Apertures and the stop</h2>
 
@@ -437,7 +445,7 @@ iris_bench.set_image_z(350)
 iris_bench.plot("ray_diagram").savefig("stop.png")
 
 print(iris_bench.set_aperture(iris.index, diameter_mm=3).clear_diameter_mm)</code></pre>
-<figure><a href="img/api-stop.png" title="Open full size"><img src="img/api-stop.png" alt="stop" loading="lazy"></a></figure>
+<figure><a href="img/api-stop.png" title="Open full size"><img src="img/api-stop.png" alt="stop" loading="lazy" width="1684" height="554"></a></figure>
 
 <h2 id="scanners">Scanners, mirrors and telescopes</h2>
 
@@ -559,7 +567,7 @@ d = microscope.distortion()
 print(d.magnification, d.max_distortion_percent)
 
 microscope.plot("grid_distortion").savefig("grid-distortion.png")</code></pre>
-<figure><a href="img/api-grid-distortion.png" title="Open full size"><img src="img/api-grid-distortion.png" alt="grid distortion" loading="lazy"></a></figure>
+<figure><a href="img/api-grid-distortion.png" title="Open full size"><img src="img/api-grid-distortion.png" alt="grid distortion" loading="lazy" width="542" height="550"></a></figure>
 
 <h2 id="focus">Focus and summary</h2>
 
@@ -646,12 +654,12 @@ bench.plot("mtf").savefig("mtf.png")
 bench.plot("ray_fan", field_index=1).savefig("ray-fan.png")
 
 bench.plot("field_curvature").savefig("field-curvature.png")</code></pre>
-<figure><a href="img/api-fields-rays.png" title="Open full size"><img src="img/api-fields-rays.png" alt="fields rays" loading="lazy"></a></figure>
-<figure><a href="img/api-spot.png" title="Open full size"><img src="img/api-spot.png" alt="spot" loading="lazy"></a></figure>
-<figure><a href="img/api-through-focus.png" title="Open full size"><img src="img/api-through-focus.png" alt="through focus" loading="lazy"></a></figure>
-<figure><a href="img/api-mtf.png" title="Open full size"><img src="img/api-mtf.png" alt="mtf" loading="lazy"></a></figure>
-<figure><a href="img/api-ray-fan.png" title="Open full size"><img src="img/api-ray-fan.png" alt="ray fan" loading="lazy"></a></figure>
-<figure><a href="img/api-field-curvature.png" title="Open full size"><img src="img/api-field-curvature.png" alt="field curvature" loading="lazy"></a></figure>
+<figure><a href="img/api-fields-rays.png" title="Open full size"><img src="img/api-fields-rays.png" alt="fields rays" loading="lazy" width="1684" height="554"></a></figure>
+<figure><a href="img/api-spot.png" title="Open full size"><img src="img/api-spot.png" alt="spot" loading="lazy" width="571" height="554"></a></figure>
+<figure><a href="img/api-through-focus.png" title="Open full size"><img src="img/api-through-focus.png" alt="through focus" loading="lazy" width="561" height="554"></a></figure>
+<figure><a href="img/api-mtf.png" title="Open full size"><img src="img/api-mtf.png" alt="mtf" loading="lazy" width="570" height="554"></a></figure>
+<figure><a href="img/api-ray-fan.png" title="Open full size"><img src="img/api-ray-fan.png" alt="ray fan" loading="lazy" width="867" height="490"></a></figure>
+<figure><a href="img/api-field-curvature.png" title="Open full size"><img src="img/api-field-curvature.png" alt="field curvature" loading="lazy" width="844" height="490"></a></figure>
 
 <h2 id="detector">Detector</h2>
 
@@ -680,7 +688,7 @@ bench.plot("detector").savefig("detector.png")
 bench.remove_detector()
 
 bench.autofocus()</code></pre>
-<figure><a href="img/api-detector.png" title="Open full size"><img src="img/api-detector.png" alt="detector" loading="lazy"></a></figure>
+<figure><a href="img/api-detector.png" title="Open full size"><img src="img/api-detector.png" alt="detector" loading="lazy" width="561" height="554"></a></figure>
 
 <h2 id="data">Raw results as NumPy arrays</h2>
 
@@ -745,7 +753,7 @@ for i, name in enumerate(["on axis", "2 deg"]):
 ax.set(xlabel="image plane offset (mm)", ylabel="RMS spot radius (µm)")
 ax.legend()
 fig.savefig("custom-through-focus.png")</code></pre>
-<figure><a href="img/api-custom-through-focus.png" title="Open full size"><img src="img/api-custom-through-focus.png" alt="custom through focus" loading="lazy"></a></figure>
+<figure><a href="img/api-custom-through-focus.png" title="Open full size"><img src="img/api-custom-through-focus.png" alt="custom through focus" loading="lazy" width="791" height="432"></a></figure>
 
 <p>
   <code>bench.state()</code> returns a copy of the complete design, every surface included, for use
@@ -787,7 +795,7 @@ print([(blocker.name, blocker.element_index) for blocker in light.blockers])
 wide.add_field(angle_deg=8)  # plot() sweeps out to the largest field angle
 wide.select_field(0)
 wide.plot("vignetting").savefig("vignetting.png")</code></pre>
-<figure><a href="img/api-vignetting.png" title="Open full size"><img src="img/api-vignetting.png" alt="vignetting" loading="lazy"></a></figure>
+<figure><a href="img/api-vignetting.png" title="Open full size"><img src="img/api-vignetting.png" alt="vignetting" loading="lazy" width="1239" height="404"></a></figure>
 
 <p>
   Mark a <b>back aperture</b> to look at the beams on one element. The 4f scan system example has
@@ -807,7 +815,7 @@ print([round(each.fraction_inside, 3) for each in back.field_footprints])
 print(round(back.max_walk_mm, 3))  # how far the beam's centre moves as it scans
 
 scan.plot("back_aperture").savefig("back-aperture.png")</code></pre>
-<figure><a href="img/api-back-aperture.png" title="Open full size"><img src="img/api-back-aperture.png" alt="back aperture" loading="lazy"></a></figure>
+<figure><a href="img/api-back-aperture.png" title="Open full size"><img src="img/api-back-aperture.png" alt="back aperture" loading="lazy" width="542" height="550"></a></figure>
 
 <p><code>set_back_aperture(element_index)</code> marks an element.</p>
 
@@ -839,7 +847,7 @@ print(diagram.aperture_diameter_mm, round(diagram.max_radius_mm, 2))
 print([round(each.fraction_inside, 2) for each in diagram.footprints])
 
 wide.plot("footprint_diagram").savefig("footprint-diagram.png")</code></pre>
-<figure><a href="img/api-footprint-diagram.png" title="Open full size"><img src="img/api-footprint-diagram.png" alt="footprint diagram" loading="lazy"></a></figure>
+<figure><a href="img/api-footprint-diagram.png" title="Open full size"><img src="img/api-footprint-diagram.png" alt="footprint diagram" loading="lazy" width="776" height="499"></a></figure>
 
 <h2 id="wavefront">Wavefront and colour</h2>
 
@@ -876,8 +884,8 @@ shift = singlet.focal_shift()
 print(shift.design_wavelengths_nm, shift.design_shift_mm.round(3))  # best focus from the image plane
 
 singlet.plot("focal_rays").savefig("focal-rays.png")</code></pre>
-<figure><a href="img/api-psf.png" title="Open full size"><img src="img/api-psf.png" alt="psf" loading="lazy"></a></figure>
-<figure><a href="img/api-focal-rays.png" title="Open full size"><img src="img/api-focal-rays.png" alt="focal rays" loading="lazy"></a></figure>
+<figure><a href="img/api-psf.png" title="Open full size"><img src="img/api-psf.png" alt="psf" loading="lazy" width="655" height="532"></a></figure>
+<figure><a href="img/api-focal-rays.png" title="Open full size"><img src="img/api-focal-rays.png" alt="focal rays" loading="lazy" width="584" height="550"></a></figure>
 
 <p>
   <code>polychromatic_mtf()</code> gives the MTF for all the wavelengths together, and
@@ -913,7 +921,7 @@ dispersion = pair.dispersion()
 print(round(dispersion.gdd_fs2), round(dispersion.pulse_duration_fs(100), 1))  # from 100 fs
 
 pair.plot("dispersion").savefig("dispersion.png")</code></pre>
-<figure><a href="img/api-dispersion.png" title="Open full size"><img src="img/api-dispersion.png" alt="dispersion" loading="lazy"></a></figure>
+<figure><a href="img/api-dispersion.png" title="Open full size"><img src="img/api-dispersion.png" alt="dispersion" loading="lazy" width="869" height="490"></a></figure>
 
 <p>
   <code>transmission_spectrum()</code> and <code>dispersion_spectrum()</code> give both against
@@ -965,7 +973,7 @@ w, h = simulated.half_width_mm, simulated.half_height_mm
 ax.imshow(simulated.shown, extent=(-w, w, -h, h))
 ax.set(xlabel="x (mm)", ylabel="y (mm)")
 fig.savefig("image-simulation.png")</code></pre>
-<figure><a href="img/api-image-simulation.png" title="Open full size"><img src="img/api-image-simulation.png" alt="image simulation" loading="lazy"></a></figure>
+<figure><a href="img/api-image-simulation.png" title="Open full size"><img src="img/api-image-simulation.png" alt="image simulation" loading="lazy" width="501" height="482"></a></figure>
 
 <p>
   <code>teaching_overlays</code> gives the chief and marginal rays, pupils, cardinal points and
@@ -982,7 +990,7 @@ singlet.select_field(0)
 singlet.autofocus()
 
 singlet.plot("teaching").savefig("teaching.png")</code></pre>
-<figure><a href="img/api-teaching.png" title="Open full size"><img src="img/api-teaching.png" alt="teaching" loading="lazy"></a></figure>
+<figure><a href="img/api-teaching.png" title="Open full size"><img src="img/api-teaching.png" alt="teaching" loading="lazy" width="2865" height="554"></a></figure>
 
 <h2 id="designs">Named designs</h2>
 
@@ -1063,7 +1071,7 @@ for label, rms in curves.items():
 ax.set(xlabel="beam diameter (mm)", ylabel="RMS spot radius at best focus (µm)")
 ax.legend()
 fig.savefig("sweep.png")</code></pre>
-<figure><a href="img/api-sweep.png" title="Open full size"><img src="img/api-sweep.png" alt="sweep" loading="lazy"></a></figure>
+<figure><a href="img/api-sweep.png" title="Open full size"><img src="img/api-sweep.png" alt="sweep" loading="lazy" width="812" height="432"></a></figure>
 
 <h2 id="window">Drive the open window</h2>
 
@@ -1094,7 +1102,7 @@ live.add_lens("AC254-050-A", front_z_mm=180)
 live.add_field(angle_deg=1.5, colour="#d62728")
 live.select_field(0)
 live.autofocus()</code></pre>
-<figure><a href="img/api-window.png" title="Open full size"><img src="img/api-window.png" alt="The RayCrafter window" loading="lazy"></a></figure>
+<figure><a href="img/api-window.png" title="Open full size"><img src="img/api-window.png" alt="The RayCrafter window" loading="lazy" width="2560" height="1680"></a></figure>
 
 <p>Move a lens from the script and the window follows:</p>
 
@@ -1105,7 +1113,7 @@ live = Bench.connect()  # needs RayCrafter to be running
 live.move_element(1, front_z_mm=140)
 
 live.autofocus()</code></pre>
-<figure><a href="img/api-window-moved.png" title="Open full size"><img src="img/api-window-moved.png" alt="The RayCrafter window" loading="lazy"></a></figure>
+<figure><a href="img/api-window-moved.png" title="Open full size"><img src="img/api-window-moved.png" alt="The RayCrafter window" loading="lazy" width="2560" height="1680"></a></figure>
 
 <h3>Which index is which?</h3>
 
@@ -1120,7 +1128,7 @@ live.autofocus()</code></pre>
 live = Bench.connect()  # needs RayCrafter to be running
 
 print([(e.index, e.part_number) for e in live.elements])</code></pre>
-<figure><a href="img/api-viewer.png" title="Open full size"><img src="img/api-viewer.png" alt="The RayCrafter window" loading="lazy"></a></figure>
+<figure><a href="img/api-viewer.png" title="Open full size"><img src="img/api-viewer.png" alt="The RayCrafter window" loading="lazy" width="2560" height="1680"></a></figure>
 
 <h2 id="files">Files and reports</h2>
 

@@ -4,9 +4,13 @@
  *
  *   <script src="https://raycrafter.org/theme/topbar.js" data-section="validation"></script>
  *
- * data-section names the current section: about, guide, teaching or validation (none on the home
- * page or the install page, which is reached from the home page's Install button). The links are written from the script's own address, so a local copy of the docs links
- * to its own pages. The style is in theme.css beside this file.
+ * data-section names the current section: about, guide, teaching, validation or install (none on
+ * the home page). Install is a button at the right of the bar, not one of the section tabs. The
+ * links are written from the script's own address, so a local copy of the docs links to its own
+ * pages. The style is in theme.css beside this file.
+ *
+ * Before the bar comes a "Skip to content" link, seen only when it has the keyboard's focus. It
+ * goes to the page's <main>, or else to whatever follows the bar.
  */
 (function () {
   var SECTIONS = [
@@ -26,13 +30,32 @@
     var mark = s[0] === current ? ' aria-current="page"' : "";
     return '<a href="' + root + s[2] + '"' + mark + ">" + s[1] + "</a>";
   }).join("");
+  var install = '<a class="rc-install" href="' + root + 'install.html"' +
+    (current === "install" ? ' aria-current="page"' : "") + ">Install</a>";
+
+  var skip = document.createElement("a");
+  skip.className = "rc-skip";
+  skip.href = "#content";
+  skip.textContent = "Skip to content";
+  skip.addEventListener("click", function (event) {
+    var target = document.querySelector("main, [role=main]") || bar.nextElementSibling;
+    while (target && target.tagName === "SCRIPT") target = target.nextElementSibling;
+    if (!target) return;
+    event.preventDefault();
+    target.setAttribute("tabindex", "-1");
+    target.focus();
+    target.scrollIntoView();
+  });
+
   var bar = document.createElement("div");
   bar.className = "rc-topbar";
   bar.setAttribute("role", "banner");
   bar.innerHTML = '<div class="rc-in">' +
     '<a class="rc-brand" href="' + root + 'index.html"><b>RayCrafter</b></a>' +
     '<nav class="rc-sections" aria-label="Sections">' + links + "</nav>" +
+    install +
     '<a class="rc-github" href="' + GITHUB + '" title="RayCrafter on GitHub" aria-label="RayCrafter on GitHub">' + ICON + "</a>" +
     "</div>";
+  script.parentNode.insertBefore(skip, script);
   script.parentNode.insertBefore(bar, script);
 })();

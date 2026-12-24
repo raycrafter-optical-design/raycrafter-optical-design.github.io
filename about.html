@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What is RayCrafter? · RayCrafter docs</title>
 <meta name="description" content="RayCrafter is simple, cross-platform software for ray tracing with off-the-shelf lenses.">
+<meta property="og:title" content="What is RayCrafter?">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="RayCrafter is simple, cross-platform software for ray tracing with off-the-shelf lenses.">
+<meta property="og:url" content="https://raycrafter.org/about.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
 <link rel="stylesheet" href="theme/theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -19,7 +27,7 @@
 </nav>
 <script src="sidenav.js"></script>
 <main>
-<h2 style="margin-top:10px">What is RayCrafter?</h2>
+<h1>What is RayCrafter?</h1>
 
 <p class="lead">
   RayCrafter is optical design software for systems built from off-the-shelf parts. You work with
@@ -28,7 +36,7 @@
 </p>
 
 <figure>
-  <a href="img/scan-lens.png" title="Open full size"><img src="img/scan-lens.png" alt="A side view of a multi-element lens, with red, green and blue ray bundles brought to three focal points"></a>
+  <a href="img/scan-lens.png" title="Open full size"><img src="img/scan-lens.png" alt="A side view of a multi-element lens, with red, green and blue ray bundles brought to three focal points" width="1812" height="552"></a>
 </figure>
 
 <p>
@@ -52,6 +60,59 @@
   from focal lengths and spot sizes to Strehl ratios, MTF and distortion, and about 95% match.
 </p>
 
+<h2 id="features">Key features</h2>
+
+<div class="tiles wide">
+  <a class="tile" href="lenses.html"><img src="img/lens-browser.png" alt="The lens catalogue open under the side view, searched for AC254-1" loading="lazy" width="2560" height="1680">
+    <b>Built-in lens catalogues</b>
+    <span>Most Thorlabs and Edmund Optics lenses, ideal (paraxial) lenses, and models of lenses sold as black boxes.</span>
+  </a>
+  <a class="tile" href="mirrors-scanners.html"><img src="img/scan-engine.png" alt="A folded scan path with mirrors, a scanner and a scan lens" loading="lazy" width="2560" height="1680">
+    <b>More than lenses</b>
+    <span>Fold mirrors, galvo scanners, cage cubes, windows, immersion media, apertures, a detector and a curved image surface.</span>
+  </a>
+  <a class="tile" href="light.html"><img src="img/rays-mode.png" alt="Two beams at different angles through two achromats" loading="lazy" width="2560" height="1680">
+    <b>Light of any kind</b>
+    <span>Any number of beams, uniform or Gaussian, each with its own width, angle and wavelength; points of an object; a fibre end.</span>
+  </a>
+  <a class="tile" href="analyses.html"><img src="img/wavefront.png" alt="OPD fan, PSF and MTF plots under a lens in three colours" loading="lazy" width="2560" height="1680">
+    <b>Analysis</b>
+    <span>Spot, through-focus, MTF, ray fan, field curvature, distortion, PSF and Strehl ratio, vignetting, colour and Seidel coefficients.</span>
+  </a>
+  <a class="tile" href="results.html"><img class="contain" src="img/glass.png" alt="A table of each lens's transmission and group delay dispersion, and the length of a pulse after them" loading="lazy" width="920" height="840">
+    <b>Lasers and scanning</b>
+    <span>Collimated output, the beams on a back aperture, glass losses, pulse dispersion and the light delivered to a detector.</span>
+  </a>
+  <a class="tile" href="designs.html#designs"><img src="img/comparison.png" alt="Two named designs compared side by side" loading="lazy" width="1100" height="1000">
+    <b>Compare designs</b>
+    <span>Keep named variants in one project and view them side by side, then run a tolerance analysis on the one you choose.</span>
+  </a>
+  <a class="tile" href="tissue-phantom.html"><img src="img/phantom.png" alt="Scattered light from a tissue phantom collected by an objective" loading="lazy" width="2560" height="1680">
+    <b>Scattering tissue</b>
+    <span>A tissue phantom model: how much fluorescence an objective and its collection path gather.</span>
+  </a>
+  <a class="tile" href="agents.html"><img src="img/api-window.png" alt="The RayCrafter window driven from a Python script" loading="lazy" width="2560" height="1680">
+    <b>Scripts and AI agents</b>
+    <span>A Python API, an iPython console in the window, and an MCP server so that AI agents can build, critique and optimise designs.</span>
+  </a>
+  <a class="tile" href="teaching.html"><img src="img/seidel-panel.png" alt="The Seidel aberrations panel beside a paraxial lens" loading="lazy" width="2900" height="1800">
+    <b>Teaching</b>
+    <span>Teaching overlays, optics tutorials and a lens with Seidel aberrations on sliders.</span>
+  </a>
+  <a class="tile" href="instruments.html"><img src="img/telescope.png" alt="A reflecting telescope with its wavefront, PSF and eyepiece view" loading="lazy" width="2560" height="1680">
+    <b>Instruments</b>
+    <span>Build a complete telescope, and see stars and Jupiter through it.</span>
+  </a>
+</div>
+
+<p>
+  Also: <a href="results.html#tolerancing">tolerance analysis</a>, <a href="files.html">project files</a>,
+  Zemax <code>.zmx</code> import and export, <a href="files.html#step">STEP files</a> for CAD, and a
+  <a href="files.html#report">web report</a> that updates as you work.
+</p>
+
+<h2 id="status">Status</h2>
+
 <div class="note warn">
   <p>
     <b>Pre-alpha.</b> RayCrafter has bugs, features are missing, and anything may change, including
@@ -59,74 +120,7 @@
   </p>
 </div>
 
-<h2>Key features</h2>
-
-<ul>
-  <li>
-    <b>Built-in lens catalogues.</b> Most Thorlabs and Edmund Optics lenses, and ideal (paraxial)
-    lenses.
-  </li>
-
-  <li>
-    <b>Black boxes.</b> RayCrafter can host surrogates of Zemax black boxes. The included
-    so-called "white boxes" are <a href="https://raycrafter.org/evaluation/designs/blackbox/index.html">validated
-    against Zemax</a>.
-  </li>
-
-  <li>
-    <b>More than lenses.</b> <a href="mirrors-scanners.html#mirrors">Fold mirrors</a>,
-    <a href="mirrors-scanners.html#windows">windows</a>, <a href="mirrors-scanners.html#media">immersion media</a>,
-    <a href="light.html#apertures">apertures</a> and an aperture stop the light can fill, a
-    <a href="light.html#detector">detector</a> and a curved image surface.
-  </li>
-
-  <li>
-    <b>Light.</b> Any number of <a href="light.html#fields">beams</a>, uniform or Gaussian, each with
-    its own width, angle, vergence, offset and wavelength; <a href="light.html#finite-object">points
-    of a finite object</a>; galvo scanners. RayCrafter also includes fibre outputs and even a
-    <a href="tissue-phantom.html">tissue phantom model</a>.
-  </li>
-
-  <li>
-    <b>Analysis.</b> <a href="analyses.html">Spot, through-focus, MTF, ray fan, field curvature,
-    distortion, PSF and Strehl ratio, vignetting, colour, Seidel coefficients</a> and more, at the
-    image plane or at any <a href="light.html#evaluation-plane">evaluation plane</a>;
-    <a href="results.html#tolerancing">tolerance analysis</a>; a <a href="designs.html#view-3d">3D
-    view</a>.
-  </li>
-
-  <li>
-    <b>Lasers and scanning.</b> <a href="results.html#collimated">Collimated output</a>, the beams
-    on a <a href="analyses.html#back-aperture">back aperture</a>,
-    <a href="results.html#glass">glass losses and pulse dispersion</a>, and the
-    <a href="results.html#light-delivered">light delivered</a> to a detector.
-  </li>
-
-  <li>
-    <b>Compare designs.</b> Keep <a href="designs.html#designs">named variants</a> in one project and
-    view them side by side.
-  </li>
-
-  <li>
-    <b>Files and reports.</b> <a href="files.html">Project files</a>, Zemax <code>.zmx</code> import
-    and export, <a href="files.html#step">STEP files</a> for CAD, and a
-    <a href="files.html#report">web report</a> that updates as you work.
-  </li>
-
-  <li>
-    <b>Scripts and AI agents.</b> A <a href="python-api.html">Python API</a>, an
-    <a href="python-api.html#ipython">iPython console</a> in the window, and an <a href="agents.html">MCP
-    server</a> so that AI agents can build, critique and optimise designs.
-  </li>
-
-  <li>
-    <b>Teaching.</b> Teaching overlays,
-    <a href="lessons/index.html">optics tutorials</a> and a <a href="seidel-lens.html">lens with
-    Seidel aberrations</a> on sliders.
-  </li>
-</ul>
-
-
+<p>Ready to try it? <a href="install.html">Install RayCrafter</a>, then build <a href="first-design.html">your first design</a>.</p>
 </main>
 </div>
 

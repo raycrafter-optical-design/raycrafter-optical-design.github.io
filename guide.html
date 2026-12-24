@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>User guide · RayCrafter docs</title>
 <meta name="description" content="How to use RayCrafter: the window, analysis plots, files, scripting and known problems.">
+<meta property="og:title" content="User guide">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="How to use RayCrafter: the window, analysis plots, files, scripting and known problems.">
+<meta property="og:url" content="https://raycrafter.org/guide.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
 <link rel="stylesheet" href="theme/theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -44,104 +52,53 @@
 </nav>
 <script src="sidenav.js"></script>
 <main>
-<h2 style="margin-top:10px">User guide</h2>
+<h1>User guide</h1>
 
 <p class="lead">
   New to RayCrafter? Build <a href="first-design.html">your first design</a>, then try a guided
   example. The reference pages cover each part of the software.
 </p>
 
-<h3>Start here</h3>
-<div class="tiles">
-  <a class="tile" href="first-design.html">
+<h2 id="start">Start here</h2>
+<div class="tiles wide">
+  <a class="tile" href="first-design.html"><img src="img/first-design.png" alt="Two achromats expanding a green beam" loading="lazy" width="2560" height="1680">
     <b>Your first design</b>
     <span>A &times;3 beam expander from two catalogue achromats.</span>
   </a>
-  <a class="tile" href="example-scan.html">
+  <a class="tile" href="example-scan.html"><img src="img/example-scan.png" alt="A galvo pair, scan lens and tube lens, with the scanned beams on a back aperture" loading="lazy" width="2560" height="1680">
     <b>A scan path</b>
     <span>Galvos, scan lens and tube lens: does the beam stay on the back aperture?</span>
   </a>
-  <a class="tile" href="example-imaging.html">
+  <a class="tile" href="example-imaging.html"><img src="img/example-imaging-tube.png" alt="A microscope imaging an object onto a camera" loading="lazy" width="2560" height="1680">
     <b>An imaging path</b>
     <span>A microscope and a camera: does the image fit, and how much light arrives?</span>
   </a>
-  <a class="tile" href="example-real.html">
+  <a class="tile" href="example-real.html"><img class="contain" src="img/example-real-psf-singlet.png" alt="The point spread function of a real singlet" loading="lazy" width="768" height="774">
     <b>From ideal to real</b>
     <span>Sketch with a perfect lens, then find the real one that comes closest.</span>
   </a>
 </div>
 
-<h3>Reference</h3>
-<div class="tiles">
-  <a class="tile" href="window.html">
-    <b>The window</b>
-    <span>The parts of the window, the tool palette and focus.</span>
-  </a>
-  <a class="tile" href="ideal-lenses.html">
-    <b>Ideal &amp; custom lenses</b>
-    <span>Paraxial lenses, perfect objectives and simple singlets, for sketching and teaching.</span>
-  </a>
-  <a class="tile" href="lenses.html">
-    <b>Catalogue lenses and blackboxes</b>
-    <span>Lenses you can buy: add, move and replace them, and find their focal points.</span>
-  </a>
-  <a class="tile" href="mirrors-scanners.html">
-    <b>Mirrors, scanners and other parts</b>
-    <span>Windows, immersion media, mirrors, scanners and cage cubes.</span>
-  </a>
-  <a class="tile" href="gaps.html">
-    <b>Gaps and assemblies</b>
-    <span>Set, lock and optimise gaps, group parts into assemblies, and save parts.</span>
-  </a>
-  <a class="tile" href="light.html">
-    <b>Light, apertures and detector</b>
-    <span>Fields and the source plane, apertures and the stop, the detector and the evaluation plane.</span>
-  </a>
-  <a class="tile" href="designs.html">
-    <b>Designs and views</b>
-    <span>Named designs, the 3D view and the bench list.</span>
-  </a>
-  <a class="tile" href="analyses.html">
-    <b>Analysis plots</b>
-    <span>Spot, distortion, vignetting, wavefront, PSF, MTF and more.</span>
-  </a>
-  <a class="tile" href="results.html">
-    <b>Other results</b>
-    <span>f-number, collimation, light delivered, glass and coatings, image simulation and tolerancing.</span>
-  </a>
-  <a class="tile" href="light-guide.html">
-    <b>Light guide (fibre end)</b>
-    <span>Light from the end of a fibre or a liquid light guide: a disc of light that the lenses image.</span>
-  </a>
-  <a class="tile" href="tissue-phantom.html">
-    <b>Scattering tissue phantom</b>
-    <span>How much fluorescence from scattering tissue an objective and its collection path gather.</span>
-  </a>
-  <a class="tile" href="files.html">
-    <b>Files and reports</b>
-    <span>Project files, Zemax import and export, CAD and SVG files, and the web report.</span>
-  </a>
-  <a class="tile" href="instruments.html">
-    <b>Instruments</b>
-    <span>Build a complete telescope, and see stars and Jupiter through it.</span>
-  </a>
-  <a class="tile" href="python-api.html">
-    <b>Python API</b>
-    <span>Build, trace and analyse designs from Python scripts.</span>
-  </a>
-  <a class="tile" href="agents.html">
-    <b>AI agents</b>
-    <span>Let Claude or Codex build, critique and optimise designs.</span>
-  </a>
-  <a class="tile" href="shortcuts.html">
-    <b>Shortcuts</b>
-    <span>Keyboard and mouse shortcuts.</span>
-  </a>
-  <a class="tile" href="known-problems.html">
-    <b>Known problems</b>
-    <span>The problems known at the time of writing.</span>
-  </a>
-</div>
+<h2 id="reference">Reference</h2>
+<ul class="pages">
+  <li><a href="window.html">The window</a><span>The parts of the window, the tool palette and focus.</span></li>
+  <li><a href="ideal-lenses.html">Ideal &amp; custom lenses</a><span>Paraxial lenses, perfect objectives and simple singlets, for sketching and teaching.</span></li>
+  <li><a href="lenses.html">Catalogue lenses and blackboxes</a><span>Lenses you can buy: add, move and replace them, and find their focal points.</span></li>
+  <li><a href="mirrors-scanners.html">Mirrors, scanners and other parts</a><span>Windows, immersion media, mirrors, scanners and cage cubes.</span></li>
+  <li><a href="gaps.html">Gaps and assemblies</a><span>Set, lock and optimise gaps, group parts into assemblies, and save parts.</span></li>
+  <li><a href="light.html">Light, apertures and detector</a><span>Fields and the source plane, apertures and the stop, the detector and the evaluation plane.</span></li>
+  <li><a href="designs.html">Designs and views</a><span>Named designs, the 3D view and the bench list.</span></li>
+  <li><a href="analyses.html">Analysis plots</a><span>Spot, distortion, vignetting, wavefront, PSF, MTF and more.</span></li>
+  <li><a href="results.html">Other results</a><span>f-number, collimation, light delivered, glass and coatings, image simulation and tolerancing.</span></li>
+  <li><a href="light-guide.html">Light guide (fibre end)</a><span>Light from the end of a fibre or a liquid light guide: a disc of light that the lenses image.</span></li>
+  <li><a href="tissue-phantom.html">Scattering tissue phantom</a><span>How much fluorescence from scattering tissue an objective and its collection path gather.</span></li>
+  <li><a href="files.html">Files and reports</a><span>Project files, Zemax import and export, CAD and SVG files, and the web report.</span></li>
+  <li><a href="instruments.html">Instruments</a><span>Build a complete telescope, and see stars and Jupiter through it.</span></li>
+  <li><a href="python-api.html">Python API</a><span>Build, trace and analyse designs from Python scripts.</span></li>
+  <li><a href="agents.html">AI agents</a><span>Let Claude or Codex build, critique and optimise designs.</span></li>
+  <li><a href="shortcuts.html">Shortcuts</a><span>Keyboard and mouse shortcuts.</span></li>
+  <li><a href="known-problems.html">Known problems</a><span>The problems known at the time of writing.</span></li>
+</ul>
 <nav class="pager">
   <a href="first-design.html" rel="next">Your first design →</a>
 </nav>
