@@ -31,13 +31,45 @@
     <a class="button" href="install.html">Install</a>
     <a class="button quiet" href="first-design.html">Build your first design</a>
   </p>
-  <p class="small">Free and open source (MIT). For Mac and Windows. Pre-alpha: expect bugs.</p>
 
-  <figure class="clip">
-    <video src="img/drag-lens.mp4" poster="img/drag-lens.png" width="1920" height="1260" muted loop playsinline preload="metadata"
-      aria-label="The RayCrafter window. A lens slides along the axis; the rays, the spot diagram, the ray fan and the through-focus plot change as it moves."></video>
-    <figcaption>Move a lens, and the rays and the plots follow. <button type="button" hidden>Pause</button></figcaption>
-  </figure>
+<div class="carousel" role="group" aria-roledescription="carousel" aria-label="Screenshots">
+  <div class="slides" tabindex="0">
+    <figure class="slide" id="shot-0">
+      <video src="img/drag-lens.mp4" poster="img/drag-lens.png" width="1920" height="1260" autoplay muted loop playsinline
+        aria-label="The RayCrafter window. A lens slides along the axis; the rays, the spot diagram, the ray fan and the through-focus plot change as it moves."></video>
+      <figcaption>Move a lens, and the rays and the plots follow.</figcaption>
+    </figure>
+    <figure class="slide" id="shot-1">
+      <img src="img/main-window.png" alt="The RayCrafter window: a tool palette, a side view of a Galilean telescope with two beams, and spot diagram, field of view and PSF plots below" loading="lazy" width="2560" height="1680">
+      <figcaption>Catalogue lenses on the bench, with the spot diagram, field of view and PSF below.</figcaption>
+    </figure>
+    <figure class="slide" id="shot-2">
+      <img src="img/microscope.png" alt="A microscope objective imaging an object, with spot, MTF and distortion plots" loading="lazy" width="2560" height="1680">
+      <figcaption>A finite object imaged through a microscope objective, with its spot diagram, distortion and MTF.</figcaption>
+    </figure>
+    <figure class="slide" id="shot-3">
+      <img src="img/scan-system.png" alt="A scan lens and tube lens relaying scanned beams to a back aperture" loading="lazy" width="2560" height="1680">
+      <figcaption>A scan system: the beams pivot about the scanner and fill the back aperture.</figcaption>
+    </figure>
+    <figure class="slide" id="shot-4">
+      <img src="img/seidel-panel.png" alt="The Seidel aberrations panel beside a paraxial lens, with spot diagram, ray fan and through-focus plots" loading="lazy" width="2900" height="1800">
+      <figcaption>A paraxial lens with Seidel aberrations dialled in, for teaching.</figcaption>
+    </figure>
+    <figure class="slide" id="shot-5">
+      <img src="img/image-simulation.png" alt="A chessboard and its simulated image through the design" loading="lazy" width="2000" height="1240">
+      <figcaption>Image simulation: a picture as the design would form it.</figcaption>
+    </figure>
+    <figure class="slide" id="shot-6">
+      <img src="img/detector-rays.png" alt="Rays landing on a round detector, with the area outside it in grey" loading="lazy" width="475" height="476">
+      <figcaption>Rays landing on a detector surface.</figcaption>
+    </figure>
+  </div>
+  <div class="carousel-controls">
+    <button type="button" class="prev" aria-label="Previous picture">&lsaquo;</button>
+    <span class="dots"><a href="#shot-0" aria-label="The clip"></a><a href="#shot-1" aria-label="Picture 1"></a><a href="#shot-2" aria-label="Picture 2"></a><a href="#shot-3" aria-label="Picture 3"></a><a href="#shot-4" aria-label="Picture 4"></a><a href="#shot-5" aria-label="Picture 5"></a><a href="#shot-6" aria-label="Picture 6"></a></span>
+    <button type="button" class="next" aria-label="Next picture">&rsaquo;</button>
+  </div>
+</div>
 </section>
 
 <section class="sheet" aria-labelledby="does">
@@ -128,59 +160,12 @@
     <p><a href="teaching.html">Teaching with RayCrafter</a> · <a href="teaching/spherical-aberration.html">Try spherical aberration in your browser</a></p>
   </div>
 </section>
-
-<section class="sheet" aria-labelledby="look">
-  <h2 id="look">A look around</h2>
-<div class="carousel" role="group" aria-roledescription="carousel" aria-label="Screenshots">
-  <div class="slides" tabindex="0">
-    <figure class="slide" id="shot-1">
-      <img src="img/main-window.png" alt="The RayCrafter window: a tool palette, a side view of a Galilean telescope with two beams, and spot diagram, field of view and PSF plots below" loading="lazy" width="2560" height="1680">
-      <figcaption>Catalogue lenses on the bench, with the spot diagram, field of view and PSF below.</figcaption>
-    </figure>
-    <figure class="slide" id="shot-2">
-      <img src="img/microscope.png" alt="A microscope objective imaging an object, with spot, MTF and distortion plots" loading="lazy" width="2560" height="1680">
-      <figcaption>A finite object imaged through a microscope objective, with its spot diagram, distortion and MTF.</figcaption>
-    </figure>
-    <figure class="slide" id="shot-3">
-      <img src="img/scan-system.png" alt="A scan lens and tube lens relaying scanned beams to a back aperture" loading="lazy" width="2560" height="1680">
-      <figcaption>A scan system: the beams pivot about the scanner and fill the back aperture.</figcaption>
-    </figure>
-    <figure class="slide" id="shot-4">
-      <img src="img/seidel-panel.png" alt="The Seidel aberrations panel beside a paraxial lens, with spot diagram, ray fan and through-focus plots" loading="lazy" width="2900" height="1800">
-      <figcaption>A paraxial lens with Seidel aberrations dialled in, for teaching.</figcaption>
-    </figure>
-    <figure class="slide" id="shot-5">
-      <img src="img/image-simulation.png" alt="A chessboard and its simulated image through the design" loading="lazy" width="2000" height="1240">
-      <figcaption>Image simulation: a picture as the design would form it.</figcaption>
-    </figure>
-    <figure class="slide" id="shot-6">
-      <img src="img/detector-rays.png" alt="Rays landing on a round detector, with the area outside it in grey" loading="lazy" width="475" height="476">
-      <figcaption>Rays landing on a detector surface.</figcaption>
-    </figure>
-  </div>
-  <div class="carousel-controls">
-    <button type="button" class="prev" aria-label="Previous picture">&lsaquo;</button>
-    <span class="dots"><a href="#shot-1" aria-label="Picture 1"></a><a href="#shot-2" aria-label="Picture 2"></a><a href="#shot-3" aria-label="Picture 3"></a><a href="#shot-4" aria-label="Picture 4"></a><a href="#shot-5" aria-label="Picture 5"></a><a href="#shot-6" aria-label="Picture 6"></a></span>
-    <button type="button" class="next" aria-label="Next picture">&rsaquo;</button>
-  </div>
-</div>
-</section>
-
-<section class="hero" aria-labelledby="start">
-  <h2 id="start">Ten minutes to a first design</h2>
-  <p class="sub">Install RayCrafter on a Mac or Windows, then build a beam expander from two catalogue achromats.</p>
-  <p class="actions">
-    <a class="button" href="install.html">Install</a>
-    <a class="button quiet" href="first-design.html">Build your first design</a>
-  </p>
-</section>
 </main>
 
 <footer>
   Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
   <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
 </footer>
-<script src="clip.js"></script>
 <script src="carousel.js"></script>
 </body>
 </html>

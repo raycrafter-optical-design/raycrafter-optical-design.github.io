@@ -214,7 +214,7 @@ div.tile { border-top: 1px solid var(--border); }
 .gallery a:hover img { box-shadow: var(--shadow); }
 .gallery figcaption { font-style: normal; font-weight: 600; color: var(--text); text-align: center; margin-top: 5px; }
 
-/* The home page: an introduction and the clip, then what the software does, section by section. */
+/* The home page: an introduction and the carousel, then what the software does, section by section. */
 main.home { max-width: 1160px; margin: 0 auto; padding: 0 16px; background: none; border: none; box-shadow: none; }
 .hero { text-align: center; padding: 30px 0 4px; }
 .hero h1 { font-size: 46px; line-height: 1.15; margin: 0 0 14px; }
@@ -226,14 +226,6 @@ main.home { max-width: 1160px; margin: 0 auto; padding: 0 16px; background: none
 .button:hover { background: var(--accent-dark); }
 .button.quiet { background: var(--paper); color: var(--accent-dark); border-color: var(--border); }
 .button.quiet:hover { background: var(--panel); }
-
-/* The clip of a lens being moved (clip.js), framed like the pictures. */
-.clip { max-width: 960px; margin: 30px auto 0; }
-.clip video, .clip img { display: block; width: 100%; height: auto; padding: 5px; background: var(--panel);
-  border: 1px solid var(--canvas-border); border-radius: 10px; box-shadow: var(--shadow); }
-.clip figcaption { text-align: center; }
-.clip button { font: inherit; font-size: 15px; font-style: normal; margin-left: 8px; padding: 1px 10px; cursor: pointer;
-  color: var(--accent-dark); background: var(--paper); border: 1px solid var(--border); border-radius: 6px; }
 
 /* The home page's sections, each a sheet of paper. */
 .home section.sheet { background: var(--paper); border: 1px solid var(--border); border-radius: 8px;
@@ -260,13 +252,14 @@ main.home { max-width: 1160px; margin: 0 auto; padding: 0 16px; background: none
 .asks li { background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--accent);
   border-radius: 8px; padding: 10px 14px; font-style: italic; }
 
-/* The carousel (carousel.js): one picture at a time, moved only by the reader. */
-.carousel { max-width: 920px; margin: 18px auto 0; }
+/* The carousel (carousel.js): one picture at a time, moved only by the reader. The first is a clip of
+   a lens being moved, which plays in a loop. */
+.carousel { max-width: 960px; margin: 28px auto 0; }
 .carousel .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   border-radius: 10px; }
 .carousel .slides::-webkit-scrollbar { display: none; }
 .carousel .slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
-.carousel .slide img { display: block; width: 100%; height: auto; aspect-ratio: 1138 / 770; object-fit: contain;
+.carousel .slide img, .carousel .slide video { display: block; width: 100%; height: auto; aspect-ratio: 1138 / 770; object-fit: contain;
   padding: 5px; background: var(--panel);
   border: 1px solid var(--canvas-border); border-radius: 10px; }
 .carousel figcaption { text-align: center; }

@@ -1,4 +1,4 @@
-"""Record the home page's short clip: a lens slid along the axis, with the rays and plots following.
+"""Record the clip that opens the home page's carousel: a lens slid along the axis, with the rays and plots following.
 
 Run from the RayCrafter repository so that its environment is used (ffmpeg must be installed):
 
@@ -6,8 +6,8 @@ Run from the RayCrafter repository so that its environment is used (ffmpeg must 
     QT_SCALE_FACTOR=1.5 QT_QPA_PLATFORM=offscreen uv run python path/to/raycrafter-docs/scripts/make_clip.py \
         path/to/raycrafter-docs/img
 
-It writes ``drag-lens.mp4`` and its first frame, ``drag-lens.png``, shown before the clip plays and
-instead of it for readers who ask for reduced motion. No display is needed.
+It writes ``drag-lens.mp4`` and its first frame, ``drag-lens.png``, shown until the clip has loaded.
+No display is needed.
 """
 
 import math
