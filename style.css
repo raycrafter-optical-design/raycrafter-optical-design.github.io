@@ -53,10 +53,10 @@ main { min-width: 0; background: var(--paper); border: 1px solid var(--border); 
 .wrap > main > h1 { font-size: 34px; margin: 12px 0 16px; }
 h2 { font-size: 26px; margin: 46px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 h3 { font-size: 20px; margin: 28px 0 4px; }
-/* Text keeps to a line of about 85 letters, which is as long as reads comfortably. Pictures, tables
+/* Text keeps to a line of about 100 letters. Pictures, tables
    and code may run the full width of the sheet. */
-.wrap > main > :is(p, ul, ol, dl, .note, .spaced-list) { max-width: 35em; }
-.wrap > main > p.lead { max-width: 32em; }
+.wrap > main > :is(p, ul, ol, dl, .note, .spaced-list) { max-width: 40.5em; }
+.wrap > main > p.lead { max-width: 37em; }
 .wrap > main > ul.pages { max-width: none; }
 li::marker { color: var(--medallion-ring); }
 .lead { color: var(--text-secondary); font-size: 19.5px; }

@@ -90,10 +90,14 @@
     Press <kbd>L</kbd> and place <code>AC254-100-A</code>, then <code>AC254-050-A</code> to its right.
     Press <kbd>Esc</kbd>.
   </li>
-  <li>Point at the second lens and press <kbd>F</kbd> to turn it round.</li>
   <li>
-    Click the gap label between the lenses, type 140.5 and press <kbd>Return</kbd>. The status bar says
-    <b>Collimated</b>: 13&nbsp;&micro;rad, &empty;5.0&nbsp;mm.
+    Right-click the gap label between the lenses and choose <b>Collimate output&hellip;</b> RayCrafter finds
+    the best gap, and reports that <i>AC254-050-A turned round does clearly better</i>.
+  </li>
+  <li>
+    Clear <b>Lock the gap</b>, as you will change this gap later. Click <b>Flip and apply</b>. The gap
+    becomes 140.50&nbsp;mm, and the status bar says <b>Collimated</b>: 12&nbsp;&micro;rad,
+    &empty;5.0&nbsp;mm.
   </li>
 </ol>
 
@@ -123,7 +127,7 @@
 
 <div class="pair">
 <figure class="detail">
-  <img src="img/double-pass-menu.png" alt="The Edit menu with Send the light back highlighted, and Release the return pass below it" width="710" height="408">
+  <img src="img/double-pass-menu.png" alt="The Edit menu with Send the light back highlighted" width="710" height="408">
   <figcaption>The command in the Edit menu.</figcaption>
 </figure>
 <figure class="detail">
@@ -151,8 +155,8 @@
     50&nbsp;mm. The light meets this lens once.
   </li>
   <li>
-    Click <b>Spot</b> at the bottom left. The last gap becomes 146.09&nbsp;mm, and the status bar shows an
-    RMS spot of 1.92&nbsp;&micro;m, inside the 10.1&nbsp;&micro;m Airy radius, and an EFL of 150.3&nbsp;mm.
+    Click the focus button (<b>Spot</b>) at the far left of the footer bar. The last gap becomes
+    146.1&nbsp;mm, and the status bar shows an RMS spot of 1.92&nbsp;&micro;m, inside the 10.1&nbsp;&micro;m Airy radius, and an EFL of 150.3&nbsp;mm.
   </li>
 </ol>
 
@@ -175,8 +179,8 @@
   </li>
 
   <li>
-    <b>Set a gap:</b> type it on either side. Change 140.5 to 139.5&nbsp;mm in the example: both gaps
-    change, and the spot grows to 106&nbsp;&micro;m. Locking or filling a gap also counts for both.
+    <b>Set a gap:</b> type it on either side. Change 140.50 to 139.5&nbsp;mm in the example: both gaps
+    change, and the spot grows to 105&nbsp;&micro;m. Locking or filling a gap also counts for both.
   </li>
 
   <li><b>Flip, swap or delete a lens</b> on either side: it happens on both.</li>
@@ -204,21 +208,12 @@
   gap changes.
 </p>
 
-<h3 id="release">Undo and release</h3>
+<h3 id="undo">Undo</h3>
 
-<ul class="spaced-list">
-  <li><b>Undo</b> takes back the whole command in one step.</li>
-
-  <li>
-    <b>Edit &rarr; Release the return pass</b> keeps the lenses on the way back but makes them separate
-    ones. From then on, moving one leaves the other where it is.
-  </li>
-
-  <li>
-    <b>To change how far back the light goes</b>, undo, or delete the mirror and put in a new one. Do not
-    release and send the light back again: the released lenses stay, so the light would meet them as well.
-  </li>
-</ul>
+<p>
+  <b>Undo</b> takes back the whole command in one step. To change how far back the light goes, undo, or
+  delete the mirror (the way back goes with it), put in a new one and send the light back again.
+</p>
 
 <h2 id="refused">What it refuses</h2>
 
