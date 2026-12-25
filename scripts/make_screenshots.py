@@ -409,13 +409,18 @@ def objective_microscope(window: MainWindow, datasheet: bool) -> None:
 
 
 def objective_pictures(app: QApplication, output_dir: Path) -> None:
-    """The datasheet objective: its tool and settings, and the same microscope with it and with
-    a paraxial lens in its place."""
+    """The datasheet objective: its tool's drawer, without and with a field limit, and the same
+    microscope with it and with a paraxial lens in its place."""
     window = new_window(app)
     window.tools.choose_tool(Tool.ADD_OBJECTIVE)
     QTest.qWait(600)  # the drawer slides out
     settle(app, window)
     save(window, output_dir, "objective-drawer")
+    kinds = window.objective_panel.kind_box
+    kinds.setCurrentIndex(kinds.findText("Front aperture"))
+    kinds.activated.emit(kinds.currentIndex())  # as if chosen with the mouse
+    settle(app, window)
+    save(window, output_dir, "objective-field-limit")
     window.tools.choose_tool(Tool.MOVE)
 
     for datasheet, name in ((True, "objective-microscope"), (False, "objective-paraxial")):
@@ -425,9 +430,6 @@ def objective_pictures(app: QApplication, output_dir: Path) -> None:
         window.side_view.fit_to_design()
         show_plots(window, Mode.SUMMARY, window.spot_panel, window.psf_panel)
         settle(app, window)
-        if datasheet:  # selected, so that its settings show in the bar
-            window.side_view.set_selected_element(0)
-            settle(app, window)
         save(window, output_dir, name)
 
 

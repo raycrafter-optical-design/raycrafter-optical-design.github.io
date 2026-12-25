@@ -136,10 +136,10 @@
 
 <ol class="steps">
   <li>
-    Press <kbd>O</kbd>. Or open the menu of the <b>Custom</b> button (click its corner triangle,
-    or right-click it) and choose <b>Add objective (datasheet)</b>.
+    Press <kbd>O</kbd>, or click the objective in the tool palette, directly under the paraxial
+    lens.
   </li>
-  <li>Type the datasheet&rsquo;s values in the drawer.</li>
+  <li>Type the datasheet&rsquo;s values in the drawer. The diagram beside them follows as you type.</li>
   <li>
     Click on the axis to place it. On an empty bench it goes where its focus is on the source plane.
   </li>
@@ -150,8 +150,8 @@
 </ol>
 
 <figure>
-  <a href="img/objective-drawer.png" title="Open full size"><img src="img/objective-drawer.png" alt="The datasheet objective's drawer: focal length, NA, medium and its index, working distance, back aperture diameter and a Limits button" width="2560" height="1680"></a>
-  <figcaption>The values of the next objective, before it is placed.</figcaption>
+  <a href="img/objective-drawer.png" title="Open full size"><img src="img/objective-drawer.png" alt="The datasheet objective's drawer. On the left its focal length, NA, working distance, medium and index, back aperture and field limit; on the right a section of it, with the sample, a cone of 53.1 degrees, the principal sphere and a back aperture of 14.4 mm" width="2560" height="1680"></a>
+  <figcaption>The values of the next objective, before it is placed, and what they mean.</figcaption>
 </figure>
 
 <p>
@@ -162,7 +162,11 @@
 
 <h2 id="settings">Its settings</h2>
 
-<p>Click a placed objective to change its values in the bar above the bench.</p>
+<p>
+  Click a placed objective to change it in the same drawer. A value that cannot be stays in its box,
+  with the reason below, and the objective stays as it was until the values fit together: for a
+  water objective, type the NA and choose the medium in either order.
+</p>
 
 <ul>
   <li>
@@ -171,17 +175,26 @@
     165&nbsp;mm). A 20&times; Olympus objective has f&nbsp;=&nbsp;9&nbsp;mm.
   </li>
   <li><b>NA</b>: the numerical aperture. It must be below the medium&rsquo;s index.</li>
-  <li><b>in</b>: what the sample is in: air, water, oil, or another index typed beside it.</li>
+  <li><b>in</b>: what the sample is in: air, water, oil, or another index typed in <b>n</b>.</li>
   <li>
     <b>WD</b>: the working distance, from the sample to the front of the objective. It sets where
     the front is drawn and changes no ray.
   </li>
-  <li><b>&#8960;</b>: the back aperture&rsquo;s diameter. <b>auto</b> is 2&nbsp;f&nbsp;NA.</li>
   <li>
-    <b>Limits&hellip;</b>: where the back aperture is, and how light from the edge of the field is cut
-    off (see below).
+    <b>Back aperture</b>: its diameter (<b>auto</b> is 2&nbsp;f&nbsp;NA) and its distance behind the
+    principal plane (<b>f</b> is the back focal plane).
+  </li>
+  <li>
+    <b>Field limit</b>: how light from the edge of the field is cut off
+    (<a href="#limits">see below</a>).
   </li>
 </ul>
+
+<p>
+  The diagram is a section of the objective, light from left to right as on the bench: the cone the
+  NA accepts, the principal sphere (radius n&nbsp;f) where the rays turn parallel, and the back
+  aperture. It is to scale; a length too long or too short to draw so is named at the bottom.
+</p>
 
 <h2 id="limits">What it leaves out</h2>
 
@@ -209,11 +222,17 @@
 </div>
 
 <p>
-  <b>Limits&hellip;</b> can add a cut-off: a <b>front aperture</b>, or a <b>fall-off table</b> of the
-  share of the cone accepted at each height in the sample. A table has to come from a measurement or
+  <b>Field limit</b> can add a cut-off: a <b>front aperture</b>, or a <b>fall-off table</b> of the
+  share of the cone accepted at each height in the sample. The diagram then plots
+  the light collected against the distance from the axis, and marks where it falls to 50&nbsp;%. A table has to come from a measurement or
   a design. A front aperture sized from the datasheet did not reproduce a real objective&rsquo;s
   vignetting in the validation.
 </p>
+
+<figure>
+  <a href="img/objective-field-limit.png" title="Open full size"><img src="img/objective-field-limit.png" alt="The drawer with a front aperture of 1.61 mm at 0.6 mm from the sample. Beside the section of the objective, a curve of the light collected against the distance from the axis, falling to 50 % at 0.713 mm" width="2560" height="1680"></a>
+  <figcaption>With a front aperture as the field limit: the curve on the right is the light collected across the field.</figcaption>
+</figure>
 
 <p>
   A design with a datasheet objective cannot be <a href="files.html">exported to Zemax</a>, and the
