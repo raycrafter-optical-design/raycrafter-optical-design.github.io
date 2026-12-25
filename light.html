@@ -91,7 +91,11 @@
     removes it, and <b>&lambda;</b> traces every angle at each wavelength you type.
   </li>
 
-  <li><b>Uniform</b> or <b>Gaussian</b>: the beam&rsquo;s profile.</li>
+  <li>
+    <b>Uniform</b> or <b>Gaussian</b>: the beam&rsquo;s profile. A Gaussian beam is cut off where it falls
+    to 1/e&sup2; of its peak brightness, unless you change <b>fill</b>. The PSF and MTF include that
+    cut. On a scanning mirror the beam is traced further out, and the mirror and lenses cut it.
+  </li>
 
   <li><b>Colour by</b>: wavelength, angle, offset or your own choice. It changes only the drawing.</li>
 
