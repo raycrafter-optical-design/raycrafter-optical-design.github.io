@@ -261,12 +261,28 @@
   <li>
     <b>PSF</b>: the image of a point, with diffraction, on a linear or log scale. The dashed circle
     is the Airy radius. A <b>Strehl ratio</b> of 0.8 or more counts as diffraction limited.
+    <a href="#strehl">What it is compared with</a>.
   </li>
 
   <li><b>MTF</b>: contrast against spatial frequency, with the diffraction limit.</li>
 </ul>
 
 <p>These describe the plane as it stands, so focus first.</p>
+
+<h3 id="strehl">Strehl ratio</h3>
+
+<p>
+  How bright the centre of the focus is, compared with a perfect lens. RayCrafter gives that perfect
+  lens the <b>same beam</b> as yours, as Zemax does. So a perfect lens always scores 1, and anything
+  lost is the lens's fault.
+</p>
+
+<p>
+  Some programs compare with a perfect lens in an evenly lit beam instead; Optiland, which RayCrafter
+  is built on, does so on purpose. With a <a href="light.html">Gaussian beam</a>, whose edge is dim,
+  their number is lower: a perfect lens scores about 0.40 when the beam falls to 1/e&sup2; at the edge
+  of the pupil. Neither is wrong, but the two numbers cannot be compared.
+</p>
 
 <h3 id="light-sheet">Light sheet</h3>
 
