@@ -115,6 +115,30 @@
   point at it and press <kbd>F</kbd> (flip) or <kbd>Delete</kbd>.
 </p>
 
+<h3 id="rim">Light at the rim of a Thorlabs lens</h3>
+
+<p>
+  RayCrafter lets light through the whole glass of most Thorlabs lenses, as Thorlabs&rsquo; own lens
+  files do. On a bench a mount covers the rim, and Thorlabs guarantees the quality only inside the
+  <b>clear aperture</b>, for most lenses the inner 90% of the diameter. So if your beam nearly fills a lens,
+  less light gets through than RayCrafter says, and the image differs too.
+</p>
+
+<table>
+  <thead><tr><th>Lens</th><th>Glass</th><th>Clear aperture (90%)</th><th>Open in a retaining ring</th></tr></thead>
+  <tbody>
+    <tr><td>1 inch</td><td>25.4&nbsp;mm</td><td>22.86&nbsp;mm</td><td>about 22.9&nbsp;mm (SM1RR)</td></tr>
+    <tr><td>2 inch</td><td>50.8&nbsp;mm</td><td>45.72&nbsp;mm</td><td>about 48.3&nbsp;mm (SM2RR)</td></tr>
+  </tbody>
+</table>
+
+<p>
+  A beam that fills the lens evenly loses about 19% of its light in a 1-inch ring, and about 10% in a
+  2-inch ring. To include this, put an <a href="light.html#add-aperture">aperture</a> just in front of the lens and set
+  it to the ring&rsquo;s opening. Most Edmund lenses already stop light
+  a little inside the rim, as Edmund&rsquo;s own files do.
+</p>
+
 <h3 id="replace">Replace a lens</h3>
 
 <p>Right-click a lens:</p>
