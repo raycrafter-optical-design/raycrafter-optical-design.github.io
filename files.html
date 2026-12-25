@@ -67,12 +67,14 @@
 <p>
   <b>File &rarr; Import ZMX</b> replaces the design with the one in a <code>.zmx</code> file. A window
   lists anything that was simplified: read it. See <a href="lens-model.html">how lenses work compared
-  with Zemax</a>.
+  with Zemax</a>. If the file has several configurations, RayCrafter asks which one to import; a file
+  whose configurations are a scan is imported whole.
 </p>
 
 <ul>
   <li>
-    <b>The original file stays in the project.</b> <b>Re-import Original ZMX</b> reads it again. To
+    <b>The original file stays in the project.</b> <b>Re-import Original ZMX</b> reads it again,
+    with the same configuration, and replaces the edits made since the import. To
     share a project without it, use <b>Save Without Original ZMX</b>.
   </li>
 
@@ -89,7 +91,8 @@
   <b>File &rarr; Export &rarr; Export ZMX</b> writes a file for checking the design in Zemax. It is
   not a way to save: RayCrafter lists what it leaves out, such as assemblies, the detector, named
   designs, the light guide and the bores of cage cubes. A
-  design with a black box or a datasheet objective cannot be exported.
+  design with a black box or a datasheet objective cannot be exported. Rectangular apertures and
+  windows keep their width and height, on export and on import.
 </p>
 
 <h2 id="step">Exporting to CAD (STEP)</h2>
