@@ -584,7 +584,7 @@ def double_pass_pictures(app: QApplication, output_dir: Path) -> None:
     model.add_lens("AC254-100-A")
     model.add_lens("AC254-050-A")
     model.flip_lens(1)
-    model.set_gap(0, 140.5)
+    model.set_gap(0, 140.497)  # what Collimate output gives
     redraw_design(app, window)
 
     # The mirror, placed at 45 degrees as every new one, then selected and set square to the light
@@ -632,6 +632,20 @@ def double_pass_pictures(app: QApplication, output_dir: Path) -> None:
     side_view.fit_to_design()
     settle(app, window)
     save(window, output_dir, "double-pass")
+
+    # Where things are in space, with the return mirror tilted
+    side_view.set_selected_element(2)
+    window.tools.bar.mirror_settings.incidence_box.setValue(1.0)
+    settle(app, window)
+    assert model.state.elements[2].tilt_deg == 1.0
+    side_view.set_selected_element(None)
+    window.folded.show_folded()
+    settle(app, window)
+    save(side_view.parentWidget(), output_dir, "double-pass-fold")
+    window.folded.show_straight()
+    model.undo()
+    redraw_design(app, window)
+    assert model.state.elements[2].tilt_deg == 0.0
 
     # A lens being placed on the way back is drawn on both passes
     window.tools.choose_tool(Tool.ADD_CATALOGUE_LENS)
