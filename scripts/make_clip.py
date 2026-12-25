@@ -1,6 +1,6 @@
-"""Record the clip that opens the home page's carousel, about 25 seconds long:
+"""Record the clip that opens the home page's carousel, about 18 seconds long:
 
-1. one achromat, in focus; a second appears and slides until the beam leaves collimated;
+1. two achromats that double the width of a collimated beam;
 2. the beam swings up and down three times;
 3. a 50 mm plano-convex lens appears and the image plane moves to its focus;
 4. the beam swings once more, with the spot diagram and the ray fan following;
@@ -46,7 +46,7 @@ FAR_TILT_DEG = 2.5  # and its last move, well off the axis
 # nothing to draw: field curvature is greyed. This is near enough the axis to look centred on the card.
 NEAR_AXIS_DEG = 0.3
 FIRST_LENS, SECOND_LENS, FOCUSING_LENS = "AC254-050-A", "AC254-100-A", "LA1131-A"  # LA1131-A: f = 50 mm
-SECOND_FROM_Z = 300.0  # where the second achromat appears, before it slides to collimate the beam
+SECOND_Z = 250.0  # roughly where the second achromat goes; the collimating place is then found
 FOCUSING_Z = 300.0  # the front of the focusing lens
 IMAGE_Z = 400.0  # the image plane while the light is collimated
 VIEW_Z = (70.0, 445.0)  # the side view keeps this range throughout
@@ -57,7 +57,7 @@ class Frame:
     """What one frame shows. Frames that are equal are drawn once."""
 
     image_z: float
-    second_z: float | None = None  # the second achromat's front, None before it is added
+    second_z: float  # the second achromat's front
     focusing: bool = False  # whether the focusing lens is on the bench
     angle_deg: float = 0.0
     field_plots: bool = False  # the Field plots (card, field curvature, RMS spot), not the Rays plots
@@ -67,7 +67,6 @@ class Frame:
 class Places:
     """Positions found by tracing the design (mm)."""
 
-    first_focus_z: float  # the focus of the first achromat alone
     collimated_z: float  # the second achromat's front when the beam leaves collimated
     focus_z: float  # the focus of all three lenses
 
@@ -84,16 +83,12 @@ def swing(extent: float, count: int) -> list[float]:
 
 def scenes(places: Places) -> list[list[Frame]]:
     """The clip, scene by scene."""
-    alone = Frame(places.first_focus_z)
     expander = Frame(IMAGE_Z, places.collimated_z)
     unfocused = replace(expander, focusing=True)
     focused = replace(unfocused, image_z=places.focus_z)
     card = replace(focused, field_plots=True, angle_deg=NEAR_AXIS_DEG)
     return [
-        [alone] * round(1.5 * SECOND),  # one achromat, in focus
-        [Frame(IMAGE_Z, SECOND_FROM_Z)] * round(0.6 * SECOND),  # a second appears
-        [Frame(IMAGE_Z, z) for z in eased(SECOND_FROM_Z, places.collimated_z, round(1.6 * SECOND))],  # and slides
-        [expander] * round(0.8 * SECOND),  # until the beam is collimated
+        [expander] * round(1.5 * SECOND),  # the beam expander
         [replace(expander, angle_deg=angle) for angle in swing(TILT_DEG, 40) * 3],  # the beam up and down
         [expander] * SECOND,
         [unfocused] * round(0.7 * SECOND),  # the focusing lens appears
@@ -118,30 +113,28 @@ def show(window_or_model, frame: Frame) -> None:
     model = getattr(window_or_model, "model", window_or_model)
     elements = model.state.elements
     model.set_field_value(0, "angle_deg", frame.angle_deg)
-    if frame.second_z is not None:
-        if len(elements) < 2:
-            model.set_image_z(IMAGE_Z)  # out of the way of the new lens
-            model.insert_lens(SECOND_LENS, frame.second_z)
-            model.flip_lens(1)  # its curved side to the collimated light
-        elements[1].z = frame.second_z
+    if len(elements) < 2:
+        model.set_image_z(IMAGE_Z)  # out of the way of the new lens
+        model.insert_lens(SECOND_LENS, frame.second_z)
+        model.flip_lens(1)  # its curved side to the collimated light
+    elements[1].z = frame.second_z
     if frame.focusing and len(elements) < 3:
         model.insert_lens(FOCUSING_LENS, FOCUSING_Z)
     model.set_image_z(frame.image_z)
 
 
 def find_places() -> Places:
-    """Trace a design of its own to find the foci and the collimating position."""
+    """Trace a design of its own to find the collimating position and the focus."""
     from raycrafter.core.model import OpticalModel
 
     model = OpticalModel()
     model.new_design()
     build_first(model)
-    first_focus_z = model.autofocus(move_source=False)
-    show(model, Frame(IMAGE_Z, SECOND_FROM_Z))
+    show(model, Frame(IMAGE_Z, SECOND_Z))
     model.apply_gap_optimisation(model.optimise_gap(0, "collimate"))
     collimated_z = model.state.elements[1].z
     show(model, Frame(IMAGE_Z, collimated_z, focusing=True))
-    return Places(first_focus_z, collimated_z, model.autofocus(move_source=False))
+    return Places(collimated_z, model.autofocus(move_source=False))
 
 
 def show_plots_for(window: MainWindow, frame: Frame) -> None:
