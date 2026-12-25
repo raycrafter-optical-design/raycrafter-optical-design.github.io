@@ -263,16 +263,25 @@ main.home { max-width: 1160px; margin: 0 auto; padding: 0 16px; background: none
   padding: 5px; background: var(--panel);
   border: 1px solid var(--canvas-border); border-radius: 10px; }
 .carousel figcaption { text-align: center; }
-.carousel-controls { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 6px; }
-.carousel-controls button { width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font: 26px/1 var(--serif);
-  color: var(--accent-dark); background: var(--medallion); border: 1px solid var(--medallion-ring); padding: 0 0 3px; }
-.carousel-controls button:hover { background: var(--paper); }
-.dots { display: flex; gap: 8px; }
-.dots a { width: 11px; height: 11px; border-radius: 50%; background: var(--medallion); border: 1px solid var(--medallion-ring); }
-.dots a[aria-current] { background: var(--accent); border-color: var(--accent-dark); }
+/* The dots lie over the foot of the picture, on a strip of frosted paper so that they show on a
+   light picture and a dark one. Their box is the picture's own (the same shape, from the top of
+   the carousel), so the caption below does not move them. Each dot has room round it for a finger. */
+.carousel { position: relative; }
+.dots-over { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 1138 / 770; display: flex;
+  align-items: flex-end; justify-content: center; padding-bottom: 16px; pointer-events: none; }
+.dots { display: flex; gap: 2px; padding: 3px 8px; border-radius: 999px; pointer-events: auto;
+  background: rgba(251, 244, 228, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 1px 4px rgba(59, 47, 34, 0.18); }
+.dots a { display: grid; place-items: center; width: 24px; height: 24px; }
+.dots a::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: rgba(59, 47, 34, 0.35);
+  transition: transform 0.3s ease, background 0.3s ease; }
+.dots a:hover::after { background: rgba(59, 47, 34, 0.65); }
+.dots a[aria-current]::after { background: var(--accent-dark); transform: scale(1.45); }
 
 @media (max-width: 800px) {
   main.home { padding: 0 10px; }
+  .dots-over { padding-bottom: 8px; }
+  .dots { padding: 1px 4px; }
   .hero { padding-top: 14px; }
   .hero h1 { font-size: 32px; }
   .hero .lead { font-size: 19px; }

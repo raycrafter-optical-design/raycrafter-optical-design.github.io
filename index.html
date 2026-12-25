@@ -40,35 +40,28 @@
       <figcaption>A beam expander, a lens added to focus it, and the plots following the beam.</figcaption>
     </figure>
     <figure class="slide" id="shot-1">
-      <img src="img/main-window.png" alt="The RayCrafter window: a tool palette, a side view of a Galilean telescope with two beams, and spot diagram, field of view and PSF plots below" loading="lazy" width="2560" height="1680">
-      <figcaption>Catalogue lenses on the bench, with the spot diagram, field of view and PSF below.</figcaption>
+      <img src="img/carousel-newtonian.png" alt="The RayCrafter window: a folded Newtonian telescope, with its wavefront map, its PSF and Jupiter with its cloud belts in the eyepiece view" loading="lazy" width="2560" height="1680">
+      <figcaption>An 18 inch f/4 Newtonian at 203&times;, with Jupiter in the eyepiece.</figcaption>
     </figure>
     <figure class="slide" id="shot-2">
-      <img src="img/microscope.png" alt="A microscope objective imaging an object, with spot, MTF and distortion plots" loading="lazy" width="2560" height="1680">
-      <figcaption>A finite object imaged through a microscope objective, with its spot diagram, distortion and MTF.</figcaption>
+      <img src="img/carousel-scan.png" alt="A galvo pair, a scan lens and a tube lens, with the field of view, distortion and the scanned beams on the back aperture" loading="lazy" width="2560" height="1680">
+      <figcaption>A galvo pair, scan lens and tube lens, with the scanned beams on the back aperture.</figcaption>
     </figure>
     <figure class="slide" id="shot-3">
-      <img src="img/scan-system.png" alt="A scan lens and tube lens relaying scanned beams to a back aperture" loading="lazy" width="2560" height="1680">
-      <figcaption>A scan system: the beams pivot about the scanner and fill the back aperture.</figcaption>
+      <img src="img/carousel-seidel.png" alt="The Seidel aberrations panel beside a paraxial lens, with a spot diagram, ray fan and focus close-up whose rays are coloured by their height on the lens" loading="lazy" width="2560" height="1680">
+      <figcaption>A perfect lens with Seidel aberrations dialled in, its rays coloured by height.</figcaption>
     </figure>
     <figure class="slide" id="shot-4">
-      <img src="img/seidel-panel.png" alt="The Seidel aberrations panel beside a paraxial lens, with spot diagram, ray fan and through-focus plots" loading="lazy" width="2900" height="1800">
-      <figcaption>A paraxial lens with Seidel aberrations dialled in, for teaching.</figcaption>
-    </figure>
-    <figure class="slide" id="shot-5">
       <img src="img/image-simulation.png" alt="A chessboard and its simulated image through the design" loading="lazy" width="2000" height="1240">
       <figcaption>Image simulation: a picture as the design would form it.</figcaption>
     </figure>
-    <figure class="slide" id="shot-6">
-      <img src="img/detector-rays.png" alt="Rays landing on a round detector, with the area outside it in grey" loading="lazy" width="475" height="476">
-      <figcaption>Rays landing on a detector surface.</figcaption>
+    <figure class="slide" id="shot-5">
+      <img src="img/carousel-blackbox.png" alt="A scanner, a scan lens, a tube lens and an objective drawn as grey and blue housings, with spot diagram, ray fan and through-focus plots" loading="lazy" width="2560" height="1680">
+      <figcaption>A scan path at 920 nm built from black-box lenses: a scan lens, a tube lens and the Cousa objective.</figcaption>
     </figure>
   </div>
-  <div class="carousel-controls">
-    <button type="button" class="prev" aria-label="Previous picture">&lsaquo;</button>
-    <span class="dots"><a href="#shot-0" aria-label="The clip"></a><a href="#shot-1" aria-label="Picture 1"></a><a href="#shot-2" aria-label="Picture 2"></a><a href="#shot-3" aria-label="Picture 3"></a><a href="#shot-4" aria-label="Picture 4"></a><a href="#shot-5" aria-label="Picture 5"></a><a href="#shot-6" aria-label="Picture 6"></a></span>
-    <button type="button" class="next" aria-label="Next picture">&rsaquo;</button>
-  </div>
+  <!-- The dots lie over the foot of the picture (style.css); carousel.js marks the current one. -->
+  <div class="dots-over"><span class="dots"><a href="#shot-0" aria-label="The clip"></a><a href="#shot-1" aria-label="Picture 1"></a><a href="#shot-2" aria-label="Picture 2"></a><a href="#shot-3" aria-label="Picture 3"></a><a href="#shot-4" aria-label="Picture 4"></a><a href="#shot-5" aria-label="Picture 5"></a></span></div>
 </div>
 </section>
 
@@ -80,11 +73,11 @@
       <b>Lenses you can buy</b>
       <span>Most Thorlabs and Edmund Optics lenses are built in: singlets, achromats, aspheres, cylinders and parabolas. Type a part number and click on the axis.</span>
     </a>
-    <a class="tile" href="analyses.html"><img src="img/wavefront.png" alt="A lens in three colours, with its OPD fan, PSF and MTF plots" loading="lazy" width="2560" height="1680">
+    <a class="tile" href="analyses.html"><img class="contain" src="img/tile-analysis.png" alt="A wavefront map and the point spread function it gives" loading="lazy" width="1564" height="774">
       <b>Analysis as you work</b>
       <span>Spot, ray fan, through-focus, PSF, MTF, distortion, vignetting and more, redrawn while you drag.</span>
     </a>
-    <a class="tile" href="example-scan.html"><img src="img/scan-system.png" alt="A scan lens and tube lens relaying scanned beams to a back aperture" loading="lazy" width="2560" height="1680">
+    <a class="tile" href="example-scan.html"><img class="contain" src="img/tile-scan.png" alt="A galvo mirror sending red, green and blue beams at three angles through a pair of achromats to three foci" loading="lazy" width="792" height="560">
       <b>Laser scanning</b>
       <span>Galvos, scan and tube lenses: does the beam stay on the back aperture, and what does the glass do to a short pulse?</span>
     </a>

@@ -826,7 +826,108 @@ def example_real_pictures(app: QApplication, output_dir: Path) -> None:
     print("wrote", page)
 
 
+def carousel_pictures(app: QApplication, output_dir: Path) -> None:
+    """The home page's carousel: a Newtonian with Jupiter in the eyepiece, a galvo scan path, a
+    lens with Seidel aberrations and its rays coloured by height, and a scan system built of
+    black-box lenses (``black_box_scan_system.raycrafter``, beside this script)."""
+    # An 18 inch f/4 Newtonian with a 9 mm Plossl: about 200x.
+    window = new_window(app)
+    inputs = {
+        "primary_diameter_mm": 457.2,
+        "focal_ratio": 4.0,
+        "eyepiece": "plossl",
+        "eyepiece_focal_length_mm": 9.0,
+        "eyepiece_view": "eye",
+    }
+    window.model.add_instrument("newtonian", inputs)
+    redraw_design(app, window)
+    window.folded.show_folded()
+    eyepiece = window.eyepiece_view_panel
+    show_plots(window, Mode.WAVEFRONT, window.wavefront_map_panel, window.psf_panel, eyepiece)
+    eyepiece.target_box.setCurrentIndex(eyepiece.target_box.findData("jupiter"))
+    eyepiece.zoom_box.setCurrentIndex(eyepiece.zoom_box.findData(8.0))  # near enough to see the belts
+    settle(app, window)
+    wait_for(app, eyepiece.job)
+    settle(app, window)
+    save(window, output_dir, "carousel-newtonian")
+    window.hide()  # not closed: closing a changed design asks whether to save it
+
+    window = new_window(app)
+    window.model.new_design_from_example("Galvo pair, scan and tube lens")
+    redraw_design(app, window)
+    show_plots(window, Mode.FIELD, window.footprint_panel, window.curvature_panel, window.back_aperture_panel)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save(window, output_dir, "carousel-scan")
+    window.hide()  # not closed: closing a changed design asks whether to save it
+
+    # One field, so that its rays can be coloured by their height on the lens.
+    window = new_window(app)
+    bench = Bench(empty=True)
+    bench.add_aberrated_lens(100.0, full_field_deg=5.0, w040_waves=1.0, w131_waves=0.5, w222_waves=0.25, fill=True)
+    window.model.state = bench.state()
+    window.model.set_field_value(0, "angle_deg", 5.0)  # off the axis, so coma and astigmatism show
+    window.model.autofocus()
+    redraw_design(app, window)
+    show_plots(window, Mode.RAYS, window.spot_panel, window.ray_fan_panel, window.focal_rays_panel)
+    window.side_view.fit_to_design()
+    window.side_view.set_selected_element(0)
+    window.aberrations.open()
+    settle(app, window)
+    window.aberrations.panel.colour_by_height_box.setChecked(True)
+    settle(app, window)
+    save(window, output_dir, "carousel-seidel")
+    window.hide()  # not closed: closing a changed design asks whether to save it
+
+    window = new_window(app)
+    window.model.load_project(str(Path(__file__).with_name("black_box_scan_system.raycrafter")))
+    redraw_design(app, window)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save(window, output_dir, "carousel-blackbox")
+    window.hide()  # not closed: closing a changed design asks whether to save it
+
+
+def tile_pictures(app: QApplication, output_dir: Path) -> None:
+    """Close-ups for the home page's tiles, which are too small for a whole window: two plots
+    (the wavefront map and the PSF of a singlet), and a galvo scanning three beams through a
+    Plossl scan lens made of two 100 mm achromats."""
+    window = new_window(app)
+    model = window.model
+    model.add_lens("LA1509-A")
+    model.state.fields[0].diameter_mm = 12.0
+    model.autofocus()
+    redraw_design(app, window)
+    show_plots(window, Mode.WAVEFRONT, window.wavefront_map_panel, window.psf_panel)
+    settle(app, window)
+    panes = area_of(window, window.tabs_holding(window.wavefront_map_panel), window.tabs_holding(window.psf_panel), margin=0)
+    save_detail(window.grab(), panes, output_dir, "tile-analysis")
+    window.hide()  # not closed: closing a changed design asks whether to save it
+
+    window = new_window(app)
+    bench = Bench(empty=True)
+    bench.set_field(0, diameter_mm=4.0)
+    bench.add_mirror(z_mm=100.0)
+    bench.set_mirror_scan(0, max_angle_deg=10.0, angle_count=3)
+    bench.add_lens("AC254-100-A", front_z_mm=150.8)  # the pair's front focal point is then on the mirror
+    bench.make_plossl(1)
+    bench.autofocus()
+    window.model.state = bench.state()
+    window.model.set_colour_rule("angle")
+    redraw_design(app, window)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    # Only the stretch from just before the mirror to just behind the focus.
+    view = window.side_view
+    box = view.getPlotItem().vb
+    left, right = (view.mapFromScene(box.mapViewToScene(QPointF(z, 0.0))).x() for z in (72.0, 222.0))
+    save_detail(view.grab(), QRect(left, 0, right - left, view.height()), output_dir, "tile-scan")
+    window.hide()
+
+
 PICTURES = {
+    "tiles": tile_pictures,
+    "carousel": carousel_pictures,
     "main-window": main_window_pictures,
     "walkthroughs": walkthrough_pictures,
     "first-design-steps": first_design_step_pictures,

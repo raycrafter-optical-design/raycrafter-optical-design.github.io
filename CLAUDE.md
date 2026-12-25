@@ -5,3 +5,7 @@ The documentation site for RayCrafter: plain HTML and `style.css`, no build step
 - `main` is the live site (GitHub Pages). Ask before pushing to it.
 - Building or changing an interactive teaching page (anything in `teaching/`)? Read `TEACHING.md`
   first. For the regular documentation pages you do not need it.
+- In a script that drives the RayCrafter window off screen (`scripts/make_screenshots.py`,
+  `scripts/make_clip.py`), never `close()` a window whose design has been changed: closing asks
+  "save changes?" in a dialog nobody can answer, and the script hangs for ever with no output.
+  `hide()` it, or leave it open.
