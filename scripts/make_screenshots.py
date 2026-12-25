@@ -30,6 +30,7 @@ from PyQt6.QtWidgets import QAbstractButton, QApplication, QMessageBox
 
 from raycrafter import Bench
 from raycrafter.core import user_parts
+from raycrafter.core.objective import AplanaticObjective
 from raycrafter.gui import analysis_modes
 from raycrafter.gui.analysis_modes import Mode
 from raycrafter.gui.docked_views import DockedView
@@ -384,6 +385,50 @@ def phantom_pictures(app: QApplication, output_dir: Path) -> None:
         time.sleep(0.02)
     save(window, output_dir, "phantom")
     window.tools.choose_tool(Tool.MOVE)
+
+
+def objective_microscope(window: MainWindow, datasheet: bool) -> None:
+    """A 20x microscope looking at a point that fills NA 0.8, and one 0.3 mm off the axis: the
+    objective (f = 9 mm) is a datasheet objective, or else a paraxial lens of the same focal
+    length; the tube lens is a paraxial lens of 180 mm."""
+    model = window.model
+    objective_z = model.state.source_z + 9.0
+    if datasheet:
+        objective = AplanaticObjective(9.0, 0.8, working_distance_mm=2.0)
+        model.insert_element(model.make_objective(objective, z=objective_z))
+    else:
+        add_paraxial_lens(model, 9.0, objective_z)
+    model.set_finite_object(True)
+    model.state.fields[0].numerical_aperture = 0.8
+    add_paraxial_lens(model, 180.0, objective_z + 60.0)
+    model.add_field()
+    model.state.fields[1].height_y_mm = 0.3
+    model.set_colour_rule("auto")
+    model.select_field(0)
+    model.autofocus()
+
+
+def objective_pictures(app: QApplication, output_dir: Path) -> None:
+    """The datasheet objective: its tool and settings, and the same microscope with it and with
+    a paraxial lens in its place."""
+    window = new_window(app)
+    window.tools.choose_tool(Tool.ADD_OBJECTIVE)
+    QTest.qWait(600)  # the drawer slides out
+    settle(app, window)
+    save(window, output_dir, "objective-drawer")
+    window.tools.choose_tool(Tool.MOVE)
+
+    for datasheet, name in ((True, "objective-microscope"), (False, "objective-paraxial")):
+        window = new_window(app)
+        objective_microscope(window, datasheet)
+        redraw_design(app, window)
+        window.side_view.fit_to_design()
+        show_plots(window, Mode.SUMMARY, window.spot_panel, window.psf_panel)
+        settle(app, window)
+        if datasheet:  # selected, so that its settings show in the bar
+            window.side_view.set_selected_element(0)
+            settle(app, window)
+        save(window, output_dir, name)
 
 
 def teaching_pictures(app: QApplication, output_dir: Path) -> None:
@@ -943,6 +988,7 @@ PICTURES = {
     "scan-system": scan_system_pictures,
     "light-guide": light_guide_pictures,
     "phantom": phantom_pictures,
+    "objective": objective_pictures,
     "teaching": teaching_pictures,
     "vignetting": vignetting_pictures,
     "focus-notice": focus_notice_pictures,

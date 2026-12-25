@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objective from a datasheet · RayCrafter docs</title>
+<meta name="description" content="The datasheet objective in RayCrafter: a perfect microscope objective made from its focal length, NA, immersion and working distance, and why it is better than a paraxial lens at high NA.">
+<meta property="og:title" content="Objective from a datasheet">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="The datasheet objective in RayCrafter: a perfect microscope objective made from its focal length, NA, immersion and working distance, and why it is better than a paraxial lens at high NA.">
+<meta property="og:url" content="https://raycrafter.org/objective.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <a href="guide.html">Contents</a>
+  <details open>
+  <summary>Start here</summary>
+  <a href="first-design.html">Your first design</a>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  </details>
+  <details open>
+  <summary>Reference</summary>
+  <a href="window.html">The window</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="objective.html" class="here">Objective from a datasheet</a>
+  <a href="lenses.html">Catalogue lenses and blackboxes</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+  </details>
+</nav>
+<script src="sidenav.js"></script>
+<main>
+<h1>Objective from a datasheet</h1>
+
+<p class="lead">A perfect microscope objective made from four numbers on its datasheet, for when you have no lens prescription.</p>
+
+<p>
+  Contents: <a href="#why">Why not a paraxial lens?</a> &middot;
+  <a href="#add">Add one</a> &middot;
+  <a href="#settings">Its settings</a> &middot;
+  <a href="#limits">What it leaves out</a> &middot;
+  <a href="#scripts">Scripts and agents</a>
+</p>
+
+<p>
+  Objective makers rarely publish their designs, but they do print the magnification, the NA, the
+  immersion and the working distance. A <b>datasheet objective</b> turns those into a part with no
+  lenses in it that behaves as a perfect objective of that NA would: the right back aperture, a
+  perfect focus, and no coma near the axis.
+</p>
+
+<h2 id="why">Why not a paraxial lens?</h2>
+
+<p>
+  A <a href="ideal-lenses.html#paraxial">paraxial lens</a> of the same focal length also focuses
+  perfectly, and at a low NA the two agree. At a high NA the paraxial lens sends the rays to the
+  wrong heights, so the beam behind it has the wrong width. Everything after the objective then
+  sees the wrong beam: the tube lens, a scanner, the detector.
+</p>
+
+<p>
+  The two pictures below are the same 20&times; microscope looking at a point that fills NA 0.8:
+  an objective of 9&nbsp;mm focal length and a tube lens of 180&nbsp;mm. Only the objective differs.
+</p>
+
+<figure>
+  <a href="img/objective-microscope.png" title="Open full size"><img src="img/objective-microscope.png" alt="A datasheet objective of 9 mm focal length and NA 0.8 followed by a 180 mm tube lens: the beam between them is 14.4 mm wide and the Airy radius at the image is 8.5 micrometres" width="2560" height="1680"></a>
+  <figcaption>With a datasheet objective: the beam leaving it is 14.4&nbsp;mm wide, and the Airy radius at the image is 8.5&nbsp;&micro;m.</figcaption>
+</figure>
+
+<figure>
+  <a href="img/objective-paraxial.png" title="Open full size"><img src="img/objective-paraxial.png" alt="The same microscope with a paraxial lens of 9 mm focal length as the objective: the beam between the lenses is 24 mm wide and the Airy radius at the image is 5.1 micrometres" width="2560" height="1680"></a>
+  <figcaption>With a paraxial lens in its place: the beam is 24&nbsp;mm wide, and the Airy radius at the image is 5.1&nbsp;&micro;m.</figcaption>
+</figure>
+
+<table>
+  <tr><th></th><th>Datasheet objective</th><th>Paraxial lens</th></tr>
+  <tr><td>Beam leaving the objective</td><td>14.4&nbsp;mm (2&nbsp;f&nbsp;NA)</td><td>24.0&nbsp;mm</td></tr>
+  <tr><td>Airy radius at the image</td><td>8.5&nbsp;&micro;m</td><td>5.1&nbsp;&micro;m</td></tr>
+  <tr><td>Magnification</td><td>&minus;20</td><td>&minus;20</td></tr>
+  <tr><td>Strehl ratio</td><td>1.000</td><td>1.000</td></tr>
+</table>
+
+<p>
+  The datasheet objective is the right one. A real 20&times;/0.8 objective has a back aperture of
+  2&nbsp;f&nbsp;NA&nbsp;=&nbsp;14.4&nbsp;mm, and its image of a point is 20 times its resolution
+  in the sample: 20&nbsp;&times;&nbsp;0.42&nbsp;&micro;m&nbsp;=&nbsp;8.5&nbsp;&micro;m at 555&nbsp;nm. The paraxial lens gives an image
+  sharper than an NA of 0.8 can make. Neither shows an aberration, so nothing warns you.
+</p>
+
+<details>
+  <summary>Where the difference comes from</summary>
+  <p>
+    A ray leaving the focus at an angle &theta; to the axis crosses a real objective&rsquo;s back
+    aperture at the height f&nbsp;sin&nbsp;&theta; (the Abbe sine condition, which a lens must meet to
+    image without coma). A paraxial lens puts it at f&nbsp;tan&nbsp;&theta;. The two differ by 0.5&nbsp;%
+    at NA 0.1, 5&nbsp;% at NA 0.3, 15&nbsp;% at NA 0.5 and 67&nbsp;% at NA 0.8, in air.
+  </p>
+  <p>
+    With immersion the height is n&nbsp;f&nbsp;sin&nbsp;&theta;, and n&nbsp;sin&nbsp;&theta; is the NA,
+    so the back aperture is 2&nbsp;f&nbsp;NA whatever the medium.
+  </p>
+</details>
+
+<p>
+  Use a paraxial lens for an objective below an NA of about 0.3, or when an ideal thin lens is what
+  you mean. Use a datasheet objective above that. If the design of your objective is published, use
+  that instead: a few patent objectives are in the <b>Other</b> catalogue of
+  <a href="lenses.html">catalogue lenses</a>.
+</p>
+
+<h2 id="add">Add one</h2>
+
+<ol class="steps">
+  <li>
+    Press <kbd>O</kbd>. Or open the menu of the <b>Custom</b> button (click its corner triangle,
+    or right-click it) and choose <b>Add objective (datasheet)</b>.
+  </li>
+  <li>Type the datasheet&rsquo;s values in the drawer.</li>
+  <li>
+    Click on the axis to place it. On an empty bench it goes where its focus is on the source plane.
+  </li>
+  <li>
+    For a water or oil objective, also fill the gap in front of it with the medium
+    (<a href="mirrors-scanners.html#media">Immersion</a>, <kbd>I</kbd>).
+  </li>
+</ol>
+
+<figure>
+  <a href="img/objective-drawer.png" title="Open full size"><img src="img/objective-drawer.png" alt="The datasheet objective's drawer: focal length, NA, medium and its index, working distance, back aperture diameter and a Limits button" width="2560" height="1680"></a>
+  <figcaption>The values of the next objective, before it is placed.</figcaption>
+</figure>
+
+<p>
+  The objective faces the sample: the object is on its left and the collimated beam leaves on its
+  right. It cannot be turned round. Make the fields
+  <a href="light.html#finite-object">points of an object</a> to send a cone of light into it.
+</p>
+
+<h2 id="settings">Its settings</h2>
+
+<p>Click a placed objective to change its values in the bar above the bench.</p>
+
+<ul>
+  <li>
+    <b>f</b>: the focal length. Datasheets give the magnification instead: divide the maker&rsquo;s
+    tube lens focal length by it (Olympus and Evident 180&nbsp;mm, Nikon and Leica 200&nbsp;mm, Zeiss
+    165&nbsp;mm). A 20&times; Olympus objective has f&nbsp;=&nbsp;9&nbsp;mm.
+  </li>
+  <li><b>NA</b>: the numerical aperture. It must be below the medium&rsquo;s index.</li>
+  <li><b>in</b>: what the sample is in: air, water, oil, or another index typed beside it.</li>
+  <li>
+    <b>WD</b>: the working distance, from the sample to the front of the objective. It sets where
+    the front is drawn and changes no ray.
+  </li>
+  <li><b>&#8960;</b>: the back aperture&rsquo;s diameter. <b>auto</b> is 2&nbsp;f&nbsp;NA.</li>
+  <li>
+    <b>Limits&hellip;</b>: where the back aperture is, and how light from the edge of the field is cut
+    off (see below).
+  </li>
+</ul>
+
+<h2 id="limits">What it leaves out</h2>
+
+<p>It is a perfect objective, so it is better than the real one in these ways:</p>
+
+<ul>
+  <li><b>No aberrations.</b> A real objective&rsquo;s remaining wavefront error is not modelled.</li>
+  <li>
+    <b>No vignetting.</b> It accepts the whole NA cone from every point of the sample, where a real
+    objective cuts light off towards the edge of its field.
+  </li>
+  <li><b>No loss in the glass</b>, no colour (one index) and no polarisation.</li>
+  <li><b>Away from its focus</b> it is right only for small defocus.</li>
+</ul>
+
+<div class="note">
+  <p>
+    <b>Collected light reads high.</b> With a <a href="tissue-phantom.html">tissue phantom</a>,
+    scattered light arrives from well off the axis, which a real objective partly cuts off. Against
+    the patent design of an Olympus 20&times;, the datasheet objective delivered 13 to 47&nbsp;% more
+    light to the detector, and 64 to 229&nbsp;% more to the back aperture. Use it to compare
+    collection paths, not for the absolute percentage. See
+    <a href="https://raycrafter.org/2p_tissue_phantom/aplanatic_objective.html">the validation page</a>.
+  </p>
+</div>
+
+<p>
+  <b>Limits&hellip;</b> can add a cut-off: a <b>front aperture</b>, or a <b>fall-off table</b> of the
+  share of the cone accepted at each height in the sample. A table has to come from a measurement or
+  a design. A front aperture sized from the datasheet did not reproduce a real objective&rsquo;s
+  vignetting in the validation.
+</p>
+
+<p>
+  A design with a datasheet objective cannot be <a href="files.html">exported to Zemax</a>, and the
+  objective has no Seidel analysis. See also <a href="known-problems.html">Known problems</a>.
+</p>
+
+<h2 id="scripts">Scripts and agents</h2>
+
+<pre><code>from raycrafter import Bench
+
+bench = Bench()
+bench.new_design()
+bench.add_objective(9.0, 0.8, working_distance_mm=2.0)
+bench.set_finite_object(True)
+bench.set_field(0, numerical_aperture=0.8)
+bench.add_paraxial_lens(180.0)
+bench.autofocus()</code></pre>
+
+<p>
+  <code>set_objective</code> changes a placed one. Both are in the
+  <a href="python-api.html">Python API</a> and are tools for <a href="agents.html">AI agents</a>.
+</p>
+<nav class="pager">
+  <a href="ideal-lenses.html" rel="prev">← Ideal &amp; custom lenses</a>
+  <a href="lenses.html" rel="next">Catalogue lenses and blackboxes →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>
