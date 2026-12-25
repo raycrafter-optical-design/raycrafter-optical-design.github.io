@@ -252,8 +252,8 @@ main.home { max-width: 1160px; margin: 0 auto; padding: 0 16px; background: none
 .asks li { background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--accent);
   border-radius: 8px; padding: 10px 14px; font-style: italic; }
 
-/* The carousel (carousel.js): one picture at a time, moved only by the reader. The first is a clip of
-   a lens being moved, which plays in a loop. */
+/* The carousel (carousel.js): one picture at a time, moving on by itself until the reader moves it.
+   The first is a clip of a lens being moved. */
 .carousel { max-width: 960px; margin: 28px auto 0; }
 .carousel .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   border-radius: 10px; }
