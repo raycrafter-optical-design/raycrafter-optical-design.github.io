@@ -36,6 +36,7 @@
   <a href="objective.html">Objective from a datasheet</a>
   <a href="lenses.html">Catalogue lenses and blackboxes</a>
   <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="double-pass.html">Sending the light back</a>
   <a href="gaps.html">Gaps and assemblies</a>
   <a href="light.html">Light, apertures and detector</a>
   <a href="designs.html">Designs and views</a>
@@ -65,11 +66,6 @@
 <h2>Zemax files</h2>
 
 <ul class="spaced-list">
-  <li>
-    <b>A rectangular aperture</b> in air, or on a paraxial lens, becomes the circle that fits inside it.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/23">#23</a>
-  </li>
-
   <li>
     <b>A conic or aspheric image surface</b> is imported flat.
     <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/195">#195</a>
@@ -124,6 +120,11 @@
   <li>
     <b>A scanner off the scan lens&rsquo;s focal point</b> is not pointed out.
     <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/501">#501</a>
+  </li>
+
+  <li>
+    <b>How far back the light goes</b> cannot be changed once it is <a href="double-pass.html#release">sent back</a>:
+    undo, or replace the mirror.
   </li>
 
   <li>
@@ -184,9 +185,8 @@
   </li>
 
   <li>
-    <b>Tolerancing has not been compared with Zemax</b>, and its defaults are not based on measured parts.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/257">#257</a>,
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/259">#259</a>
+    <b>Tolerancing has not been compared with Zemax</b>, and its mounting errors are estimates, not vendors&rsquo; figures.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/257">#257</a>
   </li>
 
   <li>

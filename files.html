@@ -36,6 +36,7 @@
   <a href="objective.html">Objective from a datasheet</a>
   <a href="lenses.html">Catalogue lenses and blackboxes</a>
   <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="double-pass.html">Sending the light back</a>
   <a href="gaps.html">Gaps and assemblies</a>
   <a href="light.html">Light, apertures and detector</a>
   <a href="designs.html">Designs and views</a>
@@ -59,7 +60,8 @@
 
 <p>
   <b>File &rarr; Save</b> writes a <code>.raycrafter</code> file holding the whole design, with every
-  lens&rsquo;s prescription and your <a href="designs.html#designs">named designs</a>.
+  lens&rsquo;s prescription and your <a href="designs.html#designs">named designs</a>. An older RayCrafter cannot open a design
+  that uses something newer, such as <a href="double-pass.html">light sent back</a>.
 </p>
 
 <h2 id="import">Importing Zemax files</h2>
@@ -89,8 +91,8 @@
 
 <p>
   <b>File &rarr; Export &rarr; Export ZMX</b> writes a file for checking the design in Zemax. It is
-  not a way to save: RayCrafter lists what it leaves out, such as assemblies, the detector, named
-  designs, the light guide and the bores of cage cubes. A
+  not a way to save: RayCrafter lists what it leaves out, such as assemblies, the link between
+  lenses <a href="double-pass.html#files">met twice</a>, the detector, named designs, the light guide and the bores of cage cubes. A
   design with a black box or a datasheet objective cannot be exported. Rectangular apertures and
   windows keep their width and height, on export and on import.
 </p>

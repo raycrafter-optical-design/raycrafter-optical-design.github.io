@@ -36,6 +36,7 @@
   <a href="objective.html">Objective from a datasheet</a>
   <a href="lenses.html">Catalogue lenses and blackboxes</a>
   <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="double-pass.html">Sending the light back</a>
   <a href="gaps.html">Gaps and assemblies</a>
   <a href="light.html">Light, apertures and detector</a>
   <a href="designs.html">Designs and views</a>
@@ -138,11 +139,16 @@
 
 <p>
   <b>Analyse &rarr; Tolerance analysis</b> asks how good a real build will be, with every lens a
-  little off. Set the mounting tolerances (the defaults are
-  estimates for Thorlabs lens tubes) and press
-  <b>Run</b>. A report opens in your browser: which tolerances matter most, how tight each must be,
+  little off. Under <b>Mount</b>, choose how the lenses are held: <b>Thorlabs parts</b> (lens tubes; the
+  default) or <b>Custom machined bores and holders</b>, which are tighter. This fills in the decentre, tilt
+  and gap error, which you can also type. Then press <b>Run</b>. A report opens in your browser: which tolerances matter most, how tight each must be,
   and how good the simulated builds are. It is saved beside the design file; <b>Analyse &rarr; Saved
   tolerance reports</b> opens it again. Save the design first, or the report is only temporary.
+</p>
+
+<p>
+  The values for each mount are estimates; no vendor states them. A lens the light meets twice has
+  <a href="double-pass.html#tolerances">one set of errors</a>.
 </p>
 
 <p>Tolerancing has not been compared with Zemax.</p>

@@ -36,6 +36,7 @@ from raycrafter.gui.analysis_modes import Mode
 from raycrafter.gui.docked_views import DockedView
 from raycrafter.gui.main_window import MainWindow
 from raycrafter.gui.style import app_palette, force_light_colour_scheme
+from raycrafter.gui.tolerance_actions import ToleranceDialog
 from raycrafter.gui.tool_palette import Tool
 from raycrafter.report.comparison import ComparedDesign, build_comparison_html
 
@@ -58,6 +59,14 @@ def save(widget, output_dir: Path, name: str) -> None:
     """Save a screenshot of one widget as a PNG."""
     widget.grab().save(str(output_dir / f"{name}.png"))
     print("wrote", name)
+
+
+def show_whole(app: QApplication, dialog) -> None:
+    """Give a dialog the size it asks for: Qt opens one no larger than two thirds of the screen, and
+    the off-screen display is small."""
+    width = dialog.sizeHint().width()
+    dialog.resize(width, max(dialog.sizeHint().height(), dialog.layout().totalHeightForWidth(width)))
+    app.processEvents()
 
 
 def save_detail(picture: QPixmap, area: QRect, output_dir: Path, name: str) -> None:
@@ -567,6 +576,82 @@ def scanner_pictures(app: QApplication, output_dir: Path) -> None:
     save(window, output_dir, "scan-engine")
 
 
+def double_pass_pictures(app: QApplication, output_dir: Path) -> None:
+    """The steps of "Sending the light back": a two-lens relay, a flat mirror, the dialog, the
+    way back, and a lens behind it."""
+    window = new_window(app)
+    model, side_view = window.model, window.side_view
+    model.add_lens("AC254-100-A")
+    model.add_lens("AC254-050-A")
+    model.flip_lens(1)
+    model.set_gap(0, 140.5)
+    redraw_design(app, window)
+
+    # The mirror, placed at 45 degrees as every new one, then selected and set square to the light
+    model.insert_element(model.make_mirror(300.0))
+    redraw_design(app, window)
+    side_view.set_selected_element(2)
+    window.tools.bar.mirror_settings.incidence_box.setValue(0.0)
+    settle(app, window)
+    assert model.state.elements[2].incidence_deg == 0.0
+    save_detail(window.grab(), QRect(76, 22, 890, 52), output_dir, "double-pass-mirror")
+    side_view.set_selected_element(None)
+    model.set_gap(1, 40.0)
+    redraw_design(app, window)
+    side_view.fit_to_design()
+    settle(app, window)
+
+    # The command and its dialog
+    edit_menu = next(a.menu() for a in window.menuBar().actions() if a.text().startswith("Edit"))
+    bar = window.menuBar()
+    place = bar.mapTo(window, bar.actionGeometry(edit_menu.menuAction()).bottomLeft())
+    picture, area = with_menus(app, window, place, (edit_menu, "Send the light back\u2026"))
+    save_detail(picture, area.adjusted(-60, -24, 60, 12).intersected(window.rect()), output_dir, "double-pass-menu")
+
+    def picture_dialog_and_accept() -> None:
+        dialog = app.activeModalWidget()
+        assert dialog is not None, "the dialog should be open"
+        show_whole(app, dialog)
+        save(dialog, output_dir, "double-pass-dialog")
+        next(
+            b for b in dialog.findChildren(QAbstractButton) if b.text() == "Send the light back"
+        ).click()
+
+    QTimer.singleShot(500, picture_dialog_and_accept)
+    window.return_pass.ask()  # returns when the dialog is closed
+    window.statusBar().clearMessage()
+    side_view.fit_to_design()
+    settle(app, window)
+    save(side_view, output_dir, "double-pass-bench")
+
+    # A lens behind the way back focuses the light
+    model.add_lens("AC254-150-A")
+    model.set_gap(4, 50.0)
+    model.autofocus()
+    redraw_design(app, window)
+    side_view.fit_to_design()
+    settle(app, window)
+    save(window, output_dir, "double-pass")
+
+    # A lens being placed on the way back is drawn on both passes
+    window.tools.choose_tool(Tool.ADD_CATALOGUE_LENS)
+    window.lens_browser.search_box.setText("LA1509-A")
+    settle(app, window)
+    window.lens_browser.select_part_number("LA1509-A")
+    settle(app, window)
+    view_box = side_view.getPlotItem().vb
+    side_view.move_ghost(side_view.placement, view_box.mapViewToScene(QPointF(440.0, 0.0)))
+    app.processEvents()
+    save(side_view, output_dir, "double-pass-placing")
+    window.tools.choose_tool(Tool.MOVE)
+
+    dialog = ToleranceDialog(window, model)
+    dialog.show()
+    show_whole(app, dialog)
+    save(dialog, output_dir, "double-pass-tolerances")
+    dialog.close()
+
+
 def telescope_pictures(app: QApplication, output_dir: Path) -> None:
     """A Schmidt-Cassegrain with an eyepiece, folded, and a double star in the eyepiece."""
     window = new_window(app)
@@ -999,6 +1084,7 @@ PICTURES = {
     "designs": design_pictures,
     "drawers": drawer_pictures,
     "scan-engine": scanner_pictures,
+    "double-pass": double_pass_pictures,
     "telescope": telescope_pictures,
     "seidel": seidel_lens_pictures,
 }

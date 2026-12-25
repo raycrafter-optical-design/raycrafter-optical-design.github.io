@@ -36,6 +36,7 @@
   <a href="objective.html">Objective from a datasheet</a>
   <a href="lenses.html">Catalogue lenses and blackboxes</a>
   <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="double-pass.html">Sending the light back</a>
   <a href="gaps.html">Gaps and assemblies</a>
   <a href="light.html">Light, apertures and detector</a>
   <a href="designs.html">Designs and views</a>
@@ -70,7 +71,7 @@
 <p>
   Contents: <a href="#start">Start</a> · <a href="#catalogue">Find lenses</a> ·
   <a href="#lenses">Place and move lenses</a> · <a href="#gaps">Gaps and the source plane</a> ·
-  <a href="#assemblies">Assemblies and user parts</a> · <a href="#apertures">Apertures and the
+  <a href="#assemblies">Assemblies and user parts</a> · <a href="#double-pass">Sending the light back</a> · <a href="#apertures">Apertures and the
   stop</a> · <a href="#scanners">Scanners, mirrors and telescopes</a> · <a href="#fields">Fields</a> · <a href="#object">Finite objects</a> ·
   <a href="#focus">Focus and summary</a> · <a href="#detector">Detector</a> ·
   <a href="#plots">Plots</a> · <a href="#data">Raw results</a> · <a href="#field">Across the
@@ -410,6 +411,34 @@ pair.split_assembly(0)
 
 print([e.assembly_name for e in pair.elements])</code></pre>
 <figure><a href="img/api-plossl.png" title="Open full size"><img src="img/api-plossl.png" alt="plossl" loading="lazy" width="1684" height="554"></a></figure>
+
+<h2 id="double-pass">Sending the light back</h2>
+
+<p>
+  <code>send_light_back</code> <a href="double-pass.html">returns the light</a> from a flat mirror through
+  the elements in front of it. An edit on either pass changes both.
+</p>
+
+<pre class="python"><code>from raycrafter import Bench
+
+relay = Bench(empty=True)
+
+relay.add_lens("AC254-100-A")
+relay.add_lens("AC254-050-A")
+relay.flip_lens(1)
+mirror = relay.add_mirror(incidence_deg=0)
+relay.set_gap(0, 140.5)
+relay.set_gap(1, 40)
+
+way_back = relay.send_light_back(mirror.id)
+
+print(way_back.first_pass_indices, way_back.return_indices)
+
+relay.set_gap(0, 139.5)
+
+print([round(each.gap_after_mm, 1) for each in relay.elements[:4]])
+
+relay.release_return_pass()  # the lenses of the way back are now separate ones</code></pre>
 
 <h2 id="apertures">Apertures and the stop</h2>
 
@@ -1365,6 +1394,13 @@ except ValueError as error:
     </tr>
     <tr>
       <td>
+        <code>send_light_back(mirror, [first_element])</code>, <code>release_return_pass([mirror])</code>,
+        <code>return_passes</code>
+      </td>
+      <td><a href="#double-pass">Send the light back</a> through the same lenses</td>
+    </tr>
+    <tr>
+      <td>
         <code>list_scanners([maker])</code>, <code>add_scanner(part_number, [z_mm, light_to,
         mirror_index])</code>, <code>insert_scanner(&hellip;)</code>
       </td>
@@ -1702,7 +1738,7 @@ except ValueError as error:
     </tr>
     <tr>
       <td>
-        <code>tolerances()</code>, <code>set_tolerances(&hellip;)</code>,
+        <code>tolerances()</code>, <code>set_tolerances([mount, &hellip;])</code>,
         <code>set_element_tolerances(element, &hellip;)</code>
       </td>
       <td>The tolerance set</td>
