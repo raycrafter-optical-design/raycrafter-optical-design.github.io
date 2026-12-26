@@ -133,7 +133,118 @@
   <figcaption>A chessboard through a plano-convex lens, in white light.</figcaption>
 </figure>
 
-<p>It has no diffraction, so a very good system looks perfect.</p>
+<h3 id="reading-the-picture">What the simulated picture tells you, and what it does not</h3>
+
+<p>
+  The picture is made from rays alone. Each point of the picture sends rays through the design, and
+  the light is added up where they land. The rays are those of the selected
+  <a href="light.html#fields">field</a>: its beam width or NA.
+</p>
+
+<p>It shows:</p>
+
+<ul>
+  <li>Blur from the lenses&rsquo; aberrations and from being out of focus, over the whole picture.</li>
+  <li>Distortion: straight lines that bend.</li>
+  <li>Colour fringes, from one wavelength each for red, green and blue.</li>
+  <li>Shading: the image dims towards its edge, and more where a part cuts off some of the light.</li>
+</ul>
+
+<p>It leaves out:</p>
+
+<ul>
+  <li>
+    <b>Diffraction.</b> A real image is never sharper than the Airy radius. The picture of a very
+    good design is, so it flatters that design.
+  </li>
+  <li>
+    <b>Brightness.</b> White is always as bright as the middle of a white picture, and light lost in
+    the glass and at its surfaces is not counted. For that, see
+    <a href="#light-delivered">Light delivered</a>.
+  </li>
+  <li>
+    <b>The camera.</b> The picture&rsquo;s pixels are not your camera&rsquo;s, and there is no noise.
+    The frame fits the image, not the sensor: for that, add a
+    <a href="light.html#detector">detector</a>.
+  </li>
+  <li><b>Which way up.</b> An image that lands upside down is shown upright.</li>
+  <li><b>Stray light:</b> reflections between surfaces and scatter.</li>
+</ul>
+
+<p>
+  So it is good for comparing two designs, or one design before and after a change. It is not a
+  photograph from the finished instrument.
+</p>
+
+<h3 id="trust-the-picture">Can you trust the blur?</h3>
+
+<p>Compare three sizes:</p>
+
+<ul>
+  <li>
+    The <b>pixel</b> of the simulated image: its width, in the title above it, divided by the number
+    in the <b>Image</b> box. An image 40&nbsp;mm wide at 400 pixels has pixels of 100&nbsp;&micro;m.
+  </li>
+  <li>The <b>RMS</b> spot radius of the selected field, in the status bar. This is the blur the rays give.</li>
+  <li>The <b>Airy radius</b>, also in the status bar. This is the blur diffraction gives.</li>
+</ul>
+
+<p>
+  <b>If the spot is smaller than the pixel, the picture cannot show the lens&rsquo;s blur.</b> It
+  still looks soft beside the original: an edge is spread over about two pixels even with a perfect
+  lens, and the original is drawn with all its own pixels. The <b>Reverse telephoto</b> example is
+  such a case. Its spots are 5 to 43&nbsp;&micro;m and its pixels about 100&nbsp;&micro;m, so its picture
+  is as soft as that of an ideal lens. To see the lens&rsquo;s own blur, make <b>Width</b> smaller or
+  choose more pixels, until a pixel is smaller than the spot.
+</p>
+
+<p>
+  <b>If the spot is smaller than the Airy radius, the real image is blurrier than the picture.</b>
+  The design is limited by diffraction. Use the <a href="analyses.html#wavefront">PSF and MTF</a>
+  plots, which include it.
+</p>
+
+<p>If the spot is larger than both, the blur in the picture is a fair guide.</p>
+
+<h3 id="blurred-picture">When the picture is blurred</h3>
+
+<p>First check the three sizes above. Then look at where the blur is.</p>
+
+<ul>
+  <li>
+    <b>Sharp in the middle, blurred at the edge.</b> The lens does not cover the field. The
+    <a href="analyses.html#field">Quality</a> plot shows the spot size at each angle, and
+    <b>Field curvature</b> shows how far the edge focuses from the image plane. Use a smaller field
+    or a narrower beam, or focus part way out.
+  </li>
+  <li>
+    <b>Blurred everywhere.</b> <a href="window.html#focus">Focus</a> first; the
+    <a href="analyses.html#rays">Through-focus</a> plot shows how far off you are. If it stays
+    blurred, the beam is too wide for the lens: narrow it, or use a better lens.
+  </li>
+  <li>
+    <b>Coloured edges.</b> The wavelengths focus in different places. Set <b>Light</b> to the
+    selected field&rsquo;s wavelength to see the blur without them.
+  </li>
+</ul>
+
+<div class="pair">
+  <figure>
+    <a href="img/image-simulation-blurred.png" title="Open full size"><img src="img/image-simulation-blurred.png" alt="A photograph imaged by a single lens: sharp in the middle, smeared towards the edges" loading="lazy" width="930" height="700"></a>
+    <figcaption>
+      A 100&nbsp;mm plano-convex lens with a 20&nbsp;mm beam. The spot is 19&nbsp;&micro;m in the
+      middle and 459&nbsp;&micro;m at the corners; a pixel is 84&nbsp;&micro;m.
+    </figcaption>
+  </figure>
+
+  <figure>
+    <a href="img/image-simulation-improved.png" title="Open full size"><img src="img/image-simulation-improved.png" alt="The same photograph through the same lens with a narrower beam: sharp nearly to the edges" loading="lazy" width="930" height="700"></a>
+    <figcaption>
+      The same lens with a 5&nbsp;mm beam: 114&nbsp;&micro;m at the corners. The real image would be
+      dimmer, which the picture does not show.
+    </figcaption>
+  </figure>
+</div>
 
 <h2 id="tolerancing">Tolerance analysis</h2>
 
