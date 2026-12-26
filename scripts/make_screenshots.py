@@ -1008,8 +1008,6 @@ def section_pictures(app: QApplication, output_dir: Path) -> None:
     window = new_window(app)
     model = window.model
     model.new_design_from_example("Galvo pair, scan and tube lens")
-    # A window, to have something in the list's second part
-    model.insert_element(model.make_window(z=model.state.elements[-1].back_z + 40.0))
     redraw_design(app, window)
     window.side_view.fit_to_design()
     settle(app, window)
@@ -1388,8 +1386,6 @@ def carousel_pictures(app: QApplication, output_dir: Path) -> None:
     window = new_window(app)
     model = window.model
     model.new_design_from_example("Galvo pair, scan and tube lens")
-    # A window, to have something in the list's second part
-    model.insert_element(model.make_window(z=model.state.elements[-1].back_z + 40.0))
     redraw_design(app, window)
     show_plots(window, Mode.FIELD, window.footprint_panel, window.curvature_panel, window.back_aperture_panel)
     window.side_view.fit_to_design()
