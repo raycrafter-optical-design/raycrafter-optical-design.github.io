@@ -106,9 +106,104 @@
 </p>
 
 <p>
-  To set several gaps together, for a wanted magnification or length, use a
-  <a href="python-api.html#optimise-gaps">script</a>.
+  That is enough when one distance does the job. To move only the image plane, press
+  <a href="window.html#focus">Spot</a> (bottom left).
 </p>
+
+<h3 id="several-gaps">Optimise several gaps</h3>
+
+<p>
+  Use this window when distances depend on each other, or when you want a certain magnification or length: an imaging
+  relay, or a chain of three or more lenses. Open it with <b>Edit &rarr; Optimise
+  several gaps&hellip;</b>, or right-click a gap. It moves lenses apart and together. It does not swap or turn them, so
+  put each the right way round first.
+</p>
+
+<p><b>Task</b> says what the design is to do. Tasks that your light rules out are greyed.</p>
+
+<ul>
+  <li><b>Expand a beam:</b> a parallel beam in, a wider or narrower parallel beam out.</li>
+  <li><b>Relay an image:</b> <a href="light.html#finite-object">object points</a> imaged on the image plane.</li>
+  <li><b>Focus to a spot:</b> the smallest spot on the image plane.</li>
+  <li><b>Collimate a source:</b> parallel light behind the last lens.</li>
+</ul>
+
+<p>Then, if you like, set the targets and limits:</p>
+
+<ul>
+  <li>
+    <b>Magnification</b> (expand and relay only): beam width out over beam width in, or image size over object size.
+    <b>any</b> (zero) leaves it free.
+  </li>
+  <li>
+    <b>Longest total length:</b> from the object, or the first part, to the image plane (relay, focus) or the last
+    part. <b>no limit</b> (zero) leaves it free.
+  </li>
+  <li><b>Smallest gap:</b> the least air between two parts, where they come closest.</li>
+</ul>
+
+<p>
+  Under <b>Gaps that may change</b>, tick the ones to move. The others stay as they are. A
+  <a href="#gaps">locked</a> gap, or one inside an <a href="#assemblies">assembly</a>, is greyed and stays.
+</p>
+
+<p>
+  Press <b>Optimise</b>. It takes seconds to minutes and uses all your fields. <b>Stop</b> ends it with the best so
+  far. <b>Best found</b> then stands beside <b>Now</b>. Nothing on the bench changes until you press <b>Apply</b>.
+  <b>Edit &rarr; Undo</b> takes all the gaps back in one step. If you change the bench first, press <b>Optimise
+  again</b>. For <b>Relay an image</b> and <b>Focus to a spot</b>, <b>Apply</b> also switches
+  <a href="window.html#focus">Lock focus</a> off.
+</p>
+
+<h4 id="several-gaps-result">Read the result</h4>
+
+<p>
+  <b>Every target is met.</b> means that the light does the task (in focus on the image plane, or leaving with an RMS
+  angle under 1&nbsp;mrad), the magnification is within 1% and the length is within your limit. It does not say that
+  the image is good enough: read the <b>RMS spot radius</b> or <b>RMS angle of the light out</b>, then look at the
+  <a href="analyses.html">plots</a>.
+</p>
+
+<p>
+  Where a target cannot be met, you get the design nearest to it, and the window says how near. It also says when
+  other gaps would do as well, or when a better design may exist. No light that got through before is lost at a rim.
+</p>
+
+<div class="note warn">
+  <p>
+    <b>It judges only the spot or the collimation.</b> It does not look at where the pupils fall, or whether beams
+    leave parallel to the axis (telecentric). In a scan relay, set those distances yourself and
+    <a href="#gaps">lock</a> them.
+  </p>
+</div>
+
+<h4 id="several-gaps-example">Example: a 1&times; relay</h4>
+
+<ol class="steps">
+  <li>Set <b>Light</b> to <b>Object points</b>: two fields, at heights 0 and 2&nbsp;mm, both NA 0.05.</li>
+  <li>Add two AC254-100-A lenses. Right-click the first and choose <b>Flip</b>.</li>
+  <li>
+    Switch off <a href="window.html#focus">Lock focus</a> and set the gaps to 70, 100 and 70&nbsp;mm. The image is now
+    far out of focus.
+  </li>
+  <li>
+    Open the window. Choose <b>Relay an image</b>, <b>Magnification</b> 1 and <b>Longest total length</b> 300&nbsp;mm,
+    then press <b>Optimise</b>.
+  </li>
+</ol>
+
+<figure class="small">
+  <a href="img/gaps-window.png" title="Open full size"><img src="img/gaps-window.png" alt="The window Optimise several gaps: the task Relay an image, three ticked gaps with their lengths now and as found, the spot, magnification, length and light through, and the note Every target is met" loading="lazy" width="1180" height="1176"></a>
+  <figcaption>The result, before <b>Apply</b>.</figcaption>
+</figure>
+
+<p>
+  The gaps become 97.5, 23.4 and 96.7&nbsp;mm. The RMS spot goes from 1663 to 2.2&nbsp;&micro;m, the magnification
+  from 1.36&times; to 0.99&times;, and the length from 253 to 231&nbsp;mm. With <b>no limit</b> on the length it finds
+  112, 197 and 82&nbsp;mm instead: a spot of 1.8&nbsp;&micro;m, but 405&nbsp;mm long.
+</p>
+
+<p>Scripts can do the same: see <a href="python-api.html#optimise-gaps">Set several gaps at once</a>.</p>
 
 <h2 id="assemblies">Assemblies and saved parts</h2>
 

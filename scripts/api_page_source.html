@@ -380,12 +380,11 @@ reducer.optimise_gap(0, "collimate", flip_if_better=True)  # flip it, and set th
 print(round(reducer.elements[0].gap_after_mm, 3), reducer.elements[1].flipped)
 </ipython>
 
-<!-- raycrafter#593: scripts only for now. When the window for this arrives, replace this section with a
-     link to its page, and the sentence in gaps.html that points here. -->
 <h3 id="optimise-gaps">Set several gaps at once</h3>
 
 <p>
-  <code>optimise_gaps</code> finds, and by default sets, several gaps together. The window cannot do this yet. Say
+  <code>optimise_gaps</code> finds, and by default sets, several gaps together, as the window
+  <a href="gaps.html#several-gaps">Optimise several gaps</a> does. Say
   what the design is to do (the task), which gaps may change, and what you want it to reach. The lenses stay as they
   are. It uses all the fields, and takes from a few seconds to a few minutes.
 </p>
@@ -828,7 +827,10 @@ bench.plot("field_curvature").savefig("field-curvature.png")
 
 <p>
   <code>set_detector</code> puts a sensor on the image plane. <code>detector_fractions</code> gives,
-  for each field, the share of its light that lands on it.
+  for each field, the share of its light that lands on it. <code>list_detectors</code> lists the
+  <a href="light.html#named-detectors">detectors you can choose by name</a>, and
+  <code>set_detector(part_number="PDA45")</code> places one, with its size and housing.
+  <code>part_number="custom"</code> frees the size again.
 </p>
 
 <ipython>
@@ -1807,7 +1809,8 @@ except ValueError as error:
     </tr>
     <tr>
       <td>
-        <code>set_detector([shape, diameter_mm, width_mm, height_mm])</code>,
+        <code>set_detector([shape, diameter_mm, width_mm, height_mm, acceptance_na,
+        acceptance_half_angle_deg, part_number])</code>, <code>list_detectors()</code>,
         <code>remove_detector()</code>
       </td>
       <td>Sensor on the image plane</td>

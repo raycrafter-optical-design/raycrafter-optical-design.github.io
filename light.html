@@ -170,13 +170,61 @@
 <p>
   Choose <b>Detector</b>, set its shape and size, and click: the image plane moves there. The
   <b>Detector</b> plot shows how much of each field lands on it. Set <b>NA</b> or <b>Half-angle</b>
-  if the sensor only accepts light within a cone.
+  if the sensor only accepts light within a cone. A detector you size this way is <b>Custom</b>.
 </p>
 
 <figure>
   <a href="img/detector.png" title="Open full size"><img src="img/detector.png" alt="A rectangular detector on a defocused image plane, with the Detector plot showing 100% of one field and 11% of another on it" loading="lazy" width="2560" height="1680"></a>
   <figcaption>A 4 &times; 3&nbsp;mm detector takes all of one beam and 11% of the other.</figcaption>
 </figure>
+
+<h4 id="named-detectors">Detectors by name</h4>
+
+<p>The <b>Detector</b> list also has two Thorlabs detectors: a photomultiplier tube (PMT) and a silicon photomultiplier.
+  Their shape and size are then fixed.</p>
+
+<div class="table">
+<table>
+  <tr><th>Part</th><th>Type</th><th>Area</th><th>nm</th></tr>
+  <tr><td>PMT5101/M</td><td>GaAsP PMT</td><td>5&nbsp;mm round</td><td>300&ndash;740</td></tr>
+  <tr><td>PDA45</td><td>silicon PM, amplified</td><td>3 &times; 3&nbsp;mm</td><td>320&ndash;900</td></tr>
+</table>
+</div>
+
+<p>
+  Choose by your wavelength, and by whether the light fits on the area: the <b>Detector</b> plot shows that. RayCrafter
+  does not check the wavelength, or model sensitivity or noise.
+</p>
+
+<figure>
+  <a href="img/detector-pmt.png" title="Open full size"><img src="img/detector-pmt.png" alt="The detector settings with PMT5101/M chosen, the round size greyed, and the housing drawn faintly in front of the image plane behind a lens" loading="lazy" width="2560" height="1680"></a>
+  <figcaption>The PMT5101/M behind a lens. The faint stepped lines are its housing.</figcaption>
+</figure>
+
+<ul>
+  <li>
+    <b>The housing stops steep light.</b> Light that meets it does not count on the detector. Leave <b>NA</b> and
+    <b>Half-angle</b> at <b>any</b> unless you want a further limit.
+  </li>
+  <li>
+    <b>PMT5101/M:</b> its stated acceptance angle is 64.7&deg; in full (NA 0.535). Light within it reaches the whole
+    photocathode. Steeper light is lost at the edge first: of an evenly lit photocathode, 0.2% is lost at NA 0.59, 3%
+    at NA 0.7 and 24% at NA 0.9.
+  </li>
+  <li><b>PDA45:</b> its housing loses no light up to NA 0.69.</li>
+  <li>
+    <b>A lens inside the housing</b> gets a warning in the status bar, such as <b>Element 1 is inside the
+    detector&rsquo;s housing</b>. Point at it to see how far in: check that it fits. If it is the last lens, openings in front of
+    its back then stop no light.
+  </li>
+  <li>
+    <b>Not counted:</b> reflection and refraction at the window. The spot, PSF and MTF plots ignore the housing.
+  </li>
+  <li>
+    <b>Depth:</b> Thorlabs does not state how deep the PMT5101/M&rsquo;s photocathode is. 8.6&nbsp;mm behind the front
+    follows from the acceptance angle.
+  </li>
+</ul>
 
 <p>
   Click the image line to curve the image surface (<b>Tangential R</b>, <b>Sagittal R</b>,

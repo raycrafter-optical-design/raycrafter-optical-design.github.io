@@ -266,6 +266,45 @@ def gap_pictures(app: QApplication, output_dir: Path) -> None:
     save(window.side_view, output_dir, "gaps")
 
 
+def gaps_window_pictures(app: QApplication, output_dir: Path) -> None:
+    """"Gaps and assemblies": two achromats that are to relay an object at 1x in less than 300 mm,
+    and the window "Optimise several gaps" with what it found."""
+    window = new_window(app)
+    window.lock_focus_button.setChecked(False)  # the example starts out of focus
+    model = window.model
+    model.set_finite_object(True)
+    model.state.fields[0].numerical_aperture = 0.05
+    model.add_field()
+    model.state.fields[1].height_y_mm = 2.0
+    model.select_field(0)
+    model.set_colour_rule("auto")
+    model.add_lens("AC254-100-A")
+    model.flip_lens(0)
+    model.add_lens("AC254-100-A")
+    model.set_source_gap(70.0)
+    model.set_gap(0, 100.0)
+    model.set_gap(1, 70.0)
+    redraw_design(app, window)
+
+    window.show_gaps_window()
+    gaps = window.gaps_window
+    gaps.magnification_box.setValue(1.0)
+    gaps.longest_box.setValue(300.0)
+    settle(app, window)
+    gaps.optimise_button.click()
+    end = time.monotonic() + 600
+    while gaps.is_running and time.monotonic() < end:
+        app.processEvents()
+        time.sleep(0.05)
+    assert gaps.result is not None, gaps.last_words or "the search is still running"
+    print([(gap["before_mm"], gap["after_mm"]) for gap in gaps.result["gaps"]])
+    print(gaps.message.text())
+    show_whole(app, gaps)
+    save(gaps, output_dir, "gaps-window")
+    gaps.close()  # ends its worker process; the main window is left open (see CLAUDE.md)
+    window.hide()
+
+
 def focal_point_pictures(app: QApplication, output_dir: Path) -> None:
     """A 4f relay with the second lens selected, so that its focal points are marked."""
     window = new_window(app)
@@ -318,6 +357,28 @@ def detector_pictures(app: QApplication, output_dir: Path) -> None:
     window.tools.on_detector_selected(True)
     app.processEvents()
     save(window, output_dir, "detector")
+
+
+def named_detector_pictures(app: QApplication, output_dir: Path) -> None:
+    """"Detector and image surface": the PMT5101/M behind a lens, with its housing."""
+    window = new_window(app)
+    model = window.model
+    model.add_lens("AC254-050-A")
+    model.state.fields[0].diameter_mm = 8.0
+    model.add_field()
+    model.state.fields[1].angle_deg = 2.0
+    model.set_colour_rule("angle")
+    model.select_field(0)
+    model.autofocus()
+    model.set_detector(part_number="PMT5101/M")
+    redraw_design(app, window)
+    show_plots(window, Mode.RAYS, window.detector_panel)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    window.side_view.detector.set_selected(True)
+    window.tools.on_detector_selected(True)
+    settle(app, window)  # the bar lays itself out again
+    save(window, output_dir, "detector-pmt")
 
 
 def microscope_pictures(app: QApplication, output_dir: Path) -> None:
@@ -1289,9 +1350,11 @@ PICTURES = {
     "example-imaging-steps": example_imaging_pictures,
     "example-real-steps": example_real_pictures,
     "gaps": gap_pictures,
+    "gaps-window": gaps_window_pictures,
     "focal-points": focal_point_pictures,
     "stop": stop_pictures,
     "detector": detector_pictures,
+    "detector-pmt": named_detector_pictures,
     "microscope": microscope_pictures,
     "analysis-tabs": analysis_tab_pictures,
     "scan-system": scan_system_pictures,
