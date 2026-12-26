@@ -65,15 +65,19 @@ def run_window(work_dir: Path) -> None:
     A request is a file in ``work_dir`` called ``NAME.shot`` or ``NAME.viewer``; it is
     deleted once carried out.
     """
-    from PyQt6.QtCore import QTimer
+    from PyQt6.QtCore import QSettings, QTimer
     from PyQt6.QtWidgets import QApplication
 
+    from raycrafter.gui import analysis_modes
     from raycrafter.gui.agent_link import AgentLink
     from raycrafter.gui.docked_views import DockedView
     from raycrafter.gui.main_window import MainWindow
     from raycrafter.gui.style import force_light_colour_scheme
 
     use_demo_parts_folder()
+    # Settings of its own, so that the pictures neither follow nor change your window's.
+    settings = str(work_dir / "window_settings.ini")
+    analysis_modes.window_settings = lambda: QSettings(settings, QSettings.Format.IniFormat)
     app = QApplication(sys.argv)
     force_light_colour_scheme(app)
     window = MainWindow()
@@ -81,6 +85,7 @@ def run_window(work_dir: Path) -> None:
     link = AgentLink(window)
     link.start()
     window.show()
+    window.docked.show_view(DockedView.BENCH)  # the pictures show the elements and their places
 
     def serve_requests() -> None:
         for request in work_dir.glob("*.viewer"):
