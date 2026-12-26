@@ -696,7 +696,6 @@ def org_page_picture(app: QApplication, output_dir: Path) -> None:
     model.state.elements[1].z = model.state.elements[0].back_z + 320.10
     add_paraxial_lens(model, 17.0, z=model.state.elements[1].back_z + 25.18)
     model.state.image_z = model.state.elements[2].z + 17.0
-    model.set_source_gap_locked(False)  # else no gap label, or "0.00 mm" over the lens
     model.set_source_z(60.0)  # the objective at once behind the source
     model.state.fields[0].diameter_mm = 50.0
     for angle_deg in (0.8, 1.6):
