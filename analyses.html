@@ -62,6 +62,7 @@
 <p>
   Contents: <a href="#gallery">At a glance</a> · <a href="#layout">Choosing plots</a> · <a href="#rays">Rays</a> ·
   <a href="#field">Field</a> · <a href="#wavefront">Wavefront</a> ·
+  <a href="#parallel">PSF of parallel light</a> · <a href="#two-photon">Two-photon spot</a> ·
   <a href="#report-only">In the report only</a>
 </p>
 
@@ -128,7 +129,7 @@
     <tr>
       <td><b>Wavefront</b></td>
       <td>OPD fan, Wavefront map, Zernike</td>
-      <td>PSF</td>
+      <td>PSF, <a href="#two-photon">Two-photon</a></td>
       <td>MTF</td>
     </tr>
   </table>
@@ -264,7 +265,8 @@
   <li>
     <b>PSF</b>: the image of a point, with diffraction, on a linear or log scale. The dashed circle
     is the Airy radius. A <b>Strehl ratio</b> of 0.8 or more counts as diffraction limited.
-    <a href="#strehl">What it is compared with</a>.
+    <a href="#strehl">What it is compared with</a>. For light that leaves parallel it shows
+    <a href="#parallel">angles</a>.
   </li>
 
   <li><b>MTF</b>: contrast against spatial frequency, with the diffraction limit.</li>
@@ -286,6 +288,100 @@
   their number is lower: a perfect lens scores about 0.40 when the beam falls to 1/e&sup2; at the edge
   of the pupil. Neither is wrong, but the two numbers cannot be compared.
 </p>
+
+<h3 id="parallel">PSF of parallel light</h3>
+
+<p>
+  Light that leaves parallel, as from a beam expander, makes no spot. So the PSF plot shows how it
+  spreads in <b>angle</b>, in &micro;rad (millionths of a radian), or in mrad where the spread is wide.
+  This is the <b>far field</b>: what a perfect lens placed behind the design would show.
+</p>
+
+<ul>
+  <li>
+    The dashed ring is the first dark ring of a perfect beam of this width: the smallest spread physics
+    allows. Its radius is the <b>Airy angle</b>. Hover over the plot to read it.
+  </li>
+
+  <li>
+    Multiply an angle by the next lens&rsquo;s focal length to get a size. An Airy angle of
+    77&nbsp;&micro;rad (the example below, with its own 2.5&nbsp;mm beam) and a 200&nbsp;mm lens give a
+    spot of radius 15&nbsp;&micro;m.
+  </li>
+
+  <li>There is no MTF of parallel light.</li>
+</ul>
+
+<p>
+  A title such as <b>Strehl 0.110 (0.994 refocused)</b> has two numbers: the light as it is, and the best
+  with its slight spreading or closing in taken out. A high second number says that the spacing is off,
+  not the lenses. A low one says that the lenses are to blame. The second is left out where it adds less
+  than 0.01: then a low first number is the lenses&rsquo; fault too.
+</p>
+
+<p>
+  To try it, choose <b>Help &rarr; Examples &rarr; Galilean beam expander</b>, a 4&times; expander, and
+  widen its beam to 4&nbsp;mm. Then right-click the gap between the lenses, unlock it, and change it from
+  145.82 to 146.32&nbsp;mm.
+</p>
+
+<div class="pair">
+  <figure>
+    <img src="img/psf-parallel.png" alt="The PSF as angles: a small round spot inside the dashed ring, Strehl 0.972 (0.994 refocused)" loading="lazy" width="772" height="774">
+    <figcaption>As designed: the light stays inside the ring.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/psf-parallel-spacing.png" alt="The PSF as angles with the spacing wrong: broad rings well outside the dashed ring, Strehl 0.110 (0.994 refocused)" loading="lazy" width="772" height="774">
+    <figcaption>Lenses 0.5&nbsp;mm too far apart. The refocused number has not changed.</figcaption>
+  </figure>
+</div>
+
+<h3 id="two-photon">Two-photon spot</h3>
+
+<p>
+  In <b>two-photon excitation</b> a molecule takes in two photons at once. This happens only close to the
+  focus, and goes as the square of the light&rsquo;s brightness. To see the size of that spot, choose
+  <b>Two-photon</b> from the menu on the PSF plot&rsquo;s title (Wavefront group). It needs light of more
+  than 700&nbsp;nm that comes to a focus; otherwise a sentence says why there is none.
+</p>
+
+<p>
+  The sizes are full widths at half maximum (<b>FWHM</b>: the width where the signal has fallen to half),
+  across the light (x, y) and along it (z).
+</p>
+
+<ul>
+  <li><b>Spot</b>: your beam through your lenses.</li>
+
+  <li><b>Perfect lens</b>: the same beam with no aberrations.</li>
+
+  <li>
+    <b>Filled evenly to NA</b>: the objective&rsquo;s stated NA (numerical aperture: how wide its cone of
+    light is), evenly lit, with no aberrations. Makers quote this, so compare this row with a data sheet.
+    It appears only where the NA is known.
+  </li>
+</ul>
+
+<p>
+  A beam that underfills the objective, or is Gaussian (dim at the edge), makes a larger spot than quoted.
+  <b>Across the scan</b> plots the sizes and the signal against angle.
+</p>
+
+<p>
+  Put the cover glass and water on the bench, or the spot is not the one in your sample. The Cousa
+  <a href="lenses.html">black box</a>&rsquo;s correction collar is fixed for 0.17&nbsp;mm of glass.
+  Scattering and aberrations in tissue are not counted.
+</p>
+
+<figure class="small">
+  <img src="img/two-photon.png" alt="The two-photon panel: the spot across and along the light, and a table of its widths, 0.761, 0.761 and 6.36 micrometres" loading="lazy" width="772" height="774">
+  <figcaption>
+    The Cousa behind a scan engine at 920&nbsp;nm: a 5&nbsp;mm Gaussian beam, a Pl&ouml;ssl pair of AC508-100-B as the
+    scan lens, an ACT508-200-B as the tube lens, 0.17&nbsp;mm of N-BK7 and then water. The spot is
+    0.761 &times; 0.761 &times; 6.36&nbsp;&micro;m; evenly filled it would be
+    0.686 &times; 0.686 &times; 6.00.
+  </figcaption>
+</figure>
 
 <h3 id="rim">Light cut by an edge far from the pupil</h3>
 

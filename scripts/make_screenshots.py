@@ -892,10 +892,84 @@ def polarisation_pictures(app: QApplication, output_dir: Path) -> None:
     save_status(window, output_dir, "polarisation-range", width=720, right=True)
 
 
+def far_field_pictures(app: QApplication, output_dir: Path) -> None:
+    """The PSF of parallel light: the beam expander example with a 4 mm beam, as it is and with the
+    lenses 0.5 mm too far apart."""
+    window = new_window(app)
+    model = window.model
+    model.new_design_from_example("Galilean beam expander")
+    model.set_field_value(0, "diameter_mm", 4.0)
+    redraw_design(app, window)
+    show_plots(window, Mode.WAVEFRONT, window.psf_panel)
+    settle(app, window)
+    title = window.psf_panel.plot_widget.getPlotItem().titleLabel
+    assert "Strehl 0.972" in title.text, title.text
+    assert "mtf" in window.unavailable, "no MTF of parallel light"
+    save_detail(window.grab(), pane_of(window, window.psf_panel), output_dir, "psf-parallel")
+
+    gap_mm = model.state.elements[1].z - model.state.elements[0].back_z
+    model.set_gap_locked(0, False)
+    model.set_gap(0, gap_mm + 0.5)
+    redraw_design(app, window)
+    assert "Strehl 0.110 (0.994 refocused)" in title.text, title.text
+    save_detail(window.grab(), pane_of(window, window.psf_panel), output_dir, "psf-parallel-spacing")
+
+
+def two_photon_pictures(app: QApplication, output_dir: Path) -> None:
+    """The two-photon spot of the Cousa black box behind a scan engine of achromats, through a cover
+    glass into water, at 920 nm."""
+    window = new_window(app)
+    model = window.model
+    model.add_lens("AC508-100-B")
+    model.flip_lens(0)
+    model.add_lens("AC508-100-B")
+    model.add_lens("ACT508-200-B")
+    model.flip_lens(2)
+    model.add_lens("Pacific Optica Cousa", "Whitebox")
+    for index, gap_mm in enumerate((1.0, 234.17, 199.42)):
+        model.set_gap(index, gap_mm)
+    model.set_source_gap_locked(False)
+    model.set_source_gap(40.92)
+    model.set_beam_profile("gaussian")
+    model.set_field_value(0, "diameter_mm", 5.0)
+    model.set_field_wavelengths([920.0])
+    # 0.17 mm of cover glass, then water as far as the focus
+    glass_z = model.state.elements[3].back_z + 19.97
+    model.insert_element(model.make_window(thickness_mm=0.17, material="N-BK7", z=glass_z))
+    model.set_gap_medium(4, "water")
+    model.autofocus(criterion="wavefront")
+    redraw_design(app, window)
+    show_plots(window, Mode.WAVEFRONT, window.two_photon_panel)
+    settle(app, window)
+    window.two_photon_panel.wait()
+    app.processEvents()
+    spot = window.two_photon_panel.results["Spot"]
+    print("two-photon", spot.width_um, spot.best_width_um, spot.filled_width_um, spot.notes)
+    print("water (mm)", model.state.image_z - model.state.elements[4].back_z)
+    save_detail(window.grab(), pane_of(window, window.two_photon_panel), output_dir, "two-photon")
+
+
+def parts_list_picture(app: QApplication, output_dir: Path) -> None:
+    """View > Parts list of the "Galvo pair, scan and tube lens" example with a window behind it."""
+    window = new_window(app)
+    model = window.model
+    model.new_design_from_example("Galvo pair, scan and tube lens")
+    # A window, to have something in the list's second part
+    model.insert_element(model.make_window(z=model.state.elements[-1].back_z + 40.0))
+    redraw_design(app, window)
+    window.show_parts_window()
+    window.parts_window.resize(900, 300)
+    settle(app, window)
+    save(window.parts_window, output_dir, "parts-list")
+
+
 def section_pictures(app: QApplication, output_dir: Path) -> None:
     """A galvo pair seen from the side and from above."""
     window = new_window(app)
-    window.model.new_design_from_example("Galvo pair, scan and tube lens")
+    model = window.model
+    model.new_design_from_example("Galvo pair, scan and tube lens")
+    # A window, to have something in the list's second part
+    model.insert_element(model.make_window(z=model.state.elements[-1].back_z + 40.0))
     redraw_design(app, window)
     window.side_view.fit_to_design()
     settle(app, window)
@@ -1272,7 +1346,10 @@ def carousel_pictures(app: QApplication, output_dir: Path) -> None:
     window.hide()  # not closed: closing a changed design asks whether to save it
 
     window = new_window(app)
-    window.model.new_design_from_example("Galvo pair, scan and tube lens")
+    model = window.model
+    model.new_design_from_example("Galvo pair, scan and tube lens")
+    # A window, to have something in the list's second part
+    model.insert_element(model.make_window(z=model.state.elements[-1].back_z + 40.0))
     redraw_design(app, window)
     show_plots(window, Mode.FIELD, window.footprint_panel, window.curvature_panel, window.back_aperture_panel)
     window.side_view.fit_to_design()
@@ -1376,6 +1453,9 @@ PICTURES = {
     "scan-engine": scanner_pictures,
     "double-pass": double_pass_pictures,
     "polarisation": polarisation_pictures,
+    "far-field": far_field_pictures,
+    "two-photon": two_photon_pictures,
+    "parts-list": parts_list_picture,
     "sections": section_pictures,
     "telescope": telescope_pictures,
     "seidel": seidel_lens_pictures,
