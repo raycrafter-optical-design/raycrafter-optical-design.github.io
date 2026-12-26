@@ -528,6 +528,7 @@ def cousa_pictures(app: QApplication, output_dir: Path) -> None:
             box = window.model.catalog["Pacific Optica Cousa"]
             objective_z = window.model.state.elements[3].z
             window.model.state.elements[3] = make_lens(box, objective_z)
+        window.model.autofocus()
         redraw_design(app, window)
         select(window, 3)
         show(window, name)
