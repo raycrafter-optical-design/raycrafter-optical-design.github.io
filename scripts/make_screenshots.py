@@ -928,7 +928,7 @@ def polarisation_pictures(app: QApplication, output_dir: Path) -> None:
     side_view.set_selected_element(None)
     settle(app, window)
     assert "Polarisation 24.9% (21.7 to 28.2%) left" in window.glass_readout.text()
-    save_status(window, output_dir, "polarisation-range", width=720, right=True)
+    save_status(window, output_dir, "polarisation-range", width=495, right=True)
 
 
 def press(app: QApplication, window: MainWindow, widget, *keys) -> None:
