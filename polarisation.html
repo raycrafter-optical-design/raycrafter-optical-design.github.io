@@ -75,6 +75,7 @@
   Contents: <a href="#idea">The idea</a> &middot; <a href="#build">Build it</a> &middot;
   <a href="#turn">Turn the plate</a> &middot; <a href="#table">Read the table</a> &middot;
   <a href="#range">A share with a range</a> &middot; <a href="#plain">A plain 50:50 cube</a> &middot;
+  <a href="#on-detector">Light on the detector</a> &middot;
   <a href="#touch">Lenses that touch</a> &middot; <a href="#limits">What is not modelled</a> &middot;
   <a href="#files">Files</a> &middot; <a href="#scripts">Scripts and agents</a>
 </p>
@@ -313,7 +314,7 @@
 </p>
 
 <figure class="detail">
-  <img src="img/polarisation-range.png" alt="The status bar: Polarisation 24.9% (21.7 to 28.2%) left" width="1440" height="78">
+  <img src="img/polarisation-range.png" alt="The status bar: Polarisation 24.9% (21.7 to 28.2%) left" width="990" height="78">
   <figcaption>The middle of what is possible, then the least and the most.</figcaption>
 </figure>
 
@@ -337,6 +338,63 @@
 </p>
 
 <p>So a plain cube needs no plate and no polarised light, but it wastes three quarters of the light.</p>
+
+<h2 id="on-detector">How much light reaches the detector?</h2>
+
+<p>
+  A smaller example: a <b>half-wave plate</b>, a polarising cube and a detector. A half-wave plate turns the direction of
+  linear light by twice the angle you turn the plate, so the plate sets how much light passes the cube. This is a common way to dim a laser.
+</p>
+
+<ol class="steps">
+  <li>
+    Choose <b>File &rarr; New</b>. Press <kbd>R</kbd>, set <b>Polarisation</b> to <b>Linear</b> (90&deg;) and press <kbd>Esc</kbd>.
+  </li>
+  <li>
+    In the menu of the button under <b>Window</b>, choose <b>Add half-wave plate</b>. Click on the axis, near the left.
+  </li>
+  <li>
+    In the menu of the <b>Mirror</b> button, choose <b>Add beam splitter cube</b>. Change <b>split</b> to
+    <b>polarising</b>, and click to the right of the plate.
+  </li>
+  <li>Press <kbd>D</kbd> and click to the right of the cube. This adds a round detector, 10&nbsp;mm wide.</li>
+  <li>Click the plate. Type <b>0</b> in its <b>axis</b> box and press Return. Then try <b>22.5</b> and <b>45</b>, or use the arrows of the box.</li>
+</ol>
+
+<figure>
+  <a href="img/polarisation-detector.png" title="Open full size"><img src="img/polarisation-detector.png" alt="A half-wave plate at 22.5 degrees, a polarising cube and a detector. Dashed light leaves the cube downwards, marked 52%; 48% goes on to the detector. The status bar says On the detector 41%" width="2560" height="1680"></a>
+  <figcaption>The plate at 22.5&deg;. The dashed light leaves the cube the other way.</figcaption>
+</figure>
+
+<div class="table">
+  <table>
+    <thead><tr><th>Axis of the plate</th><th>Straight on</th><th>Out of the side</th><th>On the detector</th></tr></thead>
+    <tbody>
+      <tr><td>0&deg;</td><td>95%</td><td>5%</td><td>81%</td></tr>
+      <tr><td>22.5&deg;</td><td>48%</td><td>52%</td><td>41%</td></tr>
+      <tr><td>45&deg;</td><td>&lt;1%</td><td>&gt;99%</td><td>0.4%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<ul class="spaced-list">
+  <li>
+    <b>Beside the cube</b>: how the cube shares the light that reaches its diagonal. The dashed light is only the first 15&nbsp;mm
+    of the other way out; you cannot put parts there. <b>View &rarr; Light leaving cubes the other way</b> hides it.
+  </li>
+  <li>
+    <b>On the detector</b>, in the status bar: the share of the beam that lands. Click it to see what it is made of. Here the four bare glass faces and the
+    glass let 85% through, and the cube 47.8% of that: 41%. Choose a coating for the plate and the cube to lose less.
+  </li>
+  <li>
+    <b>In mW</b>: press <kbd>R</kbd> and give the <b>Power</b> of the beam, under Polarisation.
+  </li>
+</ul>
+
+<figure class="small">
+  <img src="img/polarisation-detector-table.png" alt="The breakdown: rays that reach the detector 100.0%, passed by glass and coatings 85.0%, left by polarisation 47.8%, light that lands 40.6%" width="1120" height="1120">
+  <figcaption>Click <b>On the detector</b> for this window. A beam wider than the detector, or cut by a rim, is listed under <i>Rays lost</i>.</figcaption>
+</figure>
 
 <h2 id="touch">Lenses that touch</h2>
 
@@ -377,7 +435,7 @@
   </li>
 
   <li>
-    <b>One path at a time.</b> Light that leaves a cube the other way is counted, not followed. Light
+    <b>One path at a time.</b> Light that leaves a cube the other way is counted and drawn for 15&nbsp;mm, not followed. Light
     from two paths does not interfere.
   </li>
 

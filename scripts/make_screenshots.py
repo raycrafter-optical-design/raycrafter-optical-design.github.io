@@ -835,7 +835,6 @@ def polarisation_pictures(app: QApplication, output_dir: Path) -> None:
     choose_text(row.kind_box, "Linear")
     window.tools.choose_tool(Tool.ADD_FIELD)
     settle(app, window)
-    save(window.field_editor, output_dir, "polarisation-source")
     window.tools.choose_tool(Tool.MOVE)
     settle(app, window)
 
@@ -929,7 +928,75 @@ def polarisation_pictures(app: QApplication, output_dir: Path) -> None:
     side_view.set_selected_element(None)
     settle(app, window)
     assert "Polarisation 24.9% (21.7 to 28.2%) left" in window.glass_readout.text()
-    save_status(window, output_dir, "polarisation-range", width=720, right=True)
+    save_status(window, output_dir, "polarisation-range", width=495, right=True)
+
+
+def press(app: QApplication, window: MainWindow, widget, *keys) -> None:
+    """Keys pressed one after another in a widget: texts are typed, the rest are keys of Qt."""
+    for key in keys:
+        if isinstance(key, str):
+            QTest.keyClicks(widget, key)
+        else:
+            QTest.keyClick(widget, key)
+    settle(app, window)
+
+
+def light_on_detector_pictures(app: QApplication, output_dir: Path) -> None:
+    """"How much light reaches the detector?": a half-wave plate, a polarising cube and a detector,
+    built with the mouse and the keys, as the page says."""
+    window = new_window(app)
+    side_view, palette = window.side_view, window.tool_palette
+    footer = window.collection_readout
+
+    # The light: linear, 90 degrees
+    press(app, window, window, Qt.Key.Key_R)
+    assert window.field_editor.isVisible()
+    choose_text(window.field_editor.polarisation_row.kind_box, "Linear")
+    save(window.field_editor, output_dir, "polarisation-source")
+    press(app, window, window, Qt.Key.Key_Escape)
+
+    # The half-wave plate
+    menu = palette.polarisation_family_menu
+    next(each for each in menu.actions() if each.text() == "Add half-wave plate").trigger()
+    settle(app, window)
+    click_bench(app, window, 40.0)
+
+    # The polarising cube
+    menu = palette.mirror_family_menu
+    next(each for each in menu.actions() if each.text() == "Add beam splitter cube").trigger()
+    choose_text(window.context_bar.cube_settings.kind_box, "polarising")
+    settle(app, window)
+    click_bench(app, window, 80.0)
+
+    # The detector
+    press(app, window, window, Qt.Key.Key_D)
+    click_bench(app, window, 120.0)
+    side_view.set_selected_element(None)
+    side_view.fit_to_design()
+    settle(app, window)
+    print("placed:", [(e.name, e.z) for e in window.model.state.elements], window.model.state.image_z)
+
+    # Turn the plate: click it, then the arrows of the angle's box
+    click_bench(app, window, window.model.state.elements[0].z + 1.0)
+    box = window.context_bar.polarisation_settings.axis_box
+    for axis in ("0", "22.5", "45"):
+        box.setFocus()
+        box.selectAll()
+        press(app, window, box, axis, Qt.Key.Key_Return)
+        assert footer.text() == {"0": "On the detector 81%", "22.5": "On the detector 41%",
+                                 "45": "On the detector 0.4%"}[axis], footer.text()
+        print(axis, "|", footer.text(), "|", window.glass_readout.text(), "|",
+              [label.text for label in side_view.cube_ways.labels])
+        if axis == "22.5":
+            save(window, output_dir, "polarisation-detector")
+    box.selectAll()
+    press(app, window, box, "22.5", Qt.Key.Key_Return)
+    footer.show_dialog()
+    settle(app, window)
+    footer.dialog.resize(560, 560)
+    settle(app, window)
+    save(footer.dialog, output_dir, "polarisation-detector-table")
+    footer.dialog.hide()
 
 
 def far_field_pictures(app: QApplication, output_dir: Path) -> None:
@@ -1490,6 +1557,7 @@ PICTURES = {
     "scan-engine": scanner_pictures,
     "double-pass": double_pass_pictures,
     "polarisation": polarisation_pictures,
+    "light-on-detector": light_on_detector_pictures,
     "far-field": far_field_pictures,
     "two-photon": two_photon_pictures,
     "parts-list": parts_list_picture,
