@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two models of one objective · RayCrafter docs</title>
+<meta name="description" content="The Cousa two-photon objective in RayCrafter, from its published lenses and as a black box, and what its correction collar does to the two-photon spot.">
+<meta property="og:title" content="Two models of one objective">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="The Cousa two-photon objective in RayCrafter, from its published lenses and as a black box, and what its correction collar does to the two-photon spot.">
+<meta property="og:url" content="https://raycrafter.org/cousa.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <a href="guide.html">Contents</a>
+  <details open>
+  <summary>Start here</summary>
+  <a href="first-design.html">Your first design</a>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  </details>
+  <details open>
+  <summary>Reference</summary>
+  <a href="window.html">The window</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="objective.html">Objective from a datasheet</a>
+  <a href="lenses.html">Catalogue lenses and blackboxes</a>
+  <a href="cousa.html" class="here">Two models of one objective</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="double-pass.html">Sending the light back</a>
+  <a href="polarisation.html">Polarisation and beam splitter cubes</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+  </details>
+</nav>
+<script src="sidenav.js"></script>
+<main>
+<h1>Two models of one objective</h1>
+
+<p class="lead">The Cousa is a two-photon objective with 20&nbsp;mm of working distance. RayCrafter has it twice: from its real lenses, and as a black box. Compare the two, then turn its correction collar.</p>
+
+<p>
+  Contents: <a href="#two">The two models</a> &middot;
+  <a href="#compare">Side by side</a> &middot;
+  <a href="#collar">Turn the collar</a> &middot;
+  <a href="#use">How to do it</a> &middot;
+  <a href="#limits">What to know</a>
+</p>
+
+<h2 id="two">The two models</h2>
+
+<ul class="spaced-list">
+  <li>
+    <b>Cousa (published lenses).</b> The paper that describes the objective prints its design: the
+    curve, thickness and glass of every lens. RayCrafter follows the light through each one, and
+    draws them inside the housing.
+  </li>
+  <li>
+    <b>Cousa (maker&rsquo;s black box).</b> A black box is a file that tells Zemax where light comes
+    out for the light that goes in, without showing the lenses. Only Zemax can open it. So
+    RayCrafter&rsquo;s is a <b>fit</b>: formulas adjusted until they send light where the maker&rsquo;s
+    file does.
+  </li>
+</ul>
+
+<figure>
+  <a href="img/cousa-lenses.png" title="Open full size"><img src="img/cousa-lenses.png" alt="A scan engine with the Cousa from its published lenses. Six lenses are drawn inside its housing. The two-photon spot is 0.761 micrometres wide and 6.40 micrometres deep" width="2560" height="1680"></a>
+  <figcaption>The published lenses, behind a scan lens and a tube lens: <b>Help &gt; Examples &gt; Two-photon microscope, Cousa objective</b>.</figcaption>
+</figure>
+
+<figure>
+  <a href="img/cousa-black-box.png" title="Open full size"><img src="img/cousa-black-box.png" alt="The same scan engine with the black box of the Cousa: a closed housing. The two-photon spot has the same size" width="2560" height="1680"></a>
+  <figcaption>The black box in its place. The spot is the same.</figcaption>
+</figure>
+
+<h2 id="compare">Side by side</h2>
+
+<p>
+  Both in the example above: 920&nbsp;nm, 0.17&nbsp;mm of cover glass, 0.35&nbsp;mm of water. The mirrors
+  scan &plusmn;7.5&deg;, which is &plusmn;1.9&deg; at the objective. Spot sizes are full widths at half
+  maximum (FWHM).
+</p>
+
+<table>
+  <tr><th></th><th>Published lenses</th><th>Black box</th></tr>
+  <tr><td>Two-photon spot, middle of the scan (across, depth)</td><td>0.76, 6.40&nbsp;&micro;m</td><td>0.76, 6.40&nbsp;&micro;m</td></tr>
+  <tr><td>Two-photon spot, end of the scan (across the scan, along it, depth)</td><td>0.76, 0.78, 6.57&nbsp;&micro;m</td><td>0.76, 0.78, 6.56&nbsp;&micro;m</td></tr>
+  <tr><td>Wavefront error, middle</td><td>0.016 waves RMS</td><td>0.014 waves RMS</td></tr>
+  <tr><td>Wavefront error, end of the scan</td><td>0.043 waves RMS</td><td>0.043 waves RMS</td></tr>
+  <tr><td>Where the light focuses, middle</td><td colspan="2">0.3&nbsp;&micro;m apart</td></tr>
+  <tr><td>Pulse dispersion (GDD) of the objective alone</td><td>4908&nbsp;fs&sup2;</td><td>4908&nbsp;fs&sup2;</td></tr>
+</table>
+
+<p>
+  The paper gives 4910&nbsp;fs&sup2;. A wavefront error below about 0.07 waves is usually called
+  diffraction limited: better lenses would not make the spot visibly smaller.
+</p>
+
+<h2 id="collar">Turn the collar</h2>
+
+<p>
+  A cover glass bends the edge of the light cone more than its middle, so the two no longer
+  meet at one depth: spherical aberration. The spot gets longer and dimmer. An objective can cancel this for one
+  thickness of glass. The <b>correction collar</b> changes the thickness it cancels, by moving two halves of the
+  objective apart by a fraction of a millimetre.
+</p>
+
+<p>
+  The black box is stuck at 0.17&nbsp;mm. The published lenses can be turned. Here is the spot at the middle of
+  the scan with four cover glasses, always 0.35&nbsp;mm deep in the water:
+</p>
+
+<table>
+  <tr><th>Cover glass</th><th>Depth of the spot, collar left at 0.17&nbsp;mm</th><th>Collar turned</th><th>Peak signal before</th><th>Peak signal after</th></tr>
+  <tr><td>none</td><td>6.58&nbsp;&micro;m</td><td>6.38&nbsp;&micro;m</td><td>80&nbsp;%</td><td>99&nbsp;%</td></tr>
+  <tr><td>0.17&nbsp;mm</td><td>6.40&nbsp;&micro;m</td><td>6.40&nbsp;&micro;m</td><td>98&nbsp;%</td><td>98&nbsp;%</td></tr>
+  <tr><td>0.5&nbsp;mm</td><td>6.66&nbsp;&micro;m</td><td>6.41&nbsp;&micro;m</td><td>76&nbsp;%</td><td>100&nbsp;%</td></tr>
+  <tr><td>1&nbsp;mm</td><td>12.51&nbsp;&micro;m</td><td>6.44&nbsp;&micro;m</td><td>19&nbsp;%</td><td>100&nbsp;%</td></tr>
+</table>
+
+<p>
+  Peak signal is the two-photon signal at the brightest point, compared with a perfect lens. Across, the spot
+  stays 0.76 to 0.77&nbsp;&micro;m, except with 1&nbsp;mm of glass and the collar not turned: 0.96&nbsp;&micro;m. The
+  signal suffers well before the size of the spot does.
+</p>
+
+<figure>
+  <a href="img/cousa-collar-wrong.png" title="Open full size"><img src="img/cousa-collar-wrong.png" alt="One millimetre of cover glass with the collar at 0.17 mm: the two-photon spot is 0.961 micrometres wide and 12.5 micrometres deep, and a note says to turn the collar" width="2560" height="1680"></a>
+  <figcaption>1&nbsp;mm of glass, collar still at 0.17&nbsp;mm. The two-photon panel says to turn it.</figcaption>
+</figure>
+
+<figure>
+  <a href="img/cousa-collar-turned.png" title="Open full size"><img src="img/cousa-collar-turned.png" alt="The same glass after Set for this bench: the spot is 0.764 micrometres wide and 6.44 micrometres deep" width="2560" height="1680"></a>
+  <figcaption>After <b>Set for this bench</b>.</figcaption>
+</figure>
+
+<h2 id="use">How to do it</h2>
+
+<ol class="steps">
+  <li>Open <b>Help &gt; Examples &gt; Two-photon microscope, Cousa objective</b>. Or search for <b>Cousa</b> among the <a href="lenses.html">catalogue lenses</a>.</li>
+  <li>Choose <b>Wavefront</b>, then <b>Two-photon</b> in the menu of a plot.</li>
+  <li>Click the cover glass, a thin window just before the image plane, and change its thickness.</li>
+  <li>
+    Click the objective. Set <b>cover glass</b> at the top of the window, or press <b>Set for this
+    bench</b>: it finds the best setting for the glass, the depth and the wavelength you have, and
+    focuses again.
+  </li>
+</ol>
+
+<pre><code>bench.set_correction_collar(3, cover_glass_mm=0.5)
+bench.set_correction_collar(3, for_bench=True)</code></pre>
+
+<h2 id="limits">What to know</h2>
+
+<ul class="spaced-list">
+  <li>The marks are for 0.35&nbsp;mm of water at 920&nbsp;nm. Deeper in the water counts almost like more glass.</li>
+  <li>
+    As the collar&rsquo;s gap grows, the front of the objective moves towards the sample, by 0.6&nbsp;mm at
+    most. That the back stays still is RayCrafter&rsquo;s choice: the paper gives only the gap.
+  </li>
+  <li>Aberrations and scattering in the tissue are not counted, so a spot in a brain is larger.</li>
+  <li>The published lenses can be exported to Zemax. The black box cannot.</li>
+</ul>
+
+<p>
+  The lenses are from Yu et al. 2024, <a href="https://doi.org/10.1038/s41592-023-02098-1">The Cousa
+  objective: a long-working distance air objective for multiphoton imaging in vivo</a>, Nature Methods
+  21, 132, published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+</p>
+<nav class="pager">
+  <a href="lenses.html" rel="prev">← Catalogue lenses and blackboxes</a>
+  <a href="mirrors-scanners.html" rel="next">Mirrors, scanners and other parts →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>
