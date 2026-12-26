@@ -114,17 +114,27 @@
 
 <h2 id="delivered">Light delivered</h2>
 
-<p>Two numbers say how much of the guide&rsquo;s light you use. Multiply them for the total.</p>
+<p>
+  <b><a href="results.html#light-delivered">Light delivered</a></b>, in the status bar, is the share
+  of <b>all the light the guide sends</b> that reaches the detector (or the image plane). Click it
+  to see where the rest is lost.
+</p>
 
 <ul>
   <li>
-    <b>Collected</b>: the share of the guide&rsquo;s light that the first lens takes. Too low? Use a
-    wider or shorter lens, or move it closer. Only scripts and agents report it.
+    Light that misses the first lens is listed as lost at that lens. To catch more, use a wider or
+    shorter lens, or move it closer. The first lens&rsquo;s glass and coating losses count, like
+    the others&rsquo;.
   </li>
 
   <li>
-    <b><a href="results.html#light-delivered">Light delivered</a></b>, in the status bar: the share
-    of <i>that</i> which reaches the detector. Click it for where the rest is lost.
+    With a <a href="light.html#back-aperture">back aperture</a> marked, the share is not of all the
+    light but of what gets through everything up to it. Losses up to there are not counted.
+  </li>
+
+  <li>
+    A guide&rsquo;s cone is often wide, and <a href="results.html#angles">light met at an angle</a>
+    loses more.
   </li>
 </ul>
 
@@ -153,12 +163,13 @@ bench.set_beam_profile("uniform")
 print(f"Uniform: {bench.light_delivered().delivered:.3f}")</code></pre>
 
 <pre><code>Collected 1.000
-Light delivered 0.583 (without glass losses 0.637)
-Uniform: 0.585</code></pre>
+Light delivered 0.527 (without glass losses 0.637)
+Uniform: 0.523</code></pre>
 
 <p>
   The image of the core is 5&nbsp;mm across, so the detector takes about (4/5)<sup>2</sup> = 0.64 of
-  the light; glass accounts for the rest of the loss. <code>set_light_guide(enabled=False)</code>
+  the light. Losses in the glass and at its faces take the rest. <code>Collected</code> is the share of
+  the guide&rsquo;s light that the first lens takes. <code>set_light_guide(enabled=False)</code>
   switches the guide off. <a href="agents.html">AI agents</a> have a <code>set_light_guide</code>
   tool with the same settings.
 </p>
@@ -166,8 +177,8 @@ Uniform: 0.585</code></pre>
 <h2 id="checked">Accuracy</h2>
 
 <p>
-  Light delivered agrees with Zemax OpticStudio to within 0.03 percentage points on four fibre
-  designs (<a href="https://raycrafter.org/evaluation/designs/from_raycrafter/light_guide_5mm_NA059_two_condensers/HTML_summary/index.html">an example</a>).
+  Counting rays alone, with no losses in glass or coatings, Light delivered agrees with Zemax
+  OpticStudio to within 0.03 percentage points on four fibre designs (<a href="https://raycrafter.org/evaluation/designs/from_raycrafter/light_guide_5mm_NA059_two_condensers/HTML_summary/index.html">an example</a>).
 </p>
 
 <p id="simplifications">

@@ -95,7 +95,8 @@
 <ul>
   <li>
     <b>% of collected light</b>, in the editor and the status bar: of the light leaving the
-    objective, the share that reaches the image plane or detector.
+    objective, the share that reaches the image plane or detector, less the
+    <a href="#limits">losses in glass and coatings</a>.
   </li>
 
   <li>
@@ -192,9 +193,13 @@ for depth in result.depths:
   <li>The tissue is a uniform 10&nbsp;mm cube: no vessels or layers.</li>
 
   <li>
-    Only the flat faces above the tissue reflect. Losses in the glass, the coatings and at lens
-    surfaces are not counted.
+    The share at the image plane or detector has the losses in glass and coatings behind the
+    objective taken off, where they are known: each photon&rsquo;s reflection
+    <a href="results.html#angles">at its own angle</a>, and its absorption along its own path. The
+    shares at the other places count photons only. The breakdown gives the last place both ways.
   </li>
+
+  <li>Only the flat faces above the tissue reflect light back.</li>
 
   <li>One wavelength at a time.</li>
 

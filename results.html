@@ -93,12 +93,53 @@
 <h2 id="light-delivered">Light delivered</h2>
 
 <p>
-  With object points or a light guide, the status bar shows <b>Light
-  delivered</b>: of the light the objective collects, the share that reaches the detector (or the
-  image plane). Click it to see where the rest is lost. The objective is everything up to the
-  <a href="light.html#back-aperture">back aperture</a>, or else the first element. For
-  scattered light, see the <a href="tissue-phantom.html">tissue phantom</a>.
+  With object points or a light guide, the status bar shows <b>Light delivered</b>: the share of
+  light that reaches the detector (or the image plane). Click it to see where the rest is lost.
+  It is a share of:
 </p>
+
+<ul>
+  <li>
+    With object points, the light the objective collects. The objective is everything up to the
+    <a href="light.html#back-aperture">back aperture</a>, or else the first element. Its own
+    losses are not counted.
+  </li>
+  <li>With a <a href="light-guide.html#delivered">light guide</a>, all the light the guide sends.</li>
+</ul>
+
+<p>For scattered light, see the <a href="tissue-phantom.html">tissue phantom</a>.</p>
+
+<h3 id="angles">Light met at an angle</h3>
+
+<p>
+  Steep light loses more at each glass face than light met head-on. Light delivered works out each
+  ray&rsquo;s reflection at its own angle, for unpolarised light, and its absorption along its own
+  path in the glass. So a wide cone of light loses more. The breakdown has the rows <b>Faces met at
+  an angle, not head-on</b> and <b>Paths in the glass, not the central one</b> for what this adds.
+</p>
+
+<ul>
+  <li>Bare glass, cemented faces and a single layer of MgF<sub>2</sub> are exact.</li>
+
+  <li>
+    A maker publishes a broadband coating only head-on, so how it does at an angle is assumed. It
+    is taken to rise as a typical three-layer coating does, which agrees with the curves Thorlabs
+    publishes up to 45&deg;. Beyond that nothing is published.
+  </li>
+
+  <li>
+    Where half to twice that rise makes 1 point or more of difference, the share is shown with a
+    range, such as <b>96.4% (95.0 to 97.2%)</b>.
+  </li>
+
+  <li>
+    Glass with no absorption data is taken to absorb nothing, and a note says so. B270, the glass
+    of Thorlabs&rsquo; ACL lenses, is one. Below about 420&nbsp;nm the real loss is larger than
+    shown.
+  </li>
+
+  <li><b>Glass/coatings</b> in the status bar is still for the central ray, every face met head-on.</li>
+</ul>
 
 <h2 id="glass">Glass, coatings and pulse dispersion</h2>
 
@@ -188,19 +229,20 @@
 
 <ul>
   <li>
-    The <b>pixel</b> of the simulated image: its width, in the title above it, divided by the number
-    in the <b>Image</b> box. An image 40&nbsp;mm wide at 400 pixels has pixels of 100&nbsp;&micro;m.
+    The <b>pixel</b> of the simulated image, given in the title above it. The <b>Image</b> box sets
+    how many pixels there are across.
   </li>
   <li>The <b>RMS</b> spot radius of the selected field, in the status bar. This is the blur the rays give.</li>
   <li>The <b>Airy radius</b>, also in the status bar. This is the blur diffraction gives.</li>
 </ul>
 
 <p>
-  <b>If the spot is smaller than the pixel, the picture cannot show the lens&rsquo;s blur.</b> It
-  still looks soft beside the original: an edge is spread over about two pixels even with a perfect
-  lens, and the original is drawn with all its own pixels. The <b>Reverse telephoto</b> example is
-  such a case. Its spots are 5 to 43&nbsp;&micro;m and its pixels about 100&nbsp;&micro;m, so its picture
-  is as soft as that of an ideal lens. To see the lens&rsquo;s own blur, make <b>Width</b> smaller or
+  <b>If the spot is smaller than the pixel, the picture cannot show the lens&rsquo;s blur.</b> Any
+  softness comes from the pixels: an edge is spread over about two of them even with a perfect
+  lens. The original is drawn at the image&rsquo;s pixel size, so that the two compare alike.
+  When the spots are smaller than a pixel everywhere in the picture, a note under the image says
+  so. The <b>Reverse telephoto</b> example is such a case: its spots are 5 to 33&nbsp;&micro;m and
+  its pixels 100&nbsp;&micro;m. To see the lens&rsquo;s own blur, make <b>Width</b> smaller or
   choose more pixels, until a pixel is smaller than the spot.
 </p>
 

@@ -1113,8 +1113,12 @@ pair.plot("dispersion").savefig("dispersion.png")
   With object points as the fields, <code>light_delivered()</code> says how much of the light the
   objective collects reaches the detector (or the image plane). The object is sampled evenly, so
   rims, apertures, black boxes and the detector&rsquo;s edges behind the objective all count; its
-  own losses do not. <code>delivered</code> is the share, <code>standard_error</code> its sampling
+  own losses do not. With a light guide and no back aperture marked, the share is of all the light
+  the guide sends. <code>delivered</code> is the share, <code>standard_error</code> its sampling
   uncertainty, and <code>geometric</code> the same without glass and coatings.
+  <code>delivered_range</code> is the least and most it can be, as coatings
+  <a href="results.html#angles">at an angle</a> are assumed; <code>range_matters</code> is true if
+  they are 1 point or more apart.
 </p>
 
 <ipython>
@@ -1132,7 +1136,9 @@ print(scope.light_delivered().delivered)  # nothing blocks the light here
 
 <p>
   <code>image_simulation</code> shows a picture (a chessboard if you give none) as the design images
-  it. It takes a few seconds, and is geometric: there is no diffraction.
+  it. It takes a few seconds, and is geometric: there is no diffraction. The result has
+  <code>pixel_um</code>, and <code>spots_smaller_than_pixel</code>, which is true where
+  <a href="results.html#trust-the-picture">the blur comes from the pixels</a>.
 </p>
 
 <ipython>
