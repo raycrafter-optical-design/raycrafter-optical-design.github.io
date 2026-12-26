@@ -1066,7 +1066,7 @@ def carousel_pictures(app: QApplication, output_dir: Path) -> None:
     window = new_window(app)
     window.model.new_design_from_example("Galvo pair, scan and tube lens")
     redraw_design(app, window)
-    show_plots(window, Mode.FIELD, window.footprint_panel, window.curvature_panel, window.back_aperture_panel)
+    show_plots(window, Mode.FIELD, window.alignment_card_panel, window.curvature_panel, window.back_aperture_panel)
     window.side_view.fit_to_design()
     settle(app, window)
     save(window, output_dir, "carousel-scan")
