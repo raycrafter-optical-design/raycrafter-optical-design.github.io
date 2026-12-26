@@ -37,6 +37,7 @@
   <a href="lenses.html">Catalogue lenses and blackboxes</a>
   <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
   <a href="double-pass.html">Sending the light back</a>
+  <a href="polarisation.html">Polarisation and beam splitter cubes</a>
   <a href="gaps.html">Gaps and assemblies</a>
   <a href="light.html">Light, apertures and detector</a>
   <a href="designs.html">Designs and views</a>
@@ -71,7 +72,7 @@
 <p>
   Contents: <a href="#start">Start</a> · <a href="#catalogue">Find lenses</a> ·
   <a href="#lenses">Place and move lenses</a> · <a href="#gaps">Gaps and the source plane</a> ·
-  <a href="#assemblies">Assemblies and user parts</a> · <a href="#double-pass">Sending the light back</a> · <a href="#apertures">Apertures and the
+  <a href="#assemblies">Assemblies and user parts</a> · <a href="#double-pass">Sending the light back</a> · <a href="#polarisation">Polarisation</a> · <a href="#apertures">Apertures and the
   stop</a> · <a href="#scanners">Scanners, mirrors and telescopes</a> · <a href="#fields">Fields</a> · <a href="#object">Finite objects</a> ·
   <a href="#focus">Focus and summary</a> · <a href="#detector">Detector</a> ·
   <a href="#plots">Plots</a> · <a href="#data">Raw results</a> · <a href="#field">Across the
@@ -355,6 +356,59 @@ reducer.optimise_gap(0, "collimate", flip_if_better=True)  # flip it, and set th
 
 print(round(reducer.elements[0].gap_after_mm, 3), reducer.elements[1].flipped)</code></pre>
 
+<!-- raycrafter#593: scripts only for now. When the window for this arrives, replace this section with a
+     link to its page, and the sentence in gaps.html that points here. -->
+<h3 id="optimise-gaps">Set several gaps at once</h3>
+
+<p>
+  <code>optimise_gaps</code> finds, and by default sets, several gaps together. The window cannot do this yet. Say
+  what the design is to do (the task), which gaps may change, and what you want it to reach. The lenses stay as they
+  are. It uses all the fields, and takes from a few seconds to a few minutes.
+</p>
+
+<p>
+  The tasks are <code>"expand"</code> (a beam of another width), <code>"relay"</code> (image an object),
+  <code>"focus"</code> (the smallest spot) and <code>"collimate"</code> (parallel light behind the last lens). Here two
+  lenses are to image an object at twice its size, in less than 190&nbsp;mm:
+</p>
+
+<pre class="python"><code>from raycrafter import Bench
+
+imaging = Bench(empty=True)
+
+imaging.set_finite_object()
+imaging.set_field(0, height_y_mm=0, numerical_aperture=0.05)
+imaging.add_field()
+imaging.set_field(1, height_y_mm=2, numerical_aperture=0.05)
+
+imaging.add_lens("AC254-050-A")
+imaging.flip_lens(0)
+imaging.add_lens("AC254-100-A")
+
+# -1 is the gap behind the object, 1 the gap in front of the image
+result = imaging.optimise_gaps("relay", [-1, 0, 1], magnification=2, longest_mm=190)
+
+print([(each.element_index, round(each.after_mm, 1)) for each in result.changes])
+
+for target in result.after.targets:
+    print(target.name, round(target.reached, 2), target.unit)
+
+print(round(result.after.quality, 1), result.after.quality_unit)  # RMS spot over the fields
+
+print(result.notes())</code></pre>
+
+<p>
+  This sets the gaps to 43.6, 27.0 and 96.1&nbsp;mm: 1.98&times; in a length of 185&nbsp;mm, with an RMS spot of
+  5.9&nbsp;&micro;m over the two fields. The magnification may be 1% off unless you say otherwise. The note says that other
+  lengths of gap 0 would do as well.
+</p>
+
+<p>
+  Always read <code>notes()</code>. It says when a target cannot be met; you then get the nearest design. It also says
+  when other gaps would do as well, or when the search found different answers from different starting points: a better
+  one may then exist. The result is never worse than what you had.
+</p>
+
 <h2 id="assemblies">Assemblies and user parts</h2>
 
 <p>
@@ -439,6 +493,35 @@ relay.set_gap(0, 139.5)
 print([round(each.gap_after_mm, 1) for each in relay.elements[:4]])
 
 relay.release_return_pass()  # the lenses of the way back are now separate ones</code></pre>
+
+<h2 id="polarisation">Polarisation and beam splitter cubes</h2>
+
+<p>
+  Say how the light starts, add <a href="polarisation.html">cubes, wave plates and polarisers</a>, and read what is left
+  of the light behind each part.
+</p>
+
+<pre class="python"><code>from raycrafter import Bench
+
+parted = Bench(empty=True)
+
+parted.set_source_polarisation("linear", 90)
+parted.add_beam_splitter_cube(kind="polarising")
+plate = parted.add_polarisation_plate("quarter_wave_plate", axis_deg=45)
+parted.add_lens("AC254-100-A")
+mirror = parted.add_mirror(incidence_deg=0)
+way_back = parted.send_light_back(mirror.id)
+
+result = parted.polarisation()[0]  # one for each wavelength
+
+for step in result.steps:
+    print(f"{100 * step.share:5.1f}%  {step.state.text}")
+
+parted.set_polarisation_plate(plate.id, axis_deg=22.5)
+
+print(round(parted.polarisation()[0].share, 3), parted.polarisation()[0].share_range)</code></pre>
+
+<p>94.5% of the light is left at the end with the plate at 45&deg;, and 49.6% at 22.5&deg;.</p>
 
 <h2 id="apertures">Apertures and the stop</h2>
 
@@ -1401,6 +1484,27 @@ except ValueError as error:
     </tr>
     <tr>
       <td>
+        <code>add_beam_splitter_cube([front_z_mm, size_mm, material, coating, side_deg, turns, turns_back, kind,
+        &hellip;])</code>, <code>set_beam_splitter_cube(element, &hellip;)</code>
+      </td>
+      <td>A <a href="#polarisation">beam splitter cube</a>, plain or polarising</td>
+    </tr>
+    <tr>
+      <td>
+        <code>add_polarisation_plate(kind, [axis_deg, front_z_mm, design_wavelength_nm, &hellip;])</code>,
+        <code>set_polarisation_plate(element, &hellip;)</code>
+      </td>
+      <td>A wave plate or linear polariser</td>
+    </tr>
+    <tr>
+      <td>
+        <code>set_source_polarisation(kind, [angle_deg])</code>, <code>source_polarisation</code>,
+        <code>polarisation()</code>
+      </td>
+      <td>How the light starts, and its polarisation and share behind each part</td>
+    </tr>
+    <tr>
+      <td>
         <code>list_scanners([maker])</code>, <code>add_scanner(part_number, [z_mm, light_to,
         mirror_index])</code>, <code>insert_scanner(&hellip;)</code>
       </td>
@@ -1500,6 +1604,13 @@ except ValueError as error:
         measure_after_element_index])</code>
       </td>
       <td>Collimate or focus by setting a gap</td>
+    </tr>
+    <tr>
+      <td>
+        <code>optimise_gaps(task, gaps, [magnification, longest_mm, magnification_tolerance_percent,
+        smallest_gap_mm, apply, progress, stop])</code>
+      </td>
+      <td><a href="#optimise-gaps">Set several gaps at once</a></td>
     </tr>
     <tr>
       <td><code>set_source_gap(gap_mm)</code>, <code>lock_source_gap([locked])</code></td>

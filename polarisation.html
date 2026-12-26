@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polarisation and beam splitter cubes · RayCrafter docs</title>
+<meta name="description" content="Polarisation in RayCrafter: part the light coming back from the light going in, with a polarising beam splitter cube and a quarter-wave plate.">
+<meta property="og:title" content="Polarisation and beam splitter cubes">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Polarisation in RayCrafter: part the light coming back from the light going in, with a polarising beam splitter cube and a quarter-wave plate.">
+<meta property="og:url" content="https://raycrafter.org/polarisation.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <a href="guide.html">Contents</a>
+  <details open>
+  <summary>Start here</summary>
+  <a href="first-design.html">Your first design</a>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  </details>
+  <details open>
+  <summary>Reference</summary>
+  <a href="window.html">The window</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="objective.html">Objective from a datasheet</a>
+  <a href="lenses.html">Catalogue lenses and blackboxes</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="double-pass.html">Sending the light back</a>
+  <a href="polarisation.html" class="here">Polarisation and beam splitter cubes</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+  </details>
+</nav>
+<script src="sidenav.js"></script>
+<main>
+<h1>Polarisation and beam splitter cubes</h1>
+
+<p class="lead">For light that comes back the way it went in, and has to leave by another way.</p>
+
+<p>
+  A <a href="double-pass.html">mirror that sends the light back</a> sends it towards the laser. To catch
+  it, you part it from the light going in. The usual way is a <b>polarising beam splitter cube</b> and a
+  <b>quarter-wave plate</b>. This page builds one, step by step.
+</p>
+
+<figure>
+  <a href="img/polarisation.png" title="Open full size"><img src="img/polarisation.png" alt="The finished example, folded: light enters a cube from the left, passes a wave plate and a lens, meets a mirror, comes back, and leaves the cube upwards through a second lens to the image" width="2560" height="1680"></a>
+  <figcaption>The example below, finished and drawn folded. The light goes in from the left, comes back, and leaves by the top of the cube.</figcaption>
+</figure>
+
+<p>
+  Contents: <a href="#idea">The idea</a> &middot; <a href="#build">Build it</a> &middot;
+  <a href="#turn">Turn the plate</a> &middot; <a href="#table">Read the table</a> &middot;
+  <a href="#range">A share with a range</a> &middot; <a href="#plain">A plain 50:50 cube</a> &middot;
+  <a href="#touch">Lenses that touch</a> &middot; <a href="#limits">What is not modelled</a> &middot;
+  <a href="#files">Files</a> &middot; <a href="#scripts">Scripts and agents</a>
+</p>
+
+<h2 id="idea">The idea</h2>
+
+<p>
+  Light is a wave that swings from side to side. Its <b>polarisation</b> says in which direction. In
+  <b>linear</b> light the direction stays the same; in <b>circular</b> light it goes round and round.
+</p>
+
+<ul class="spaced-list">
+  <li>
+    A <b>polarising cube</b> is two prisms joined along a diagonal. Light that swings one way goes straight
+    through. Light that swings the other way is turned out of the side.
+  </li>
+
+  <li>
+    A <b>quarter-wave plate</b> at 45&deg; makes linear light circular. When the light comes back
+    through it, it becomes linear again, but at right angles to how it started.
+  </li>
+</ul>
+
+<p>So light that went straight through the cube is turned out of its side when it comes back.</p>
+
+<h2 id="build">Build it</h2>
+
+<h3 id="light">1. Start with linear light</h3>
+
+<ol class="steps">
+  <li>Choose <b>File &rarr; New</b>. The beam is 10&nbsp;mm wide, at 555&nbsp;nm; leave it.</li>
+  <li>
+    Click <b>Field</b> at the bottom right, or press <kbd>R</kbd>. The <a href="light.html#fields">light
+    editor</a> opens.
+  </li>
+  <li>
+    Set <b>Polarisation</b> to <b>Linear</b>, and leave the angle at 90&deg;. Press <kbd>Esc</kbd>.
+  </li>
+</ol>
+
+<figure class="small">
+  <img src="img/polarisation-source.png" alt="The light editor, with Polarisation set to Linear and 90 degrees" width="862" height="774">
+  <figcaption>90&deg; is up in the side view; 0&deg; is away from you. The setting is for every field.</figcaption>
+</figure>
+
+<h3 id="cube">2. Add the cube</h3>
+
+<ol class="steps">
+  <li>
+    Click the small triangle in the corner of the <b>Mirror</b> button (or right-click the button), and
+    choose <b>Add beam splitter cube</b>.
+  </li>
+  <li>In the bar at the top, change <b>split</b> to <b>polarising</b>.</li>
+  <li>Click on the axis, near the left.</li>
+</ol>
+
+<figure class="small">
+  <img src="img/polarisation-cube-menu.png" alt="The menu of the Mirror button, with Add beam splitter cube highlighted" width="590" height="320">
+  <figcaption>The cube is in the Mirror button&rsquo;s menu. The button then shows the cube.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/polarisation-cube-bar.png" alt="The context bar with the cube selected: 25.40 mm, polarising, Tp 95 percent, Rs 99.5 percent, in: straight, back: turned, to +y, N-BK7, Uncoated" width="1780" height="104">
+  <figcaption>The cube&rsquo;s settings. Leave them as they are.</figcaption>
+</figure>
+
+<ul>
+  <li>
+    <b>in: straight</b>, <b>back: turned</b>, <b>to +y</b>: light going in passes straight through; light
+    coming back is turned upwards.
+  </li>
+  <li>
+    <b>Tp</b> and <b>Rs</b>: how good the cube is. Tp is the share of the first kind of light that goes
+    straight through, Rs the share of the second kind that is turned. 95% and 99.5% are typical; put in
+    your maker&rsquo;s values.
+  </li>
+</ul>
+
+<p>The status bar now says <b>Polarisation 95.0% left</b>: the cube turned the other 5% away.</p>
+
+<h3 id="plate">3. Add the quarter-wave plate</h3>
+
+<ol class="steps">
+  <li>
+    Click the triangle in the corner of the <b>Window</b> button and choose <b>Add wave plate or
+    polariser</b>.
+  </li>
+  <li>
+    The bar already says <b>Quarter-wave plate</b>, <b>axis 45.0&deg;</b>, <b>for 555&nbsp;nm</b>. Click to the
+    right of the cube.
+  </li>
+  <li>Click the gap label between the two, type 10 and press <kbd>Return</kbd>.</li>
+</ol>
+
+<figure class="small">
+  <img src="img/polarisation-plate-menu.png" alt="The menu of the Window button, with Add wave plate or polariser highlighted" width="638" height="320">
+  <figcaption>Wave plates and polarisers are in the Window button&rsquo;s menu.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/polarisation-plate-bar.png" alt="The context bar with the plate selected: Quarter-wave plate, axis 45 degrees, for 555 nm, 25.40 mm wide, 2 mm thick, UV fused silica, Uncoated" width="1860" height="104">
+  <figcaption>The plate&rsquo;s settings. The first box also offers a half-wave plate and a linear polariser.</figcaption>
+</figure>
+
+<h3 id="lens">4. Add the lens</h3>
+
+<ol class="steps">
+  <li>
+    Press <kbd>L</kbd>, type <code>AC254-100-A</code>, select it, and click to the right of the plate. Press
+    <kbd>Esc</kbd>.
+  </li>
+  <li>Set the gap in front of it to 10&nbsp;mm.</li>
+</ol>
+
+<h3 id="mirror">5. Add the mirror</h3>
+
+<ol class="steps">
+  <li>
+    Press <kbd>M</kbd>, click to the right of the lens, and press <kbd>Esc</kbd>.
+  </li>
+  <li>Click the mirror to select it, and set its <b>angle</b> to 0&deg; in the bar.</li>
+  <li>
+    Right-click the mirror and choose <b>Move to &rarr; F&prime; of AC254-100-A</b>. The mirror is now where the
+    lens focuses the light, 97.14&nbsp;mm behind the lens.
+  </li>
+</ol>
+
+<h3 id="send">6. Send the light back</h3>
+
+<p>
+  Right-click the mirror and choose <b>Send the light back&hellip;</b> The light can go back through 3 parts, as
+  far as the cube, which is already chosen. Press <b>Send the light back</b>.
+</p>
+
+<figure class="detail">
+  <img src="img/polarisation-dialog.png" alt="The dialog: a sketch of the light passing the cube, the plate and the lens, meeting the mirror, coming back and leaving by the cube's side" width="1164" height="664">
+  <figcaption>The way back ends at the cube, where the light leaves by the side.</figcaption>
+</figure>
+
+<figure>
+  <a href="img/polarisation-bench.png" title="Open full size"><img src="img/polarisation-bench.png" alt="The side view: cube, plate, lens and mirror, then the same lens, plate and cube dashed on a shaded background" width="2444" height="560"></a>
+  <figcaption>
+    The side view stays straight. The shaded part is the way back; what comes after it stands at the
+    cube&rsquo;s side.
+  </figcaption>
+</figure>
+
+<h3 id="second">7. Add the second lens and the image</h3>
+
+<ol class="steps">
+  <li>
+    Press <kbd>L</kbd>, choose <code>AC254-150-A</code>, and click to the right of the shaded part. Press
+    <kbd>Esc</kbd>.
+  </li>
+  <li>Set the gap in front of it to 40&nbsp;mm.</li>
+  <li>
+    Click <b>Spot</b> at the bottom left. The image plane moves to the focus, 146&nbsp;mm behind the lens. The RMS
+    spot is 1.13&nbsp;&micro;m, inside the 10.1&nbsp;&micro;m Airy radius.
+  </li>
+  <li>
+    Click <b>Fold</b> in the corner of the side view to see where everything really stands. Click
+    <b>Unfold</b> to go back.
+  </li>
+</ol>
+
+<p>
+  The status bar says <b>Polarisation 94.5% left</b>. That is how much of the light reaches the image, as
+  far as polarisation goes. <b>Glass/coatings</b>, beside it, is the loss in the glass: 69.4% gets through here, because
+  the new cube and plate have no coating. Choose <b>Thorlabs A: 350-700&nbsp;nm</b> for both, in the last box of the
+  bar, and it becomes 91.4%.
+</p>
+
+<h2 id="turn">Turn the plate</h2>
+
+<p>
+  Click the plate and change its <b>axis</b> with the arrows of the box. The light moves from the
+  image to the way back to the source.
+</p>
+
+<figure>
+  <a href="img/polarisation-turned.png" title="Open full size"><img src="img/polarisation-turned.png" alt="The window with the wave plate selected and its axis at 30 degrees; the status bar says Polarisation 72.1% left" width="2560" height="1680"></a>
+  <figcaption>The plate at 30&deg;: 72.1% is left.</figcaption>
+</figure>
+
+<div class="table">
+  <table>
+    <thead><tr><th>Axis of the plate</th><th>Left, this cube</th><th>Left, a perfect cube</th></tr></thead>
+    <tbody>
+      <tr><td>45&deg;</td><td>94.5%</td><td>100.0%</td></tr>
+      <tr><td>40&deg;</td><td>91.8%</td><td>97.0%</td></tr>
+      <tr><td>30&deg;</td><td>72.1%</td><td>75.0%</td></tr>
+      <tr><td>22.5&deg;</td><td>49.6%</td><td>50.0%</td></tr>
+      <tr><td>15&deg;</td><td>27.2%</td><td>25.0%</td></tr>
+      <tr><td>0&deg;</td><td>4.8%</td><td>0.0%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>
+  For a perfect cube (Tp and Rs both 100%), the share is sin&sup2;(2&theta;), where &theta; is the angle of
+  the plate&rsquo;s axis.
+</p>
+
+<div class="note">
+  <p>
+    <b>Almost no light left?</b> The light&rsquo;s angle must fit the side of the cube: 90&deg; for a cube that turns
+    <b>to +y</b> or <b>-y</b>, and 0&deg; for <b>+x</b> or <b>-x</b>.
+  </p>
+</div>
+
+<h2 id="table">Read the table</h2>
+
+<p>
+  Set the plate back to 45&deg;, then click <b>Polarisation</b> in the status bar. The table follows the light from part to part, for each
+  wavelength. The <a href="files.html#report">web report</a> has the same table.
+</p>
+
+<figure>
+  <a href="img/polarisation-table.png" title="Open full size"><img src="img/polarisation-table.png" alt="The window with a table of the polarisation behind each part: linear at 90 degrees, circular behind the plate, linear at 0 degrees on the way back, and 94.5% left at the end" width="2160" height="1520"></a>
+  <figcaption>The plate at 45&deg;. Rows that start with <i>Back</i> are the way back.</figcaption>
+</figure>
+
+<ul>
+  <li><b>Polarisation behind it</b>: linear at 90&deg;, then circular, then linear again, now at 0&deg;.</li>
+  <li><b>Light left</b>: the share still on its way to the image.</li>
+  <li>
+    <b>Leaves the other way</b>: what the cube sends elsewhere. Here 5.0% goes out of the opposite side on the
+    way in, and 0.5% goes straight on to the source on the way back.
+  </li>
+</ul>
+
+<h2 id="range">A share with a range</h2>
+
+<p>
+  Sometimes the share is given with a range, such as <b>24.9% (21.7 to 28.2%)</b>. To see this one, set the light&rsquo;s
+  angle to 45&deg; and the plate&rsquo;s axis to 22.5&deg;.
+</p>
+
+<figure class="detail">
+  <img src="img/polarisation-range.png" alt="The status bar: Polarisation 24.9% (21.7 to 28.2%) left" width="1440" height="78">
+  <figcaption>The middle of what is possible, then the least and the most.</figcaption>
+</figure>
+
+<p>
+  The coating inside a cube, or on a mirror, delays one direction of polarisation a little more than the other. Makers
+  rarely say by how much. Where this matters, RayCrafter works out the least and the most that could be left. The
+  true share is somewhere in between: on your bench, measure it. Point at the status bar to see which part causes it.
+</p>
+
+<p>
+  A wide range is worth avoiding. Set the light back to 90&deg; and the plate to 45&deg;. If you add a 45&deg; fold mirror,
+  put it <b>between the cube and the plate</b>: the share stays 94.5%. Behind the plate, where the light is circular, it could be anything from 4.8% to 94.5%.
+</p>
+
+<h2 id="plain">A plain 50:50 cube</h2>
+
+<p>
+  Click the cube and change <b>polarising</b> to <b>split</b>. It now turns the same share of all light,
+  50% unless you change it. Half goes in, and half of that is turned out on the way back, so
+  <b>25.0%</b> is left, whatever the plate does. Another 25.0% goes back to the source.
+</p>
+
+<p>So a plain cube needs no plate and no polarised light, but it wastes three quarters of the light.</p>
+
+<h2 id="touch">Lenses that touch</h2>
+
+<p>
+  In the straight side view, a lens at the cube&rsquo;s side looks far from the lens on the way in. In space the two are
+  round a corner from each other, and wide lenses close to the cube can stand in the same place. RayCrafter then warns
+  in the status bar: <b>Elements 2 and 7 overlap in space</b>. The numbers are those of the
+  <a href="designs.html#bench">Bench list</a>. Point at the warning for the lenses&rsquo; names.
+</p>
+
+<p>
+  This happens, for example, with 2-inch lenses in place of both lenses, gaps of 3&nbsp;mm on both sides of the plate, and
+  5&nbsp;mm between the cube&rsquo;s side and the second lens. With 10&nbsp;mm there the warning goes. Only glass is
+  checked, not mounts or mirrors.
+</p>
+
+<h2 id="limits">What is not modelled</h2>
+
+<ul class="spaced-list">
+  <li>
+    <b>One ray only.</b> The polarisation is worked out along the central ray, as if it met every plate and cube
+    square on. Light at an angle does a little worse on a real bench.
+  </li>
+
+  <li>
+    <b>No effect on the image.</b> Spot, wavefront, PSF and MTF see the glass of these parts, but not the
+    polarisation.
+  </li>
+
+  <li>
+    <b>What mirrors do to polarisation.</b> A mirror is taken to add no delay. RayCrafter warns
+    where that matters, and gives <a href="#range">a range</a>.
+  </li>
+
+  <li>
+    <b>Other wavelengths</b> are estimated. A wave plate is taken to be the thinnest kind (zero-order). With light at
+    633&nbsp;nm, the example&rsquo;s 555&nbsp;nm plate leaves 91.2%. A multi-order plate is much worse away from its wavelength.
+  </li>
+
+  <li>
+    <b>One path at a time.</b> Light that leaves a cube the other way is counted, not followed. Light
+    from two paths does not interfere.
+  </li>
+
+  <li><b>Tilted wave plates and cubes</b> are not possible.</li>
+
+  <li><b>Not compared with Zemax yet.</b></li>
+</ul>
+
+<h2 id="files">Files</h2>
+
+<ul class="spaced-list">
+  <li>
+    <b>Project files</b> keep everything. RayCrafter 0.1.8 and earlier cannot open a design with a cube, a wave
+    plate, a polariser or polarised light.
+  </li>
+
+  <!-- raycrafter#592: ZMX export of a cube that turns the light is being worked on. Check this entry,
+       files.html#export and double-pass.html#limits before the release. -->
+  <li>
+    <b>Export ZMX</b> refuses a design in which a cube turns the light, such as this one. A cube that is
+    set to <b>straight</b> both ways is written as a block of glass, and plates as plain glass, with a note. The
+    polarisation is left out.
+  </li>
+
+  <li><b>Export STEP</b> and the <b>3D</b> view show the cube as two prisms, with the parts where they really stand.</li>
+</ul>
+
+<h2 id="scripts">Scripts and agents</h2>
+
+<p>The same example in <a href="python-api.html#polarisation">Python</a>:</p>
+
+<pre><code>from raycrafter import Bench
+
+bench = Bench(empty=True)
+bench.set_source_polarisation("linear", 90)
+bench.add_beam_splitter_cube(kind="polarising")
+plate = bench.add_polarisation_plate("quarter_wave_plate", axis_deg=45)
+bench.add_lens("AC254-100-A")
+mirror = bench.add_mirror(incidence_deg=0)
+bench.set_gap(0, 10)
+bench.set_gap(1, 10)
+bench.set_gap(2, 97.14)
+
+way_back = bench.send_light_back(mirror.id)
+
+bench.add_lens("AC254-150-A")
+bench.set_gap(way_back.return_indices[-1], 40)
+bench.autofocus()
+
+for axis_deg in (45, 22.5, 0):
+    bench.set_polarisation_plate(plate.id, axis_deg=axis_deg)
+    print(axis_deg, round(100 * bench.polarisation()[0].share, 1))  # 94.5, 49.6, 4.8</code></pre>
+
+<p>
+  Or ask an <a href="agents.html">AI agent</a>: &ldquo;Put a polarising cube and a quarter-wave plate in front of the
+  lens, and send the light back out of the cube&rsquo;s side.&rdquo;
+</p>
+<nav class="pager">
+  <a href="double-pass.html" rel="prev">← Sending the light back</a>
+  <a href="gaps.html" rel="next">Gaps and assemblies →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>

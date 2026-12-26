@@ -37,6 +37,7 @@
   <a href="lenses.html" class="here">Catalogue lenses and blackboxes</a>
   <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
   <a href="double-pass.html">Sending the light back</a>
+  <a href="polarisation.html">Polarisation and beam splitter cubes</a>
   <a href="gaps.html">Gaps and assemblies</a>
   <a href="light.html">Light, apertures and detector</a>
   <a href="designs.html">Designs and views</a>
@@ -63,6 +64,7 @@
   <a href="#cylinders">Cylindrical lenses</a> &middot;
   <a href="#black-boxes">Blackboxes</a> &middot;
   <a href="#move-lens">Move, flip, copy, delete</a> &middot;
+  <a href="#sizes">The two sizes of a lens</a> &middot;
   <a href="#replace">Replace a lens</a> &middot;
   <a href="#focal-points">Focal points and snapping</a> &middot;
   <a href="#on-focus">Is a plane on a focal point?</a>
@@ -94,8 +96,8 @@
 
 <p>
   A cylinder is placed with its power in y. Select it and set <b>turned</b> to 90&deg; to put the
-  power in x. Click <b>y/z</b> in the corner of the side view to see the bench from above
-  (<b>x/z</b>). Focal lengths are given for each section, and at a line focus the PSF plot shows the
+  power in x. Click <b>y/z</b> in the corner of the side view to see the bench
+  <a href="designs.html#from-above">from above</a> (<b>x/z</b>). Focal lengths are given for each section, and at a line focus the PSF plot shows the
   <a href="analyses.html#light-sheet">light sheet</a>.
 </p>
 
@@ -115,14 +117,57 @@
   point at it and press <kbd>F</kbd> (flip) or <kbd>Delete</kbd>.
 </p>
 
+<h3 id="sizes">The two sizes of a lens</h3>
+
+<p>
+  A lens has an <b>outside size</b>, the width of its glass, and a <b>clear aperture</b>, the part its maker
+  promises is good. RayCrafter draws a lens, spaces it and exports it to CAD at its outside size.
+</p>
+
+<ul class="spaced-list">
+  <li>
+    <b>Edmund:</b> light stops at the clear aperture, as in Edmund&rsquo;s own lens files. The achromat 47641 is 25&nbsp;mm
+    wide and lets light through 24&nbsp;mm. Where Edmund states no outside size, the lens is drawn at its clear
+    size, and its description says so.
+  </li>
+
+  <li>
+    <b>Thorlabs:</b> light goes through the whole glass of most lenses, as in Thorlabs&rsquo; own files. RayCrafter
+    <a href="#rim">warns you</a> when light passes near the rim.
+  </li>
+</ul>
+
+<p>
+  A lens in a design saved with version 0.1.8 or earlier keeps its old drawn size until you replace it.
+</p>
+
 <h3 id="rim">Light at the rim of a Thorlabs lens</h3>
 
 <p>
-  RayCrafter lets light through the whole glass of most Thorlabs lenses, as Thorlabs&rsquo; own lens
-  files do. On a bench a mount covers the rim, and Thorlabs guarantees the quality only inside the
-  <b>clear aperture</b>, for most lenses the inner 90% of the diameter. So if your beam nearly fills a lens,
-  less light gets through than RayCrafter says, and the image differs too.
+  Thorlabs promises a lens&rsquo;s quality only inside its clear aperture, for most lenses the inner 90% of the
+  diameter. A mount may also cover the rim. So RayCrafter warns when 1% or more of a field&rsquo;s light passes outside
+  it. A 24&nbsp;mm beam on an AC254-100-A gives:
 </p>
+
+<p><i>9 % of the light is outside AC254-100-A&rsquo;s clear aperture (22.9 mm); a mount may block it</i></p>
+
+<p>
+  It is at the end of the status bar, and in a narrow window it is cut off: if the numbers there end in
+  <b>&hellip;</b>, point at them to read it. It is a warning only: no result changes. It counts only light that reaches the image, not light that is blocked elsewhere.
+</p>
+
+<ul class="spaced-list">
+  <li>
+    <b>To get rid of it,</b> use a narrower beam or a larger lens. With a 20&nbsp;mm beam, or the 2-inch AC508-100-A, the
+    warning goes.
+  </li>
+
+  <li>
+    <b>To see what a mount does,</b> put an <a href="light.html#add-aperture">aperture</a> just in front of the lens and set
+    it to the opening of the ring that holds the lens. This suits light that arrives parallel. The light it blocks is then
+    counted as lost, and the warning gets smaller or goes.
+  </li>
+</ul>
 
 <table>
   <thead><tr><th>Lens</th><th>Glass</th><th>Clear aperture (90%)</th><th>Open in a retaining ring</th></tr></thead>
@@ -133,10 +178,7 @@
 </table>
 
 <p>
-  A beam that fills the lens evenly loses about 19% of its light in a 1-inch ring, and about 10% in a
-  2-inch ring. To include this, put an <a href="light.html#add-aperture">aperture</a> just in front of the lens and set
-  it to the ring&rsquo;s opening. Most Edmund lenses already stop light
-  a little inside the rim, as Edmund&rsquo;s own files do.
+  A beam that fills the lens evenly loses about 19% of its light in a 1-inch ring, and about 10% in a 2-inch ring.
 </p>
 
 <h3 id="replace">Replace a lens</h3>

@@ -37,6 +37,7 @@
   <a href="lenses.html">Catalogue lenses and blackboxes</a>
   <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
   <a href="double-pass.html">Sending the light back</a>
+  <a href="polarisation.html">Polarisation and beam splitter cubes</a>
   <a href="gaps.html">Gaps and assemblies</a>
   <a href="light.html">Light, apertures and detector</a>
   <a href="designs.html">Designs and views</a>
@@ -93,7 +94,8 @@
   <b>File &rarr; Export &rarr; Export ZMX</b> writes a file for checking the design in Zemax. It is
   not a way to save: RayCrafter lists what it leaves out, such as assemblies, the link between
   lenses <a href="double-pass.html#files">met twice</a>, the detector, named designs, the light guide and the bores of cage cubes. A
-  design with a black box or a datasheet objective cannot be exported. Rectangular apertures and
+  design with a black box, a datasheet objective or a <a href="polarisation.html#files">beam splitter cube that turns the
+  light</a> cannot be exported. Polarisation is left out. Rectangular apertures and
   windows keep their width and height, on export and on import.
 </p>
 
@@ -110,7 +112,8 @@
 
   <li>
     <b>Left out:</b> paraxial lenses, black boxes, apertures, obstructions, cage cubes&rsquo; bodies
-    and the detector. Lenses have no edge flats or chamfers.
+    and the detector. Lenses have no edge flats or chamfers, and are as wide as
+    <a href="lenses.html#sizes">their glass</a>.
   </li>
 </ul>
 

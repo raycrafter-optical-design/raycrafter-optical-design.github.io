@@ -37,6 +37,7 @@
   <a href="lenses.html">Catalogue lenses and blackboxes</a>
   <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
   <a href="double-pass.html" class="here">Sending the light back</a>
+  <a href="polarisation.html">Polarisation and beam splitter cubes</a>
   <a href="gaps.html">Gaps and assemblies</a>
   <a href="light.html">Light, apertures and detector</a>
   <a href="designs.html">Designs and views</a>
@@ -251,7 +252,8 @@
 </ul>
 
 <p>
-  Catalogue lenses, black boxes, ideal lenses, windows, irises and flat fold mirrors can all be met twice.
+  Catalogue lenses, black boxes, ideal lenses, windows, irises, flat fold mirrors, wave plates, polarisers and
+  <a href="polarisation.html">beam splitter cubes</a> can all be met twice.
 </p>
 
 <h2 id="results">Results</h2>
@@ -330,19 +332,15 @@ print(bench.summary().rms_spot_radius_um)  # 1.92</code></pre>
 <ul class="spaced-list">
   <li>
     <b>Parts in each other&rsquo;s way.</b> On a real bench the light comes back along the way it went in,
-    so something must separate the two, such as a beam splitter. RayCrafter does not do this for you, and
-    does not warn when a part behind the way back stands in the light going in.
-  </li>
-
-  <li>
-    <b>Polarisation is not modelled</b>, so neither is a polarising beam splitter with a wave plate.
+    so something must separate the two: see <a href="polarisation.html">Polarisation and beam splitter
+    cubes</a>. Without a cube, RayCrafter does not warn when a part behind the way back stands in the light going in.
   </li>
 
   <li><b>Curved and scanning return mirrors</b>, and light sent back twice, are not possible yet.</li>
 </ul>
 <nav class="pager">
   <a href="mirrors-scanners.html" rel="prev">← Mirrors, scanners and other parts</a>
-  <a href="gaps.html" rel="next">Gaps and assemblies →</a>
+  <a href="polarisation.html" rel="next">Polarisation and beam splitter cubes →</a>
 </nav>
 </main>
 </div>

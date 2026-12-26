@@ -37,6 +37,7 @@
   <a href="lenses.html">Catalogue lenses and blackboxes</a>
   <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
   <a href="double-pass.html">Sending the light back</a>
+  <a href="polarisation.html">Polarisation and beam splitter cubes</a>
   <a href="gaps.html">Gaps and assemblies</a>
   <a href="light.html">Light, apertures and detector</a>
   <a href="designs.html">Designs and views</a>
@@ -57,7 +58,7 @@
 <h1>Known problems</h1>
 
 <p class="lead">
-  RayCrafter is pre-alpha. These are the main problems known in version 0.1.8; GitHub has the
+  RayCrafter is pre-alpha. These are the main problems known in this version; GitHub has the
   <a href="https://github.com/raycrafter-optical-design/raycrafter/issues?q=is%3Aissue+state%3Aopen+label%3A%22known+problem%22">full, current list</a>. For how
   closely RayCrafter matches Zemax, see <a href="https://raycrafter.org/evaluation/">the
   comparison</a>.
@@ -70,6 +71,11 @@
     <b>Pickups are not kept as links</b> on import. Their values are right, but changing one surface does not change the other.
     <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/565">#565</a>
   </li>
+
+  <li>
+    <b>A beam splitter cube that turns the light</b> <a href="polarisation.html#files">cannot be exported</a> to ZMX yet.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/592">#592</a>
+  </li>
 </ul>
 
 <h2>Building a design</h2>
@@ -78,11 +84,6 @@
   <li>
     <b>How far back the light goes</b> cannot be changed once it is <a href="double-pass.html#undo">sent back</a>:
     undo, or replace the mirror.
-  </li>
-
-  <li>
-    <b><a href="lenses.html#rim">Thorlabs lenses let light through at the rim</a></b>, which a mount would block.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/145">#145</a>
   </li>
 </ul>
 
@@ -95,8 +96,14 @@
   </li>
 
   <li>
-    <b>Tolerancing has not been compared with Zemax.</b>
+    <b>Tolerancing has been compared with Zemax only in part.</b> One error at a time matches, on two test designs.
+    Builds with every lens off at once are still to be compared.
     <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/257">#257</a>
+  </li>
+
+  <li>
+    <b><a href="polarisation.html#limits">Polarisation</a> has not been compared with Zemax</b>, and follows only the central ray.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/592">#592</a>
   </li>
 </ul>
 

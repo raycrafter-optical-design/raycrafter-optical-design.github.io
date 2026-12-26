@@ -667,6 +667,149 @@ def double_pass_pictures(app: QApplication, output_dir: Path) -> None:
     dialog.close()
 
 
+def choose_text(box, text: str) -> None:
+    """Choose the entry of a drop-down that reads ``text``, as a user does."""
+    row = box.findText(text)
+    assert row >= 0, f"no entry {text!r}"
+    box.setCurrentIndex(row)
+    box.activated.emit(row)
+
+
+def click_bench(app: QApplication, window: MainWindow, z: float) -> None:
+    """Click on the axis of the side view at z (mm), to place what a tool holds or to select."""
+    place = window.side_view.viewport().mapFrom(window, point_on_bench(window, z, 0.0))
+    QTest.mouseClick(window.side_view.viewport(), Qt.MouseButton.LeftButton, pos=place)
+    settle(app, window)
+
+
+def family_menu(app: QApplication, window: MainWindow, menu, tool: Tool, entry: str) -> tuple[QPixmap, QRect]:
+    """The window with the menu of a palette button open where its corner opens it, and the area
+    of the button and the menu. ``tool`` is the one the button shows."""
+    palette = window.tool_palette
+    button = palette.widgetForAction(palette.tool_actions[tool])
+    place = button.mapTo(window, QPoint(button.width() + 4, 0))
+    picture, area = with_menus(app, window, place, (menu, entry))
+    return picture, area.united(area_of(window, button))
+
+
+def polarisation_pictures(app: QApplication, output_dir: Path) -> None:
+    """The steps of "Polarisation and beam splitter cubes": linear light through a polarising cube,
+    a quarter-wave plate and a lens to a flat mirror, and back out of the cube's side to a second
+    lens. The parts are placed with the mouse, as the page says."""
+    window = new_window(app)
+    model, side_view = window.model, window.side_view
+
+    # 1: the light
+    row = window.field_editor.polarisation_row
+    choose_text(row.kind_box, "Linear")
+    window.tools.choose_tool(Tool.ADD_FIELD)
+    settle(app, window)
+    save(window.field_editor, output_dir, "polarisation-source")
+    window.tools.choose_tool(Tool.MOVE)
+    settle(app, window)
+
+    # 2: the cube
+    palette = window.tool_palette
+    picture, area = family_menu(
+        app, window, palette.mirror_family_menu, Tool.ADD_MIRROR, "Add beam splitter cube"
+    )
+    save_detail(picture, area.adjusted(-6, -30, 40, 30), output_dir, "polarisation-cube-menu")
+    palette.mirror_family_menu.actions()[1].trigger()
+    choose_text(window.context_bar.cube_settings.kind_box, "polarising")
+    settle(app, window)
+    click_bench(app, window, 60.0)
+    save_detail(window.grab(), QRect(76, 22, 890, 52), output_dir, "polarisation-cube-bar")
+
+    # 3: the wave plate, 10 mm behind it
+    picture, area = family_menu(
+        app, window, palette.window_family_menu, Tool.ADD_WINDOW, "Add wave plate or polariser"
+    )
+    save_detail(picture, area.adjusted(-6, -30, 40, 30), output_dir, "polarisation-plate-menu")
+    palette.window_family_menu.actions()[1].trigger()
+    settle(app, window)
+    click_bench(app, window, 110.0)
+    save_detail(window.grab(), QRect(76, 22, 930, 52), output_dir, "polarisation-plate-bar")
+    model.set_gap(0, 10.0)
+
+    # 4 and 5: the lens, and the mirror on its focal point
+    model.add_lens("AC254-100-A")
+    model.set_gap(1, 10.0)
+    model.insert_element(model.make_mirror(220.0))
+    redraw_design(app, window)
+    side_view.set_selected_element(3)
+    window.tools.bar.mirror_settings.incidence_box.setValue(0.0)
+    settle(app, window)
+    move_menu = next(
+        each.menu() for each in window.build_element_menu(3).actions() if each.text() == "Move to"
+    )
+    next(each for each in move_menu.actions() if each.text().startswith("F\u2032 of")).trigger()
+    side_view.set_selected_element(None)
+    settle(app, window)
+
+    # 6: the light sent back, as far as the cube
+    def accept() -> None:
+        dialog = app.activeModalWidget()
+        assert dialog is not None, "the dialog should be open"
+        show_whole(app, dialog)
+        save(dialog, output_dir, "polarisation-dialog")
+        next(
+            b for b in dialog.findChildren(QAbstractButton) if b.text() == "Send the light back"
+        ).click()
+
+    QTimer.singleShot(500, accept)
+    window.return_pass.ask()  # returns when the dialog is closed
+    window.statusBar().clearMessage()
+    side_view.fit_to_design()
+    settle(app, window)
+    save(side_view, output_dir, "polarisation-bench")
+
+    # 7: a lens at the cube's side, in focus
+    model.add_lens("AC254-150-A")
+    model.set_gap(6, 40.0)
+    model.autofocus()
+    redraw_design(app, window)
+    side_view.fit_to_design()
+    settle(app, window)
+    assert "Polarisation 94.5% left" in window.glass_readout.text()
+    window.folded.show_folded()
+    settle(app, window)
+    save(window, output_dir, "polarisation")
+    window.folded.show_straight()
+    settle(app, window)
+
+    # The table, and the share when the plate is turned
+    window.glass_readout.show_dialog()
+    settle(app, window)
+    save(window.glass_readout.dialog, output_dir, "polarisation-table")
+    window.glass_readout.dialog.hide()
+    side_view.set_selected_element(1)
+    window.context_bar.polarisation_settings.axis_box.setValue(30.0)
+    settle(app, window)
+    assert "Polarisation 72.1% left" in window.glass_readout.text()
+    save(window, output_dir, "polarisation-turned")
+
+    # A share with its range: light at 45 degrees, the plate at 22.5
+    row.angle_box.setValue(45.0)
+    window.context_bar.polarisation_settings.axis_box.setValue(22.5)
+    side_view.set_selected_element(None)
+    settle(app, window)
+    assert "Polarisation 24.9% (21.7 to 28.2%) left" in window.glass_readout.text()
+    save_status(window, output_dir, "polarisation-range", width=720, right=True)
+
+
+def section_pictures(app: QApplication, output_dir: Path) -> None:
+    """A galvo pair seen from the side and from above."""
+    window = new_window(app)
+    window.model.new_design_from_example("Galvo pair, scan and tube lens")
+    redraw_design(app, window)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save(window.side_view, output_dir, "bench-from-the-side")
+    window.side_view.section_switch.toggle()
+    settle(app, window)
+    save(window.side_view, output_dir, "bench-from-above")
+
+
 def telescope_pictures(app: QApplication, output_dir: Path) -> None:
     """A Schmidt-Cassegrain with an eyepiece, folded, and a double star in the eyepiece."""
     window = new_window(app)
@@ -1134,6 +1277,8 @@ PICTURES = {
     "drawers": drawer_pictures,
     "scan-engine": scanner_pictures,
     "double-pass": double_pass_pictures,
+    "polarisation": polarisation_pictures,
+    "sections": section_pictures,
     "telescope": telescope_pictures,
     "seidel": seidel_lens_pictures,
     "org-page": org_page_picture,
