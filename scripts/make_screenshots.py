@@ -535,6 +535,36 @@ def image_simulation_pictures(app: QApplication, output_dir: Path) -> None:
     simulation.close()
 
 
+def image_simulation_blur_pictures(app: QApplication, output_dir: Path) -> None:
+    """A photograph as a plano-convex lens images it with a wide beam, then with a narrow one:
+    the simulated image alone, for "When the picture is blurred" (raycrafter #538)."""
+    window = new_window(app)
+    model = window.model
+    model.add_lens("LA1509-A")
+    model.state.fields[0].wavelength_nm = 587.6
+    model.add_field()
+    model.state.fields[1].angle_deg = 12.0
+    model.select_field(0)
+    window.show_image_simulation()
+    simulation = window.image_window
+    app.processEvents()
+    simulation.picture_box.setCurrentIndex(simulation.picture_box.findData("London dog days"))
+    for beam_diameter_mm, name in ((20.0, "blurred"), (5.0, "improved")):
+        for light in model.state.fields:
+            light.diameter_mm = beam_diameter_mm
+        model.autofocus()
+        redraw_design(app, window)
+        simulation.render_image()
+        simulation.wait_until_rendered()
+        for _ in range(5):
+            app.processEvents()
+        # The image alone: the plot leaves room above and below it.
+        plot, item = simulation.image_plot, simulation.image_item
+        area = plot.mapFromScene(item.sceneBoundingRect()).boundingRect().adjusted(-2, -2, 2, 2)
+        save_detail(plot.grab(), area, output_dir, f"image-simulation-{name}")
+    simulation.hide()  # not close(): see CLAUDE.md
+
+
 def design_pictures(app: QApplication, output_dir: Path) -> None:
     """Two named designs: their comparison page."""
     window = new_window(app)
@@ -1273,6 +1303,7 @@ PICTURES = {
     "focus-notice": focus_notice_pictures,
     "glass": glass_pictures,
     "image-simulation": image_simulation_pictures,
+    "image-simulation-blur": image_simulation_blur_pictures,
     "designs": design_pictures,
     "drawers": drawer_pictures,
     "scan-engine": scanner_pictures,
