@@ -57,7 +57,7 @@
 <h1>Known problems</h1>
 
 <p class="lead">
-  RayCrafter is pre-alpha. These are the main problems known in version 0.1.5; GitHub has the
+  RayCrafter is pre-alpha. These are the main problems known in version 0.1.8; GitHub has the
   <a href="https://github.com/raycrafter-optical-design/raycrafter/issues?q=is%3Aissue+state%3Aopen+label%3A%22known+problem%22">full, current list</a>. For how
   closely RayCrafter matches Zemax, see <a href="https://raycrafter.org/evaluation/">the
   comparison</a>.
@@ -67,50 +67,8 @@
 
 <ul class="spaced-list">
   <li>
-    <b>A conic or aspheric image surface</b> is imported flat.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/195">#195</a>
-  </li>
-
-  <li>
-    <b>A fold mirror in a medium</b> cannot be exported or imported.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/201">#201</a>
-  </li>
-
-  <li>
-    <b>A marginal ray height solve</b> on a thickness is ignored on import: set that distance yourself.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/491">#491</a>
-  </li>
-
-  <li>
-    <b>Coated lenses may come back uncoated</b>, and off-axis parabolas without their part number, after export and import.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/508">#508</a>,
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/497">#497</a>
-  </li>
-
-  <li>
-    <b>Negative field angles</b> are exported as positive, which matters with a tilted plate.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/518">#518</a>
-  </li>
-
-  <li>
-    <b>A tilted window touching a liquid</b> is exported to a file RayCrafter cannot open again.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/525">#525</a>
-  </li>
-
-  <li>
-    <b>Object points off to the side (x)</b> are exported as heights in y, which is wrong with
-    cylinders or off-axis parabolas.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/526">#526</a>
-  </li>
-
-  <li>
-    <b>Cage cubes are exported without their bores</b>, so Zemax does not clip the light there.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/471">#471</a>
-  </li>
-
-  <li>
-    <b>Glass data may differ from your Zemax</b> for some catalogues.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/221">#221</a>
+    <b>Pickups are not kept as links</b> on import. Their values are right, but changing one surface does not change the other.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/565">#565</a>
   </li>
 </ul>
 
@@ -118,35 +76,13 @@
 
 <ul class="spaced-list">
   <li>
-    <b>A scanner off the scan lens&rsquo;s focal point</b> is not pointed out.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/501">#501</a>
-  </li>
-
-  <li>
-    <b>How far back the light goes</b> cannot be changed once it is <a href="double-pass.html#release">sent back</a>:
+    <b>How far back the light goes</b> cannot be changed once it is <a href="double-pass.html#undo">sent back</a>:
     undo, or replace the mirror.
   </li>
 
   <li>
-    <b>Small features are hard to see and grab</b> in the side view.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/303">#303</a>
-  </li>
-
-  <li>
-    <b>A catalogue glass</b> (N-BK7, say) cannot fill a gap.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/200">#200</a>
-  </li>
-
-  <li>
-    <b>Some lens types are missing</b> from the catalogues, and <a href="lenses.html#rim">Thorlabs lenses let light through
-    at the rim</a>, which a mount would block.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/144">#144</a>,
+    <b><a href="lenses.html#rim">Thorlabs lenses let light through at the rim</a></b>, which a mount would block.
     <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/145">#145</a>
-  </li>
-
-  <li>
-    <b>Edmund aspheres&rsquo; coatings</b> have no wavelength range or reflectance.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/162">#162</a>
   </li>
 </ul>
 
@@ -154,45 +90,13 @@
 
 <ul class="spaced-list">
   <li>
-    <b>The Seidel coefficients take the stop</b> to be the filled stop or the first lens, so coma, astigmatism and distortion are off if your beams pivot elsewhere.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/503">#503</a>
+    <b>Diffraction at the rim of a later lens or mirror</b> is left out. In our test designs this changes the MTF by up to 0.025. It matters more where the exit pupil is close to the image.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/581">#581</a>
   </li>
 
   <li>
-    <b>Some Zernike terms</b> differ from Zemax&rsquo;s by a few percent.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/509">#509</a>,
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/510">#510</a>,
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/511">#511</a>
-  </li>
-
-  <li>
-    <b>The Airy radius of a Gaussian beam</b> is too large when an aperture cuts well inside the beam. The PSF and MTF are right.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/506">#506</a>
-  </li>
-
-  <li>
-    <b>A beam wider than its scanner</b> does not light the corners of the mirror.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/507">#507</a>
-  </li>
-
-  <li>
-    <b>With a datasheet objective</b>, a filled stop and the teaching overlays use the tube lens as the stop.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/361">#361</a>
-  </li>
-
-  <li>
-    <b>Image simulation</b> does not work with spider vanes or an off-centre obstruction.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/392">#392</a>
-  </li>
-
-  <li>
-    <b>Tolerancing has not been compared with Zemax</b>, and its mounting errors are estimates, not vendors&rsquo; figures.
+    <b>Tolerancing has not been compared with Zemax.</b>
     <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/257">#257</a>
-  </li>
-
-  <li>
-    <b>An agent cannot read a saved tolerance report</b>, only the last one run.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/296">#296</a>
   </li>
 </ul>
 
@@ -200,7 +104,7 @@
 
 <ul class="spaced-list">
   <li>
-    <b>The buttons between a tutorial and the window</b> are untested on Windows; on Linux they cannot return to the browser tab.
+    <b>&ldquo;Switch to lesson&rdquo;</b> opens the lesson in a new browser tab on Linux. On every system, the browser may come forward with another tab showing.
     <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/113">#113</a>
   </li>
 </ul>
