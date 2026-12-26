@@ -23,7 +23,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from PyQt6.QtCore import QEvent, QPoint, QPointF, QRect, QSettings, QTimer
+from PyQt6.QtCore import QEvent, QPoint, QPointF, QRect, QSettings, Qt, QTimer
 from PyQt6.QtGui import QPainter, QPixmap
 from PyQt6.QtTest import QTest
 from PyQt6.QtWidgets import QAbstractButton, QApplication, QMessageBox
@@ -559,6 +559,7 @@ def drawer_pictures(app: QApplication, output_dir: Path) -> None:
         (Tool.ADD_CUSTOM_LENS, "custom-drawer"),
     ):
         window.tools.choose_tool(tool)
+        QTest.qWait(1000)  # the drawer slides out
         settle(app, window)
         save(window, output_dir, name)
         window.tools.choose_tool(Tool.MOVE)
@@ -677,6 +678,41 @@ def telescope_pictures(app: QApplication, output_dir: Path) -> None:
     settle(app, window)
     wait_for(app, window.eyepiece_view_panel.job)
     save(window, output_dir, "telescope")
+
+
+def org_page_picture(app: QApplication, output_dir: Path) -> None:
+    """The picture on the organisation's GitHub page (``.github`` repository,
+    ``images/Keplerian_telescope_example.jpg``): a Keplerian telescope looked through by an
+    eye (a paraxial lens of 17 mm), with beams at 0, 0.8 and 1.6 degrees.
+
+    Made only when named (``org-page``), as it does not belong among this site's pictures.
+    """
+    window = new_window(app)
+    window.resize(1400, 740)  # about the shape of the picture it replaces, 1800 x 950
+    model = window.model
+    model.add_lens("ACT508-300-A")  # the objective, 2 inch, 300 mm
+    model.add_lens("AC254-030-A")  # the eyepiece, 1 inch, 30 mm
+    model.state.elements[0].z = 60.0
+    model.state.elements[1].z = model.state.elements[0].back_z + 320.10
+    add_paraxial_lens(model, 17.0, z=model.state.elements[1].back_z + 25.18)
+    model.state.image_z = model.state.elements[2].z + 17.0
+    model.set_source_gap_locked(False)  # else no gap label, or "0.00 mm" over the lens
+    model.set_source_z(60.0)  # the objective at once behind the source
+    model.state.fields[0].diameter_mm = 50.0
+    for angle_deg in (0.8, 1.6):
+        model.add_field()
+        model.state.fields[-1].diameter_mm = 50.0
+        model.state.fields[-1].angle_deg = angle_deg
+    model.set_colour_rule("angle")
+    model.select_field(1)  # the beam at 0.8 degrees
+    redraw_design(app, window)
+    show_plots(window, Mode.SUMMARY, window.spot_panel, window.footprint_panel, window.opd_fan_panel)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    picture = window.grab().scaledToWidth(2000, Qt.TransformationMode.SmoothTransformation)
+    picture.save(str(output_dir / "Keplerian_telescope_example.jpg"), "JPG", 90)
+    print("wrote Keplerian_telescope_example")
+    window.hide()  # not closed: closing a changed design asks whether to save it
 
 
 # Isolates the Seidel card of a report, shows it in waves and fits the page to it, for a
@@ -1101,7 +1137,10 @@ PICTURES = {
     "double-pass": double_pass_pictures,
     "telescope": telescope_pictures,
     "seidel": seidel_lens_pictures,
+    "org-page": org_page_picture,
 }
+# Pictures for elsewhere than this site, made only when named.
+ONLY_WHEN_NAMED = {"org-page"}
 
 
 def main(output_dir: Path, names: list[str]) -> None:
@@ -1114,7 +1153,7 @@ def main(output_dir: Path, names: list[str]) -> None:
     app = QApplication(sys.argv)
     force_light_colour_scheme(app)
     app.setPalette(app_palette())
-    for name in names or PICTURES:
+    for name in names or [n for n in PICTURES if n not in ONLY_WHEN_NAMED]:
         PICTURES[name](app, output_dir)
 
 
