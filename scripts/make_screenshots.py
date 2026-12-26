@@ -813,10 +813,14 @@ def polarisation_pictures(app: QApplication, output_dir: Path) -> None:
 
     # 3: the wave plate, 10 mm behind it
     picture, area = family_menu(
-        app, window, palette.window_family_menu, Tool.ADD_WINDOW, "Add wave plate or polariser"
+        app,
+        window,
+        palette.polarisation_family_menu,
+        Tool.ADD_QUARTER_WAVE_PLATE,
+        "Add quarter-wave plate",
     )
     save_detail(picture, area.adjusted(-6, -30, 40, 30), output_dir, "polarisation-plate-menu")
-    palette.window_family_menu.actions()[1].trigger()
+    palette.tool_actions[Tool.ADD_QUARTER_WAVE_PLATE].trigger()
     settle(app, window)
     click_bench(app, window, 110.0)
     save_detail(window.grab(), QRect(76, 22, 930, 52), output_dir, "polarisation-plate-bar")
