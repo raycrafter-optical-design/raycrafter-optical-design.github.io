@@ -30,7 +30,9 @@ from PyQt6.QtWidgets import QAbstractButton, QApplication, QMessageBox
 
 from raycrafter import Bench
 from raycrafter.core import user_parts
+from raycrafter.core.examples import two_photon_cousa
 from raycrafter.core.objective import AplanaticObjective
+from raycrafter.core.placement import make_lens
 from raycrafter.gui import analysis_modes
 from raycrafter.gui.analysis_modes import Mode
 from raycrafter.gui.docked_views import DockedView
@@ -501,6 +503,44 @@ def objective_pictures(app: QApplication, output_dir: Path) -> None:
         show_plots(window, Mode.SUMMARY, window.spot_panel, window.psf_panel)
         settle(app, window)
         save(window, output_dir, name)
+
+
+def cousa_pictures(app: QApplication, output_dir: Path) -> None:
+    """The Cousa from its published lenses and its black box, each in the example's scan engine; then
+    1 mm of cover glass, before and after its correction collar is turned."""
+
+    def show(window: MainWindow, name: str) -> None:
+        window.panes.set_mode(Mode.WAVEFRONT, front=window.two_photon_panel)
+        window.two_photon_panel.choose("Spot")
+        settle(app, window)
+        window.two_photon_panel.wait()
+        settle(app, window)
+        save(window, output_dir, name)
+
+    def select(window: MainWindow, index: int) -> None:
+        window.tools.select_element(window.model.state.elements[index])
+        app.processEvents()
+
+    for black_box, name in ((False, "cousa-lenses"), (True, "cousa-black-box")):
+        window = new_window(app)
+        window.model.state = two_photon_cousa()
+        if black_box:
+            box = window.model.catalog["Pacific Optica Cousa"]
+            objective_z = window.model.state.elements[3].z
+            window.model.state.elements[3] = make_lens(box, objective_z)
+        window.model.autofocus()
+        redraw_design(app, window)
+        select(window, 3)
+        show(window, name)
+
+    window = new_window(app)
+    window.model.state = two_photon_cousa()
+    window.model.set_window(4, thickness_mm=1.0)
+    redraw_design(app, window)
+    select(window, 3)
+    show(window, "cousa-collar-wrong")
+    window.context_bar.collar_settings.best_button.click()
+    show(window, "cousa-collar-turned")
 
 
 def teaching_pictures(app: QApplication, output_dir: Path) -> None:
@@ -1442,6 +1482,7 @@ PICTURES = {
     "light-guide": light_guide_pictures,
     "phantom": phantom_pictures,
     "objective": objective_pictures,
+    "cousa": cousa_pictures,
     "teaching": teaching_pictures,
     "vignetting": vignetting_pictures,
     "focus-notice": focus_notice_pictures,
