@@ -887,7 +887,7 @@ def example_scan_pictures(app: QApplication, output_dir: Path) -> None:
     redraw_design(app, window)
     window.side_view.set_selected_element(4)
     settle(app, window)
-    save_detail(window.grab(), QRect(0, 22, 500, 52), output_dir, "example-scan-aperture")
+    save_detail(window.grab(), QRect(70, 22, 540, 50), output_dir, "example-scan-aperture")
     save_view("Power", "example-scan-power")
 
     model.add_named_design("5.7 mm beam", "")
