@@ -729,7 +729,7 @@ def drawer_pictures(app: QApplication, output_dir: Path) -> None:
 def scanner_pictures(app: QApplication, output_dir: Path) -> None:
     """The parabolic scan engine example, with its spots on the alignment card."""
     window = new_window(app)
-    window.model.new_design_from_example("Parabolic scan engine")
+    window.model.new_design_from_example("Parabolic scan engine from catalogue parts")
     redraw_design(app, window)
     show_plots(window, Mode.FIELD, window.alignment_card_panel)
     window.side_view.fit_to_design()
