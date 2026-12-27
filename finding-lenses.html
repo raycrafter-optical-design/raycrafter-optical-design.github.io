@@ -91,7 +91,7 @@
   <li>
     Choose <b>Edit &rarr; Find lenses&hellip;</b>, then <b>Tube lens</b>.
     <figure>
-      <a href="img/finding-lenses-choose.png" title="Open full size"><img src="img/finding-lenses-choose.png" alt="The first page of the window, What would you like to build, with a drawing each for a tube lens, a scan lens, a beam expander and light onto a small detector" width="2360" height="1440"></a>
+      <a href="img/finding-lenses-choose.png" title="Open full size"><img src="img/finding-lenses-choose.png" alt="The first page of the window, What would you like to build, with a drawing each for a tube lens, a scan lens, the two together, a beam expander and light onto a small detector" width="2360" height="1440"></a>
       <figcaption>What to build.</figcaption>
     </figure>
   </li>
@@ -243,10 +243,10 @@
     <td>About 1 minute; much longer with an objective or an ideal lens on the bench</td>
   </tr>
   <tr>
-    <td><b>Scan lens and tube lens together</b><br><a href="#scripts">script</a> or <a href="agents.html">AI agent</a> only, for now</td>
-    <td>The objective&rsquo;s back aperture; the scanner, if it is not an 8&nbsp;kHz resonant one with a 4&nbsp;mm beam</td>
+    <td><b>Scan and tube lens together</b><br>4 to 6 lenses in all</td>
+    <td>Scanner, width of the laser, objective and field (or the scan angle), back aperture, wavelengths</td>
     <td>The sharpest at the objective, in practice, with the beam still on the back aperture</td>
-    <td>10 to 35 minutes</td>
+    <td>20 to 40 minutes</td>
   </tr>
 </table>
 </div>
@@ -259,6 +259,34 @@
   &plusmn;13&deg;), the best two lenses reach 0.73 in practice and the best three 0.85.
   Thorlabs&rsquo; <code>SL50-2P2</code>, bought whole, has 0.78.
 </p>
+
+<h3 id="together">Scan and tube lens together</h3>
+
+<p>
+  For a laser scanning microscope. The two lenses must fill the objective&rsquo;s back aperture and hold the laser still there
+  while the mirror turns. The width of the laser and the back aperture settle the ratio of the two focal lengths; RayCrafter
+  chooses both.
+</p>
+
+<figure>
+  <a href="img/finding-lenses-together.png" title="Open full size"><img src="img/finding-lenses-together.png" alt="The result for a 4 mm laser and a 20 mm back aperture: cards for four, five and six lenses, each lens chosen alone, and lenses bought whole" width="1180" height="648"></a>
+  <figcaption>A 4&nbsp;mm laser onto a 20&nbsp;mm back aperture.</figcaption>
+</figure>
+
+<ul class="spaced-list">
+  <li>
+    <b>Why together:</b> one lens can put right what the other does wrong. Here the best pair reaches 0.85 in practice;
+    the best scan lens and the best tube lens, each chosen alone, reach 0.75.
+  </li>
+  <li>
+    <b>More lenses are not always worth it.</b> The line at the top says what each one brings. Here four lenses
+    reach 0.73, five 0.81 and six 0.85, and RayCrafter advises five.
+  </li>
+  <li>
+    <b>Bought whole</b> is a scan lens and a tube lens from the catalogue. Here they are as sharp (0.86) but fill only 80% of the
+    back aperture.
+  </li>
+</ul>
 
 <h3 id="detector">Light onto a small detector</h3>
 
