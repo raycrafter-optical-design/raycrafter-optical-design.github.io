@@ -44,6 +44,7 @@
   <a href="designs.html">Designs and views</a>
   <a href="analyses.html">Analysis plots</a>
   <a href="results.html" class="here">Other results</a>
+  <a href="tolerancing.html">Tolerancing</a>
   <a href="light-guide.html">Light guide (fibre end)</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
   <a href="files.html">Files and reports</a>
@@ -303,27 +304,13 @@
 <h2 id="tolerancing">Tolerance analysis</h2>
 
 <p>
-  <b>Analyse &rarr; Tolerance analysis</b> asks how good a real build will be, with every lens a
-  little off. Under <b>Mount</b>, choose how the lenses are held: <b>Thorlabs parts</b> (lens tubes; the
-  default) or <b>Custom machined bores and holders</b>, which are tighter. This fills in the decentre, tilt
-  and gap error, which you can also type. Then press <b>Run</b>. A report opens in your browser: which tolerances matter most, how tight each must be,
-  and how good the simulated builds are. It is saved beside the design file; <b>Analyse &rarr; Saved
-  tolerance reports</b> opens it again. Save the design first, or the report is only temporary.
-</p>
-
-<p>
-  The values for each mount are estimates; no vendor states them. A lens the light meets twice has
-  <a href="double-pass.html#tolerances">one set of errors</a>.
-</p>
-
-<p>
-  RayCrafter&rsquo;s simulated builds agree with Zemax&rsquo;s in our
-  <a href="https://raycrafter.org/evaluation/">test designs</a>, one error at a time and with every error at once.
-  Tilting an object at a finite distance is not included; the report says so.
+  How good will a real build be, with every lens a little off? <b>Analyse &rarr; Tolerance analysis</b> simulates
+  hundreds of builds, each refocused as you would, and opens a report. See
+  <a href="tolerancing.html">Tolerancing</a>.
 </p>
 <nav class="pager">
   <a href="analyses.html" rel="prev">← Analysis plots</a>
-  <a href="light-guide.html" rel="next">Light guide (fibre end) →</a>
+  <a href="tolerancing.html" rel="next">Tolerancing →</a>
 </nav>
 </main>
 </div>

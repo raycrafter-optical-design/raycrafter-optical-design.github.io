@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tolerancing · RayCrafter docs</title>
+<meta name="description" content="How good will the build be? Tolerance analysis in RayCrafter: what errors are assumed, what you adjust when you build, and how to read the report.">
+<meta property="og:title" content="Tolerancing">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="How good will the build be? Tolerance analysis in RayCrafter: what errors are assumed, what you adjust when you build, and how to read the report.">
+<meta property="og:url" content="https://raycrafter.org/tolerancing.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <a href="guide.html">Contents</a>
+  <details open>
+  <summary>Start here</summary>
+  <a href="first-design.html">Your first design</a>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  </details>
+  <details open>
+  <summary>Reference</summary>
+  <a href="window.html">The window</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="objective.html">Objective from a datasheet</a>
+  <a href="lenses.html">Catalogue lenses and blackboxes</a>
+  <a href="cousa.html">Two models of one objective</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="double-pass.html">Sending the light back</a>
+  <a href="polarisation.html">Polarisation and beam splitter cubes</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="tolerancing.html" class="here">Tolerancing</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+  </details>
+</nav>
+<script src="sidenav.js"></script>
+<main>
+<h1>Tolerancing</h1>
+
+<p class="lead">How good will it be once it is built, and what should you take care over?</p>
+
+<p>
+  A design on the screen is perfect. A built one is not: each lens sits a little off centre and a little
+  tilted, the gaps are a little off, and the lenses themselves are not quite what the catalogue says. How far
+  off each may be is its <b>tolerance</b>. A <b>tolerance analysis</b> simulates hundreds of builds, each with
+  its own random errors, and tells you:
+</p>
+
+<ul>
+  <li>how good a typical build is, and how good nine builds in ten are;</li>
+  <li>which errors do the harm, so where to spend money or care;</li>
+  <li>what to adjust once it is assembled, and how far that must be able to move.</li>
+</ul>
+
+<p>
+  Contents: <a href="#run">Run one</a> &middot; <a href="#errors">The errors assumed</a> &middot;
+  <a href="#compensators">What you adjust when you build</a> &middot;
+  <a href="#reading">Read the report</a> &middot; <a href="#trust">How far to trust it</a> &middot;
+  <a href="#scripts">From a script</a>
+</p>
+
+<h2 id="run">Run one</h2>
+
+<p>
+  The example is a microscope&rsquo;s tube lens, made of two achromats from Thorlabs. It has a focal length of
+  202&nbsp;mm and takes an 18&nbsp;mm beam at 555&nbsp;nm, up to 2.5&deg; off the axis.
+</p>
+
+<figure>
+  <a href="img/tolerancing-bench.png" title="Open full size"><img src="img/tolerancing-bench.png" alt="The side view: the source plane, two achromats 100 mm apart, and three beams meeting at the image plane" width="2444" height="560"></a>
+  <figcaption>The first lens is 100&nbsp;mm behind the source plane, which is the objective&rsquo;s back aperture.</figcaption>
+</figure>
+
+<ol class="steps">
+  <li>
+    Build it: <code>ACT508-400-A</code>, then <code>AC508-300-A</code> 100&nbsp;mm behind it. Set the beam to
+    18&nbsp;mm and 555&nbsp;nm, add fields at 1.25&deg; and 2.5&deg;, and focus.
+  </li>
+  <li>Save it. The reports are kept beside the design file; for a design never saved they are temporary.</li>
+  <li>Choose <b>Analyse &rarr; Tolerance analysis</b>.</li>
+  <li>Say how the lenses are held under <b>Mount</b>, and leave the rest.</li>
+  <li>
+    Press <b>Run</b>. You can go on working. After the first 100 builds a report opens in your browser, and it
+    fills in as more come. This example took about a minute and a half; the scan lens further down took seven minutes.
+  </li>
+</ol>
+
+<figure class="detail">
+  <img src="img/tolerancing-dialog.png" alt="The tolerance dialog: Mount, the largest decentre, tilt and gap error, three rows for the input beam, Adjust after assembly, Simulated builds and Random seed" width="1042" height="950">
+  <figcaption>The dialog as it opens. Every number means &ldquo;up to this much, either way&rdquo;.</figcaption>
+</figure>
+
+<div class="table">
+<table>
+  <tr><th>In the dialog</th><th>Starts at</th><th>What it is</th></tr>
+  <tr><td><b>Mount</b></td><td>Thorlabs parts</td><td>How the lenses are held. It fills in the next three.</td></tr>
+  <tr><td><b>Max decentre</b></td><td>150&nbsp;&micro;m</td><td>How far each lens may sit off the axis.</td></tr>
+  <tr><td><b>Max tilt</b></td><td>10&nbsp;arcmin</td><td>How far each lens may be tipped, in arcminutes (&#8202;&prime;&#8202;): 60 make a degree.</td></tr>
+  <tr><td><b>Max gap error</b></td><td>0.1&nbsp;mm</td><td>How far each gap between lenses may be off.</td></tr>
+  <tr>
+    <td><b>Input beam</b> (or <b>Object</b>): <b>max decentre</b>, <b>tilt</b>, <b>distance error</b></td>
+    <td>100&nbsp;&micro;m, 5&nbsp;arcmin, 0.5&nbsp;mm</td>
+    <td>How well the light coming in is placed. A box is grey where it would change nothing; hover for the reason.</td>
+  </tr>
+  <tr><td><b>Adjust after assembly</b></td><td>Pick the best gap</td><td>What you set once it is built: <a href="#compensators">see below</a>.</td></tr>
+  <tr><td><b>Simulated builds</b></td><td>500</td><td>More is slower and steadier. 0 leaves them out and gives only an estimate.</td></tr>
+  <tr><td><b>Random seed</b></td><td>1</td><td>Leave it. The same seed gives the same builds, so two runs can be compared.</td></tr>
+</table>
+</div>
+
+<p>
+  A design that <a href="double-pass.html#tolerances">sends the light back</a> has one more box, for the tilt of
+  the mirror.
+</p>
+
+<h3 id="answer">The answer</h3>
+
+<figure>
+  <a href="img/tolerancing-report.png" title="Open full size"><img src="img/tolerancing-report.png" alt="The report: nine builds in ten have a Strehl ratio of at least 0.90 everywhere in the field. Below the drawing, in plain terms: nothing must be done, take care over the tilt of ACT508-400-A, thirteen other errors are relaxed, and no gap is worth shimming" width="2360" height="2240"></a>
+  <figcaption>The top of the report on the tube lens.</figcaption>
+</figure>
+
+<p>
+  Quality is given as the <b>Strehl ratio</b>: how bright the middle of the spot is, beside that of a perfect lens.
+  1 is perfect. From 0.8 a lens is called <b>diffraction-limited</b>: you would hardly see what is left to gain. Each
+  build is scored at 13 points over the field, and its score is the <b>worst</b> of them.
+</p>
+
+<p>
+  The tube lens has 0.92 on the screen. The typical build has 0.91, and nine in ten have at least
+  0.90. So this design forgives ordinary lens tubes, as long as the camera can be focused.
+</p>
+
+<h2 id="errors">The errors assumed</h2>
+
+<p>In each build every error is drawn at random, evenly between minus and plus its tolerance.</p>
+
+<div class="table">
+<table>
+  <tr><th>Error</th><th>Assumed</th><th>Where it comes from</th></tr>
+  <tr>
+    <td>Lens off centre, tilted, gap off</td>
+    <td>&plusmn;150&nbsp;&micro;m, &plusmn;10&nbsp;arcmin, &plusmn;0.1&nbsp;mm</td>
+    <td><b>Thorlabs parts</b> (SM lens tubes): worked out from the play of a lens in the thread; the gap is a judgement, about a sixth of a turn of a retaining ring.</td>
+  </tr>
+  <tr>
+    <td>The same</td>
+    <td>&plusmn;50&nbsp;&micro;m, &plusmn;3&nbsp;arcmin, &plusmn;0.05&nbsp;mm</td>
+    <td><b>Custom machined bores and holders</b>: the usual accuracy of a machined barrel, from a university course; the tilt is worked out from it.</td>
+  </tr>
+  <tr>
+    <td>Focal length</td>
+    <td>&plusmn;1%; Edmund achromats &plusmn;2%</td>
+    <td>The lens maker.</td>
+  </tr>
+  <tr>
+    <td>Thickness of the glass</td>
+    <td>&plusmn;0.1&nbsp;mm; achromats &plusmn;0.2&nbsp;mm</td>
+    <td>The lens maker, for most kinds of lens.</td>
+  </tr>
+  <tr>
+    <td>Wedge: the two faces not quite square to each other</td>
+    <td>Thorlabs &plusmn;3&nbsp;arcmin; Edmund about &plusmn;1.5&nbsp;arcmin to 1.9&nbsp;arcmin</td>
+    <td>The lens maker&rsquo;s &ldquo;centration&rdquo;.</td>
+  </tr>
+  <tr>
+    <td>The light coming in</td>
+    <td>&plusmn;0.1&nbsp;mm, &plusmn;5&nbsp;arcmin, &plusmn;0.5&nbsp;mm</td>
+    <td>Assumed: placed by hand, on a post or in a cage.</td>
+  </tr>
+</table>
+</div>
+
+<ul class="spaced-list">
+  <li><b>No supplier states how well its mounts centre a lens</b>, so the mount values are estimates. If you have measured yours, type that.</li>
+  <li><b>In a cage</b>, type 0.5&nbsp;mm for the gap error: plates slide on the rods.</li>
+  <li>Lenses from makers other than Thorlabs and Edmund get Thorlabs&rsquo; values, marked &ldquo;assumed&rdquo; in the report.</li>
+  <li>For a black box or a bought objective, only the mounting is counted: what is inside is taken as well made.</li>
+  <li>Cylindrical and rectangular lenses may also be turned about the axis, by &plusmn;0.5&deg;.</li>
+  <li>Mirrors and beam splitter cubes are taken as perfect, except the mirror that sends light back.</li>
+</ul>
+
+<h3 id="one-lens">One lens held better than the rest</h3>
+
+<p>
+  The dialog sets all lenses at once. To give one lens its own values, use a <a href="#scripts">script</a>, or ask
+  an <a href="agents.html">AI agent</a>: &ldquo;hold the first lens to 20&nbsp;&micro;m and run it again&rdquo;. They are saved with
+  the design. The table under <b>Assumptions and method</b> at the end of the report lists every value used, and where
+  each comes from.
+</p>
+
+<h2 id="compensators">What you adjust when you build</h2>
+
+<p>
+  You do not bolt a microscope together and leave it. You focus the camera. You may slide one lens until the
+  image is sharp. What you adjust after assembly is called a <b>compensator</b>, because it makes up for errors
+  elsewhere.
+</p>
+
+<h3 id="why">Why it matters so much</h3>
+
+<p>
+  Make the second lens of the example 1% longer in focal length, as its maker allows. The focus moves by
+  0.73&nbsp;mm. On the design as drawn, a camera only 0.5&nbsp;mm out of place takes the Strehl ratio on the axis
+  from 1.00 to 0.07. The lens would look useless.
+</p>
+
+<p>
+  But you would focus it. Refocused, the worst point of the field has 0.92, the same as in the design: nothing is
+  lost. An analysis that forgot this would condemn nearly every lens.
+</p>
+
+<h3 id="refocus">Always: the focus</h3>
+
+<p>
+  RayCrafter refocuses <b>every</b> build before it scores it. It moves the image plane along the axis, as you
+  would the camera, to where the <b>worst</b> point of the field is best. One plane serves the whole field, and all
+  colours if there are several. It cannot tilt.
+</p>
+
+<p>
+  Where it goes is found from how the error of each point grows on either side of its own best focus. The plane is
+  moved and the light traced again until a step is under 1&nbsp;&micro;m.
+</p>
+
+<p>
+  If you use a separate <a href="light.html#evaluation-plane">evaluation plane</a>, that plane is moved instead.
+</p>
+
+<div class="note">
+  <p>
+    <b>You cannot switch the refocusing off</b>, so there is no score for a camera that is fixed. Look at the
+    <b>focus travel</b> instead: how far the camera had to go. In the example it is
+    &minus;1.17 to +1.19&nbsp;mm in nine builds out of ten. If yours cannot move that far, the scores do
+    not hold.
+  </p>
+</div>
+
+<h3 id="gap">If you like: a gap</h3>
+
+<p>
+  A gap can be set too: with a <b>shim</b> (a thin spacer ring), an adjustable lens tube, or by sliding a
+  cage plate. <b>Adjust after assembly</b> says which:
+</p>
+
+<div class="table">
+<table>
+  <tr><th>Choice</th><th>What happens</th></tr>
+  <tr>
+    <td><b>Pick the best gap</b></td>
+    <td>Each gap is tried against the two focal-length errors that do most harm. The best is used if it wins
+      back at least 0.01 of Strehl ratio. If none does, only the focus is set.</td>
+  </tr>
+  <tr><td><b>Refocus only</b></td><td>Only the focus is set.</td></tr>
+  <tr><td><b>Shim</b> <i>lens</i> &rarr; <i>lens</i></td><td>That gap is set in every build, whether it helps or not.</td></tr>
+</table>
+</div>
+
+<p>
+  In each build the gap is set first, to the length that gives the least error on average over the field, and then
+  the focus. The gap may change by up to 2&nbsp;mm either way, and the lenses stay at least 0.1&nbsp;mm from
+  touching. Everything behind the gap moves along with it.
+</p>
+
+<p>Setting two or more gaps is possible from a script.</p>
+
+<h3 id="example-gap">When a gap helps, and when it does not</h3>
+
+<p>
+  In the <b>tube lens</b>, RayCrafter tried the gap and left it alone. Forcing it shows why: the builds are no
+  better, and in every one the gap ran to the end of its range, 2&nbsp;mm longer. A plain spacer will do.
+</p>
+
+<p>
+  The second example is a <b>scan lens</b> of five lenses, 75&nbsp;mm in focal length, for a scan of &plusmn;11&deg; at
+  920&nbsp;nm. Its lenses correct each other&rsquo;s faults, which works only if each is as strong as planned. Here
+  RayCrafter picked the second gap, between <code>ACT508-400-C</code> and <code>AC300-100-B</code>.
+</p>
+
+<div class="table">
+<table>
+  <tr><th>500 builds each</th><th>Typical build</th><th>9 in 10 reach</th><th>Builds of 0.8 or more</th></tr>
+  <tr><td>Tube lens (design 0.92), focus only</td><td>0.91</td><td>0.90</td><td>100%</td></tr>
+  <tr><td>Tube lens, focus and gap</td><td>0.91</td><td>0.90</td><td>100%</td></tr>
+  <tr><td>Scan lens (design 1.00), focus only</td><td>0.77</td><td>0.56</td><td>43%</td></tr>
+  <tr><td>Scan lens, focus and gap</td><td><b>0.85</b></td><td><b>0.61</b></td><td><b>60%</b></td></tr>
+</table>
+</div>
+
+<figure class="detail">
+  <a href="img/tolerancing-gap-yield.png" title="Open full size"><img src="img/tolerancing-gap-yield.png" alt="Share of builds against Strehl ratio for the scan lens: the solid curve, with the gap set, lies to the right of the dashed one, with the focus alone" width="1320" height="780"></a>
+  <figcaption>
+    The scan lens, from its report. Each curve says how many builds are at least that good. Dashed: focus only. Solid:
+    the same builds with the gap set too. The space between them is what the gap wins.
+  </figcaption>
+</figure>
+
+<p>
+  The next picture shows what it wins. Setting the gap takes out the errors of <b>focal length</b>: <code>AC300-100-B</code> 1% too
+  strong or too weak costs 0.10 without it and nothing with it. It does almost nothing for a lens <b>off centre</b> or <b>tilted</b>.
+</p>
+
+<figure class="detail">
+  <a href="img/tolerancing-errors.png" title="Open full size"><img src="img/tolerancing-errors.png" alt="Bars for each error of the scan lens. The decentre of AC300-100-B costs 0.13 with or without the gap; its focal length costs 0.10 with refocusing alone and 0.00 with the gap set" width="2280" height="1436"></a>
+  <figcaption>The scan lens: what each error costs by itself. Blue: focus and gap set. Orange: focus only.</figcaption>
+</figure>
+
+<h3 id="travel">How far must it move?</h3>
+
+<p>The report tells you, so that you know what to buy or make:</p>
+
+<ul class="spaced-list">
+  <li>
+    <b>The gap</b>: under <b>Must do</b>, the change that covers 90% and 95% of builds, and a picture of all of them.
+    For the scan lens 95% need less than &plusmn;0.78&nbsp;mm. Have shims or a sliding tube for that range.
+  </li>
+  <li>
+    <b>The focus</b>: near the top, the focus travel of 90% of builds. For the scan lens it is &minus;1.49 to +1.48&nbsp;mm.
+  </li>
+</ul>
+
+<figure class="detail">
+  <a href="img/tolerancing-gap-travel.png" title="Open full size"><img src="img/tolerancing-gap-travel.png" alt="A histogram of how much the gap was changed in the builds of the scan lens, spread about zero" width="1320" height="780"></a>
+  <figcaption>How much the gap of the scan lens was changed in each build. The dotted line is the length in the design.</figcaption>
+</figure>
+
+<div class="note">
+  <p>
+    <b>Two things to know about a gap you force.</b> The report puts it under <b>Must do</b> even if it wins nothing: check
+    that the solid curve is clear of the dashed one. And if it asks for &plusmn;2.00&nbsp;mm, as it does for the tube lens, the
+    gap is at the end of the range allowed, not at a best length.
+  </p>
+</div>
+
+<h3 id="not">What is not adjusted</h3>
+
+<p>Only the focus and gaps are. You may do more on the bench, and the real build will then be better than the
+  report says. RayCrafter does <b>not</b>:</p>
+
+<ul class="spaced-list">
+  <li><b>Centre or tilt a lens</b> while looking at the image.</li>
+  <li><b>Tilt the camera.</b> The report does say how far the plane of best focus is tilted.</li>
+  <li><b>Aim the beam again</b>, or move the scanner.</li>
+  <li><b>Focus each colour</b> or each part of the field by itself.</li>
+</ul>
+
+<p>
+  It also sets the focus and the gap <b>perfectly</b>. Shims come in steps, so take steps well below the travel, and
+  expect to be a little below the report.
+</p>
+
+<p>
+  <b>If you can centre a lens</b>, say so through its tolerance: give that lens the decentre that is <i>left</i> once
+  you have centred it. In the scan lens, two lenses do most harm when off centre. With both held to
+  &plusmn;20&nbsp;&micro;m (from a script) and the rest as before, the typical build goes from 0.85 to 0.93, and
+  95% of builds reach 0.8.
+</p>
+
+<h3 id="searches">If RayCrafter found the lenses for you</h3>
+
+<p>
+  The searches for a tube lens, a scan lens or a beam expander also rank designs by simulated builds. For a tube or
+  scan lens they too may set one gap as well as the focus. From a script
+  (<code>Bench.find_tube_lens</code>, <code>find_scan_lens</code>, <code>find_beam_expander</code>) or an <a href="agents.html">agent</a>
+  they go further and advise <b>what to make adjustable</b>: they compare gaps <i>and</i> the centring of each lens on
+  300 builds, and say which is worth having, how far it must move and how finely it must be set. The tolerance
+  analysis cannot centre lenses, so where that advice is to centre one, the analysis gives lower numbers.
+</p>
+
+<h2 id="reading">Read the report</h2>
+
+<p>From the top:</p>
+
+<ul class="spaced-list">
+  <li>
+    <b>9 builds in 10</b> is the number to plan with: what you will very likely get. The <b>typical</b> (median) build
+    is the middle one: half are better.
+  </li>
+  <li>
+    <b>Builds diffraction-limited</b> is the share that reach 0.8 over the whole field. For the scan lens it is
+    60%: a good design on the screen (1.00), but a gamble in ordinary lens tubes.
+  </li>
+  <li>
+    <b>Must do</b>, <b>Take care</b>, <b>Relaxed</b>: what needs a better holder than assumed, what is close to its limit, and
+    what you can forget about.
+  </li>
+  <li>
+    <b>Which errors cost most</b> takes one error at a time. Spend your care on the first few. For the scan lens:
+    <code>AC300-100-B</code> off centre (0.13), <code>ACN254-040-A</code> off centre (0.10), then <code>ACN254-040-A</code> tilted (0.06).
+  </li>
+  <li>
+    <b>Holder spec</b> turns it round: how large each error may be, alone, before 0.02 of Strehl ratio is lost. Take it to
+    the workshop.
+  </li>
+</ul>
+
+<p>
+  What to do about a poor result: first see whether a gap helps, then hold or centre the one or two lenses at the top of
+  the list better. Changing every mount is rarely needed: for the tube
+  lens, custom machined holders everywhere would raise 9 builds in 10 only from 0.90 to 0.91.
+</p>
+
+<p>
+  <b>Analyse &rarr; Saved tolerance reports</b> opens earlier ones. Every card has a <b>?</b> that explains it.
+</p>
+
+<h2 id="trust">How far to trust it</h2>
+
+<ul class="spaced-list">
+  <li>
+    <b>One colour, unless you ask.</b> Each build is judged at the wavelength of the field furthest off the axis, even if
+    the design has others. For a lens used over a range of colours, give the wavelengths <a href="#scripts">from a
+    script</a>. The tube lens judged at 488, 555 and 640&nbsp;nm together has 0.87 as designed and
+    0.86 as typically built.
+  </li>
+  <li>
+    <b>The number of builds.</b> 500 is enough to compare designs. The share of good builds is still uncertain by
+    a few percent.
+  </li>
+  <li>
+    <b>The assumptions matter most.</b> The mount values are estimates: if yours are looser, the build is worse.
+  </li>
+  <li>
+    <b>Left out:</b> the smoothness of the glass surfaces, variations of the glass, the two halves of an achromat
+    being off centre to each other, coatings, stress from the mount, and the tilt of an object at a finite distance.
+    Allow some margin.
+  </li>
+  <li>
+    <b>Start from the best design.</b> Set the gaps first, for instance with <a href="gaps.html#optimise-gap">Optimise
+    gap</a>. Otherwise a gap may be picked because it improves the design, not because it makes up for errors.
+  </li>
+</ul>
+
+<p>
+  <b>How it was checked.</b> Zemax traced 40 of RayCrafter&rsquo;s simulated builds of this scan lens, one by one, and each kind
+  of error by itself. The errors of the wavefront agree to 0.0001 waves, and the focus of each build to
+  0.0003&nbsp;mm. In two builds the gap that RayCrafter set was within 0.001&nbsp;mm of the best according to
+  Zemax. See the <a href="https://raycrafter.org/evaluation/designs/from_raycrafter/tolerancing_scan_lens_D/HTML_summary/index.html">comparison</a>.
+  This checks the arithmetic, not whether your mounts are as good as assumed.
+</p>
+
+<h2 id="scripts">From a script</h2>
+
+<div class="code"><pre class="python"><code>from raycrafter import Bench
+
+bench = Bench()
+bench.load_project("scan_lens.raycrafter")
+result = bench.tolerance_analysis()               # as the dialog, with the saved values
+advice = bench.tolerance_advice(result)
+print(advice.median_strehl, advice.nine_in_ten_strehl)
+print(advice.refocus_range_90_um)                 # the focus travel
+for shim in advice.shims:
+    print(shim.name, shim.largest_95_mm)          # the travel of each gap that was set
+
+# Only the focus; or a gap of your choice (1: the gap behind the second lens)
+bench.tolerance_analysis(auto_pick_gap=False)
+bench.tolerance_analysis(compensator_gaps=[1])
+
+# Several colours; one lens centred to 20 µm; one build with an error you give
+bench.tolerance_analysis(wavelengths_nm=[900, 920, 940])
+bench.set_element_tolerances(2, decentre_mm=0.02)
+bench.what_if({2: {"focal_length_percent": 1.0}})
+
+bench.write_tolerance_report("report.html", result)</code></pre></div>
+
+<p>
+  Everything is listed under <b>Tolerancing</b> on the <a href="python-api.html">Python page</a>. AI agents have
+  <a href="agents.html">the same tools</a>.
+</p>
+<nav class="pager">
+  <a href="results.html" rel="prev">← Other results</a>
+  <a href="light-guide.html" rel="next">Light guide (fibre end) →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>
