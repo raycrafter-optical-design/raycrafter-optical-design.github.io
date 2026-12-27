@@ -97,14 +97,15 @@
   </li>
   <li>
     <b>Objective</b>: Nikon, 16&times;. <b>Field of view</b>: 1&nbsp;mm, the widest part of the sample that must be sharp.
-    From these RayCrafter works out the largest angle at which light leaves the objective, 2.29&deg;. If you know
-    the angle, set <b>Largest angle</b> to <i>as an angle</i> and type it.
+    <b>Focal length</b> becomes 200&nbsp;mm, that of Nikon&rsquo;s own tube lens. From these RayCrafter works out the
+    largest angle to the axis at which light leaves the objective, 2.29&deg;. If you know
+    it, set <b>Largest angle</b> to <i>as an angle</i> and type it.
   </li>
   <li>
     <b>Back aperture diameter</b>: type 0.8 at <b>or from NA</b>, and it becomes 20&nbsp;mm. Or type the diameter itself.
   </li>
   <li>
-    <b>Objective to first lens</b>: leave it at <i>any distance</i>. The search then picks one. If your microscope fixes it,
+    <b>Objective to first lens</b>, counted from the objective&rsquo;s rear focal plane: leave it at <i>any distance</i>. The search then picks one. If your microscope fixes it,
     choose <i>at least</i> or <i>exactly</i>.
   </li>
   <li>
@@ -150,7 +151,7 @@
   </li>
   <li>
     <b>In practice</b>: what <a href="tolerancing.html">tolerancing</a> suggests you will get, 0.94. That is the middle one of up to 60 simulated
-    builds, each scored where its image is worst. <b>The list is in this order.</b> A design can be excellent on the
+    builds, each scored at its worst place and colour. <b>The list is in this order.</b> A design can be excellent on the
     screen and fall apart when a lens is slightly off centre.
   </li>
 </ul>
@@ -160,9 +161,8 @@
 <h3 id="count">How many lenses?</h3>
 
 <p>
-  The line at the top says what each further lens brings: 0.22 with one, 0.94 with two. A lens that adds less than 0.05
-  is called not worth it. The same
-  search with three lenses finds 0.95: not worth a third lens here.
+  The line at the top says what each further lens brings: 0.22 with one, 0.94 with two. A lens that adds about 0.05 or less
+  is called not worth it. The same search, run again with 3 under <b>Lenses, at most</b>, finds 0.95: not worth a third lens here.
 </p>
 
 <h3 id="bought">What can you buy instead?</h3>
@@ -170,7 +170,8 @@
 <p>
   <b>Bought whole</b> is a lens sold for the job, where the catalogue has one for your wavelengths. Here it is Thorlabs&rsquo;
   <code>TL200-2P2</code>, with 0.97 in practice: slightly better than the two achromats, and nothing to assemble. Compare the prices;
-  RayCrafter does not know them. Two things about this figure: how well the maker built the lens is not known, and it is taken at the same distance
+  RayCrafter does not know them. Take 0.97 as the most to expect: how well the maker built the lens is not known, so only errors of
+  mounting are counted. It is also taken at the same distance
   from the objective as the other designs, which may not be what its maker had in mind.
 </p>
 
@@ -178,7 +179,7 @@
 
 <p>
   The small plot shows the Strehl ratio against angle, from the middle of the image (0&deg;) to its edge. The table
-  beside it gives the place in the image too. A design that drops at the edge may still suit you if your camera is
+  beside it also gives the distance from the middle of the image: 8&nbsp;mm at the edge, so the image is 16&nbsp;mm across. A dash means not simulated at that angle. A design that drops at the edge may still suit you if your camera is
   smaller than the field you typed.
 </p>
 
@@ -200,8 +201,9 @@
   </li>
   <li><b>What was searched</b> says how many lenses were tried, and what was left out and why.</li>
   <li>
-    <b>Open on the bench</b> puts the design in place of what is there. <b>Undo</b> brings your old bench back. The search window keeps
-    its result, so you can open a second design and compare.
+    <b>Open on the bench</b> puts the design in place of what is there. <b>Undo</b> brings your old bench back. To compare two designs, press
+    <a href="designs.html#designs"><b>+ Keep design</b></a> (top right of the main window) after opening each. <b>Edit &rarr; Find lenses&hellip;</b> brings the
+    search window back with its result.
   </li>
 </ul>
 
@@ -234,7 +236,7 @@
     <td><b>Light onto a small detector</b><br>2 to 4 lenses</td>
     <td>Width and NA of the light guide, cage cubes on the way (0 to 2), the detector</td>
     <td>The most light on the detector</td>
-    <td>With one cube about 1 minute for two lenses, 4 for three, 5 for four. Two lenses without a cube: about 15</td>
+    <td>With one cube about 1 minute for two lenses, 4 for three, 5 for four. Two lenses without a cube: about 15 minutes</td>
   </tr>
   <tr>
     <td><b>A better lens</b><br>in your own design</td>
@@ -283,7 +285,7 @@
     reach 0.73, five 0.81 and six 0.85, and RayCrafter advises five.
   </li>
   <li>
-    <b>Bought whole</b> is a scan lens and a tube lens from the catalogue. Here they are as sharp (0.86) but fill only 80% of the
+    <b>Bought</b> is a scan lens and a tube lens that are each sold ready-made. Here they are as sharp (0.86) but fill only 80% of the
     back aperture.
   </li>
 </ul>
@@ -292,15 +294,15 @@
 
 <p>
   For fluorescence that leaves a light guide and must reach a small detector through one or two cage cubes.
-  Lenses are tried before, between and behind the cubes. Choose <i>whichever is best</i> for the cube to have every kind tried;
+  Lenses are tried before, between and behind the cubes. <b>Lenses</b> is the exact number here, so search once for each number. Choose <i>whichever is best</i> for the cube to have every kind tried;
   with one cube that takes about six times as long.
 </p>
 
 <ul class="spaced-list">
   <li>
     <b>The dotted line is the most any lenses could do.</b> Light that leaves a wide guide at steep angles cannot all be squeezed
-    onto a small detector. For a 5&nbsp;mm guide of NA&nbsp;0.59 and the <code>PDA45</code> (3&nbsp;&times;&nbsp;3&nbsp;mm) it is
-    94%. With one <code>DFM1/M</code> cube, two lenses bring 54% and three 69%.
+    onto a small detector. With the values the form starts with (a 5&nbsp;mm guide of NA&nbsp;0.59, 450 to 650&nbsp;nm, one <code>DFM1/M</code> cube and the
+    3&nbsp;&times;&nbsp;3&nbsp;mm <code>PDA45</code>) it is 94%. Two lenses bring 54% and three 69%.
   </li>
   <li>
     <b>In a mount</b> counts only light inside each lens&rsquo;s stated clear aperture. The bench counts light through the whole glass, so its
@@ -322,7 +324,9 @@
 
 <p>
   <b>Find a better lens&hellip;</b> in a lens&rsquo;s menu tries the catalogue in that one place, each lens both ways round, and sets the
-  gaps beside it again. Say what the design is for: a sharp focus, an image, a wider beam or parallel light. Your other lenses stay.
+  gaps beside it again. Your other lenses stay. Under <b>The design is to</b>, say what it is for, such as <i>bring the light to a focus</i>. Press
+  <b>Search</b>, select a result and press <b>Open on the bench</b>. A lens in an <a href="gaps.html#assemblies">assembly</a> must be split from it first;
+  objectives and black boxes cannot be swapped this way.
 </p>
 
 <ul class="spaced-list">
@@ -348,7 +352,7 @@
     <td><b>Focal length</b></td>
     <td>Exact wherever a gap between lenses can set it. Otherwise within 1%, which you can change.</td>
   </tr>
-  <tr><td><b>Lenses, at most</b></td><td>Never more. Designs with fewer are shown too.</td></tr>
+  <tr><td><b>Lenses, at most</b></td><td>Never more. Designs with fewer are shown too, except for a detector.</td></tr>
   <tr><td><b>Longest design</b></td><td>Never longer.</td></tr>
   <tr>
     <td><b>Keep a space free</b>, for a cube, a dichroic or a mount</td>
@@ -397,7 +401,7 @@
   </li>
   <li>
     <b>&ldquo;In practice&rdquo; rests on assumptions</b>: every lens up to 0.15&nbsp;mm off centre, 0.17&deg; tilted and 0.1&nbsp;mm out of place, as in
-    Thorlabs lens tubes, and the makers&rsquo; own tolerances on the lenses. You are taken to focus each build. For a tube or
+    Thorlabs lens tubes, and the makers&rsquo; own tolerances on the lenses. You are taken to focus each build, or for a beam expander to set its spacing until the light leaves parallel. For a tube or
     scan lens one gap may be set as well, and the design&rsquo;s notes then say so. If your mounts are looser, expect less. <a href="tolerancing.html#errors">Where these numbers come from</a>.
   </li>
   <li>
@@ -423,10 +427,13 @@
 
 bench = Bench(empty=True)
 
-# The tube lens of this page, with 50 mm kept free behind the last lens
+# A variant of this page's tube lens: three colours, and 50 mm kept free behind
+# the last lens. The first lens is 220 mm from the objective (a script must say
+# where; otherwise it takes 150). field_deg is the largest angle to the axis.
 result = bench.find_tube_lens(
-    200, beam_diameter_mm=20, field_deg=2.3, wavelengths_nm=[920, 980, 1040],
-    colours_together=False, most_lenses=2, free_space_mm=50, free_space_at="behind",
+    200, beam_diameter_mm=20, field_deg=2.29, wavelengths_nm=[920, 980, 1040],
+    colours_together=False, most_lenses=2, pupil_distance_mm=220,
+    free_space_mm=50, free_space_at="behind",
 )
 print(result.table())                             # a line for each design
 print(result.lens_count_advice)                   # how many lenses to take
@@ -437,7 +444,8 @@ bench.save_project("tube_lens.raycrafter")
 result = bench.find_beam_expander(4, ratio=3, wavelengths_nm=[920, 980, 1040])
 print(result.designs[0].expander_sentence())
 
-# A better second lens (number 1, as they count from 0), from Thorlabs only
+# In the tube lens now on the bench: a better second lens (number 1, as they
+# count from 0), from Thorlabs only
 found = bench.find_better_lenses(1, suppliers=["Thorlabs"])
 print(found.table())
 bench.apply_lens_swap(found, found.designs[0])
@@ -448,7 +456,8 @@ print(result.gain)                                # what searching for both toge
 print(result.table())</code></pre></div>
 
 <p>
-  Give <code>progress</code> a function to follow a search, and <code>stop</code> one that returns <code>True</code> to end it early. The rest is under
+  To follow a search, give <code>progress</code> a function of two values, <code>f(fraction, text)</code>, with the fraction from 0 to 1. To end it early,
+  give <code>stop</code> a function of none that returns <code>True</code>. If nothing fits, <code>result.designs</code> is empty. The rest is under
   <b>Finding lenses for a job</b> on the <a href="python-api.html#reference">Python page</a>.
 </p>
 

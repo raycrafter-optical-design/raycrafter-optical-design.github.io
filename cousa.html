@@ -60,7 +60,7 @@
 <main>
 <h1>Two models of one objective</h1>
 
-<p class="lead">The Cousa is a two-photon objective with 20&nbsp;mm of working distance. RayCrafter has it twice: from its real lenses, and as a black box. Compare the two, then turn its correction collar.</p>
+<p class="lead">The Cousa is a two-photon objective with 20&nbsp;mm of working distance. RayCrafter has it twice: from its real lenses, and as a black box.</p>
 
 <p>
   Contents: <a href="#two">The two models</a> &middot;
@@ -75,12 +75,11 @@
 <ul class="spaced-list">
   <li>
     <b>Cousa (published lenses).</b> The paper that describes the objective prints its design: the
-    curve, thickness and glass of every lens. RayCrafter follows the light through each one, and
-    draws them inside the housing.
+    curve, thickness and glass of every lens. RayCrafter follows the light through each one.
   </li>
   <li>
     <b>Cousa (maker&rsquo;s black box).</b> A black box is a file that tells Zemax where light comes
-    out for the light that goes in, without showing the lenses. Only Zemax can open it. So
+    out, without showing the lenses. Only Zemax can open it. So
     RayCrafter&rsquo;s is a <b>fit</b>: formulas adjusted until they send light where the maker&rsquo;s
     file does.
   </li>
@@ -88,7 +87,7 @@
 
 <figure>
   <a href="img/cousa-lenses.png" title="Open full size"><img src="img/cousa-lenses.png" alt="A scan engine with the Cousa from its published lenses. Six lenses are drawn inside its housing. The two-photon spot is 0.761 micrometres wide and 6.40 micrometres deep" width="2560" height="1680"></a>
-  <figcaption>The published lenses, behind a scan lens and a tube lens: <b>Help &gt; Examples &gt; Two-photon microscope, Cousa objective</b>.</figcaption>
+  <figcaption>The published lenses, behind a scan lens and a tube lens.</figcaption>
 </figure>
 
 <figure>
@@ -99,9 +98,9 @@
 <h2 id="compare">Side by side</h2>
 
 <p>
-  Both in the example above: 920&nbsp;nm, 0.17&nbsp;mm of cover glass, 0.35&nbsp;mm of water. The mirrors
-  scan &plusmn;7.5&deg;, which is &plusmn;1.9&deg; at the objective. Spot sizes are full widths at half
-  maximum (FWHM).
+  Both in the <a href="#use">example</a> pictured above: 920&nbsp;nm, 0.17&nbsp;mm of cover glass, 0.35&nbsp;mm of water. For the scan
+  mirrors the bench has three beams, at &minus;7.5&deg;, 0&deg; and +7.5&deg; (&plusmn;1.9&deg; at the objective). Spot sizes are full widths at half
+  maximum (FWHM). RMS is an average over the beam.
 </p>
 
 <table>
@@ -111,11 +110,11 @@
   <tr><td>Wavefront error, middle</td><td>0.016 waves RMS</td><td>0.014 waves RMS</td></tr>
   <tr><td>Wavefront error, end of the scan</td><td>0.043 waves RMS</td><td>0.043 waves RMS</td></tr>
   <tr><td>Where the light focuses, middle</td><td colspan="2">0.3&nbsp;&micro;m apart</td></tr>
-  <tr><td>Pulse dispersion (GDD) of the objective alone</td><td>4908&nbsp;fs&sup2;</td><td>4908&nbsp;fs&sup2;</td></tr>
+  <tr><td>Pulse dispersion (GDD: how much glass stretches a short pulse), objective alone</td><td>4908&nbsp;fs&sup2;</td><td>4908&nbsp;fs&sup2;</td></tr>
 </table>
 
 <p>
-  The paper gives 4910&nbsp;fs&sup2;. A wavefront error below about 0.07 waves is usually called
+  The paper gives 4910&nbsp;fs&sup2;. The status bar counts all the lenses, so it shows more. A wavefront error below about 0.07 waves is usually called
   diffraction limited: better lenses would not make the spot visibly smaller.
 </p>
 
@@ -129,8 +128,8 @@
 </p>
 
 <p>
-  The black box is stuck at 0.17&nbsp;mm. The published lenses can be turned. Here is the spot at the middle of
-  the scan with four cover glasses, always 0.35&nbsp;mm deep in the water:
+  The black box is stuck at 0.17&nbsp;mm. The published lenses can be turned. The spot at the middle of
+  the scan, always 0.35&nbsp;mm deep in the water:
 </p>
 
 <table>
@@ -154,24 +153,44 @@
 
 <figure>
   <a href="img/cousa-collar-turned.png" title="Open full size"><img src="img/cousa-collar-turned.png" alt="The same glass after Set for this bench: the spot is 0.764 micrometres wide and 6.44 micrometres deep" width="2560" height="1680"></a>
-  <figcaption>After <b>Set for this bench</b>.</figcaption>
+  <figcaption>
+    After <b>Set for this bench</b>. The collar is at the end of its travel. The middle of the scan is
+    restored; its ends reach 59&nbsp;% of the peak signal, against 87&nbsp;% with 0.17&nbsp;mm of glass.
+  </figcaption>
 </figure>
 
 <h2 id="use">How to do it</h2>
 
 <ol class="steps">
-  <li>Open <b>Help &gt; Examples &gt; Two-photon microscope, Cousa objective</b>. Or search for <b>Cousa</b> among the <a href="lenses.html">catalogue lenses</a>.</li>
-  <li>Choose <b>Wavefront</b>, then <b>Two-photon</b> in the menu of a plot.</li>
-  <li>Click the cover glass, a thin window just before the image plane, and change its thickness.</li>
+  <li>Open <b>Help &gt; Examples &gt; Two-photon microscope, Cousa objective</b>.</li>
+  <li>
+    Choose <b>Wavefront</b> above the plots. Click the title <b>PSF</b> and choose <b>Two-photon</b>. It shows the
+    <a href="light.html#fields">selected field</a>, at first the middle of the scan.
+  </li>
+  <li>
+    Zoom in on the image plane (<kbd>Ctrl</kbd> and scroll). Click the cover glass, the thin window just before it, and type
+    another thickness at <b>t =</b>.
+  </li>
   <li>
     Click the objective. Set <b>cover glass</b> at the top of the window, or press <b>Set for this
     bench</b>: it finds the best setting for the glass, the depth and the wavelength you have, and
     focuses again.
   </li>
+  <li>
+    To try the black box, right-click the objective, choose <b>Swap lens&hellip;</b>, search for
+    <b>Cousa</b>, select <b>Cousa (maker&rsquo;s black box)</b> and press <b>Replace</b>.
+  </li>
 </ol>
 
-<pre><code>bench.set_correction_collar(3, cover_glass_mm=0.5)
-bench.set_correction_collar(3, for_bench=True)</code></pre>
+<div class="code"><pre class="python"><code>from raycrafter import Bench
+
+bench = Bench(empty=True)
+bench.new_design(example="Two-photon microscope, Cousa objective")
+
+# The objective is number 3. Turn its collar to a mark, without focusing:
+bench.set_correction_collar(3, cover_glass_mm=0.5)
+# or find the best setting for this bench, and focus:
+bench.set_correction_collar(3, for_bench=True)</code></pre></div>
 
 <h2 id="limits">What to know</h2>
 
@@ -179,7 +198,7 @@ bench.set_correction_collar(3, for_bench=True)</code></pre>
   <li>The marks are for 0.35&nbsp;mm of water at 920&nbsp;nm. Deeper in the water counts almost like more glass.</li>
   <li>
     As the collar&rsquo;s gap grows, the front of the objective moves towards the sample, by 0.6&nbsp;mm at
-    most. That the back stays still is RayCrafter&rsquo;s choice: the paper gives only the gap.
+    most. The paper does not say whether the back moves too.
   </li>
   <li>Aberrations and scattering in the tissue are not counted, so a spot in a brain is larger.</li>
   <li>The published lenses can be exported to Zemax. The black box cannot.</li>

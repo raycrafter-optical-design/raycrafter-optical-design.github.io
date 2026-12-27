@@ -96,8 +96,15 @@
 
 <ol class="steps">
   <li>
-    Build it: <code>ACT508-400-A</code>, then <code>AC508-300-A</code> 100&nbsp;mm behind it. Set the beam to
-    18&nbsp;mm and 555&nbsp;nm, add fields at 1.25&deg; and 2.5&deg;, and focus.
+    <a href="first-design.html#place">Place the two lenses</a> on an empty bench: <code>ACT508-400-A</code>, then <code>AC508-300-A</code> to its right.
+  </li>
+  <li>
+    Right-click the <b>source</b> label and choose <b>Unlock gap</b>. <a href="gaps.html#gaps">Click the label</a> of the gap in front
+    of the first lens, type 100 and press <kbd>Return</kbd>. Do the same with the gap between the lenses.
+  </li>
+  <li>
+    Press <kbd>R</kbd> for the <a href="light.html#fields">light editor</a>. Set the width to 18&nbsp;mm and the wavelength to 555&nbsp;nm.
+    Press <b>+</b> and make the new angle 1.25&deg;; again, 2.5&deg;. Select the first field and press <b>Spot</b> (bottom left) to focus.
   </li>
   <li>Save it. The reports are kept beside the design file; for a design never saved they are temporary.</li>
   <li>Choose <b>Analyse &rarr; Tolerance analysis</b>.</li>
@@ -110,14 +117,14 @@
 
 <figure class="detail">
   <img src="img/tolerancing-dialog.png" alt="The tolerance dialog: Mount, the largest decentre, tilt and gap error, three rows for the input beam, Adjust after assembly, Simulated builds and Random seed" width="1042" height="1006">
-  <figcaption>The dialog as it opens. Every number means &ldquo;up to this much, either way&rdquo;.</figcaption>
+  <figcaption>The dialog as it opens. Every error means &ldquo;up to this much, either way&rdquo;.</figcaption>
 </figure>
 
 <div class="table">
 <table>
   <tr><th>In the dialog</th><th>Starts at</th><th>What it is</th></tr>
   <tr><td><b>Mount</b></td><td>Thorlabs parts</td><td>How the lenses are held. It fills in the next three.</td></tr>
-  <tr><td><b>Max decentre</b></td><td>150&nbsp;&micro;m</td><td>How far each lens may sit off the axis.</td></tr>
+  <tr><td><b>Max decentre</b></td><td>150&nbsp;&micro;m</td><td>How far each lens may sit off the axis, in x and in y.</td></tr>
   <tr><td><b>Max tilt</b></td><td>10&nbsp;arcmin</td><td>How far each lens may be tipped, in arcminutes (&#8202;&prime;&#8202;): 60 make a degree.</td></tr>
   <tr><td><b>Max gap error</b></td><td>0.1&nbsp;mm</td><td>How far each gap between lenses may be off.</td></tr>
   <tr>
@@ -147,7 +154,7 @@
 <p>
   Quality is given as the <b>Strehl ratio</b>: how bright the middle of the spot is, beside that of a perfect lens.
   1 is perfect. From 0.8 a lens is called <b>diffraction-limited</b>: you would hardly see what is left to gain. Each
-  build is scored at 13 points over the field (5 along the line for a single scanner), and its score is the <b>worst</b> of them.
+  build is scored at 13 points over the field (5 along the line for a single scanner, 1 if all light is on the axis), and its score is the <b>worst</b> of them.
 </p>
 
 <p>
@@ -385,9 +392,9 @@
 <p>
   The <a href="finding-lenses.html">searches</a> for a tube lens, a scan lens or a beam expander also rank designs by simulated builds. For a tube or
   scan lens they too may set one gap as well as the focus. They
-  go further and advise <b>what to make adjustable</b>, beside each of the best designs in <b>Edit &rarr; Find lenses</b>: they compare gaps <i>and</i> the centring of each lens on
-  300 builds, and say which is worth having, how far it must move and how finely it must be set. The tolerance
-  analysis cannot centre lenses, so where that advice is to centre one, the analysis gives lower numbers.
+  go further and advise <b>what to make adjustable</b>, beside each of the best designs in <b>Edit &rarr; Find lenses</b>: they compare gaps <i>and</i> the centring of each lens
+  on simulated builds, and say which is worth having, how far it must move and how finely it must be set. The tolerance
+  analysis simulates other builds, so its numbers differ a little. It cannot centre lenses: where that is the advice, its numbers are lower.
 </p>
 
 <h2 id="reading">Read the report</h2>
@@ -396,8 +403,8 @@
 
 <ul class="spaced-list">
   <li>
-    <b>9 builds in 10</b> is the number to plan with: what you will very likely get. The <b>typical</b> (median) build
-    is the middle one: half are better.
+    <b>9 builds in 10</b>, in the first line, is the number to plan with: what you will very likely get. The <b>Typical (median) build</b>
+    is the middle one: half are better. All are simulated.
   </li>
   <li>
     <b>Builds diffraction-limited</b> is the share that reach 0.8 over the whole field. For the scan lens it is
@@ -408,7 +415,7 @@
     what you can forget about.
   </li>
   <li>
-    <b>Which errors cost most</b> takes one error at a time. Spend your care on the first few. For the scan lens:
+    <b>Which errors cost most</b> takes one error at a time. Spend your care on the longest blue bars, which are with the gap set. For the scan lens:
     <code>AC300-100-B</code> off centre (0.13), <code>ACN254-040-A</code> off centre (0.10), then <code>ACN254-040-A</code> tilted (0.06).
   </li>
   <li>
@@ -449,8 +456,8 @@
     Allow some margin.
   </li>
   <li>
-    <b>Start from the best design.</b> Set the gaps first, for instance with <a href="gaps.html#optimise-gap">Optimise
-    gap</a>. Otherwise a gap may be picked because it improves the design, not because it makes up for errors.
+    <b>Start from the best design.</b> Set the gaps first, for instance with <a href="gaps.html#optimise-gap"><b>Focus on image plane&hellip;</b></a>
+    in a gap&rsquo;s menu. Otherwise a gap may be picked because it improves the design, not because it makes up for errors.
   </li>
 </ul>
 
@@ -467,7 +474,7 @@
 <div class="code"><pre class="python"><code>from raycrafter import Bench
 
 bench = Bench()
-bench.load_project("scan_lens.raycrafter")
+bench.load_project("scan_lens.raycrafter")        # your own design
 result = bench.tolerance_analysis()               # as the dialog, with the saved values
 advice = bench.tolerance_advice(result)
 print(advice.median_strehl, advice.nine_in_ten_strehl)
@@ -475,16 +482,20 @@ print(advice.refocus_range_90_um)                 # the focus travel
 for shim in advice.shims:
     print(shim.name, shim.largest_95_mm)          # the travel of each gap that was set
 
-# Only the focus; or a gap of your choice (1: the gap behind the second lens)
-bench.tolerance_analysis(auto_pick_gap=False)
-bench.tolerance_analysis(compensator_gaps=[1])
+bench.write_tolerance_report("report.html", result)
 
-# Several colours; one lens centred to 20 µm; one build with an error you give
-bench.tolerance_analysis(wavelengths_nm=[900, 920, 940])
+# Each of these is a new run, and changes nothing in the design.
+# Only the focus; a gap of your choice (1: behind the second lens); several colours
+result = bench.tolerance_analysis(auto_pick_gap=False, compensator_gaps=[])
+result = bench.tolerance_analysis(compensator_gaps=[1])
+result = bench.tolerance_analysis(wavelengths_nm=[900, 920, 940])
+
+# The third lens (they count from 0) centred to 20 µm: set it first, then run
 bench.set_element_tolerances(2, decentre_mm=0.02)
-bench.what_if({2: {"focal_length_percent": 1.0}})
+result = bench.tolerance_analysis()
 
-bench.write_tolerance_report("report.html", result)</code></pre></div>
+# One build, with the third lens 1% too weak
+print(bench.what_if({2: {"focal_length_percent": 1.0}}))</code></pre></div>
 
 <p>
   Everything is listed under <b>Tolerancing</b> on the <a href="python-api.html">Python page</a>. AI agents have
