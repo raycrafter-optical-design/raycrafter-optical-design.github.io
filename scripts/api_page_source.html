@@ -45,6 +45,7 @@
   <a href="analyses.html">Analysis plots</a>
   <a href="results.html">Other results</a>
   <a href="tolerancing.html">Tolerancing</a>
+  <a href="finding-lenses.html">Finding lenses</a>
   <a href="light-guide.html">Light guide (fibre end)</a>
   <a href="tissue-phantom.html">Scattering tissue phantom</a>
   <a href="files.html">Files and reports</a>
@@ -1978,6 +1979,38 @@ except ValueError as error:
     <tr>
       <td><code>write_tolerance_report(path, [result])</code></td>
       <td>HTML tolerance report</td>
+    </tr>
+    <tr>
+      <th>Finding lenses for a job</th>
+      <th></th>
+    </tr>
+    <tr>
+      <td><code>find_tube_lens(focal_length_mm, beam_diameter_mm, field_deg, wavelengths_nm, [&hellip;])</code></td>
+      <td>A tube lens of catalogue lenses (<a href="finding-lenses.html">guide</a>)</td>
+    </tr>
+    <tr>
+      <td><code>find_scan_lens(focal_length_mm, [scanner, &hellip;])</code></td>
+      <td>A scan lens</td>
+    </tr>
+    <tr>
+      <td><code>find_scan_relay([back_aperture_mm, scanner, magnification, &hellip;])</code></td>
+      <td>A scan lens and a tube lens together</td>
+    </tr>
+    <tr>
+      <td><code>find_beam_expander(beam_in_mm, [beam_out_mm, ratio, &hellip;])</code></td>
+      <td>A beam expander or reducer</td>
+    </tr>
+    <tr>
+      <td><code>find_collection_lenses(scene)</code></td>
+      <td>Lenses from a light guide to a small detector</td>
+    </tr>
+    <tr>
+      <td><code>open_found_design(design)</code></td>
+      <td>Put a design that one of these found on the bench</td>
+    </tr>
+    <tr>
+      <td><code>find_better_lenses(element, [task, gaps, &hellip;])</code>, <code>apply_lens_swap(result, design)</code></td>
+      <td>A better lens in the place of one, and put it there</td>
     </tr>
     <tr>
       <th>Named designs</th>

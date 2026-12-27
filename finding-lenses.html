@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding lenses · RayCrafter docs</title>
+<meta name="description" content="Let RayCrafter try the catalogue for you: tube lens, scan lens, beam expander, light onto a detector, or a better lens in your own design.">
+<meta property="og:title" content="Finding lenses">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Let RayCrafter try the catalogue for you: tube lens, scan lens, beam expander, light onto a detector, or a better lens in your own design.">
+<meta property="og:url" content="https://raycrafter.org/finding-lenses.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <a href="guide.html">Contents</a>
+  <details open>
+  <summary>Start here</summary>
+  <a href="first-design.html">Your first design</a>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  </details>
+  <details open>
+  <summary>Reference</summary>
+  <a href="window.html">The window</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="objective.html">Objective from a datasheet</a>
+  <a href="lenses.html">Catalogue lenses and blackboxes</a>
+  <a href="cousa.html">Two models of one objective</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="double-pass.html">Sending the light back</a>
+  <a href="polarisation.html">Polarisation and beam splitter cubes</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="tolerancing.html">Tolerancing</a>
+  <a href="finding-lenses.html" class="here">Finding lenses</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+  </details>
+</nav>
+<script src="sidenav.js"></script>
+<main>
+<h1>Finding lenses</h1>
+
+<p class="lead">Say what you need, and RayCrafter tries the lenses you can buy.</p>
+
+<p>
+  You say what you need, for instance a tube lens for your objective. RayCrafter tries tens of thousands of combinations
+  of Thorlabs and Edmund lenses, often far more, and works out how good the best would be once built. You compare about ten,
+  and open one on the bench.
+</p>
+
+<p>
+  Use it before you buy a lens for such a job, or when a design you have is not good enough. It does <b>not</b> design new
+  glass: every lens in the answer has a part number.
+</p>
+
+<p>
+  Contents: <a href="#first">A first search</a> &middot; <a href="#reading">Read the result</a> &middot;
+  <a href="#searches">The searches</a> &middot; <a href="#better">A better lens in your design</a> &middot;
+  <a href="#limits">Limits</a> &middot; <a href="#trust">How far to trust it</a> &middot;
+  <a href="#scripts">From a script</a>
+</p>
+
+<h2 id="first">A first search</h2>
+
+<p>
+  The example is a tube lens for two-photon imaging with a Nikon 16&times; objective of NA&nbsp;0.8, over a field
+  1&nbsp;mm wide.
+</p>
+
+<ol class="steps">
+  <li>
+    Choose <b>Edit &rarr; Find lenses&hellip;</b>, then <b>Tube lens</b>.
+    <figure>
+      <a href="img/finding-lenses-choose.png" title="Open full size"><img src="img/finding-lenses-choose.png" alt="The first page of the window, What would you like to build, with a drawing each for a tube lens, a scan lens, a beam expander and light onto a small detector" width="2360" height="1440"></a>
+      <figcaption>What to build.</figcaption>
+    </figure>
+  </li>
+  <li>
+    <b>Objective</b>: Nikon, 16&times;. <b>Field of view</b>: 1&nbsp;mm, the widest part of the sample that must be sharp.
+    From these RayCrafter works out the largest angle at which light leaves the objective, 2.29&deg;. If you know
+    the angle, set <b>Largest angle</b> to <i>as an angle</i> and type it.
+  </li>
+  <li>
+    <b>Back aperture diameter</b>: type 0.8 at <b>or from NA</b>, and it becomes 20&nbsp;mm. Or type the diameter itself.
+  </li>
+  <li>
+    <b>Objective to first lens</b>: leave it at <i>any distance</i>. The search then picks one. If your microscope fixes it,
+    choose <i>at least</i> or <i>exactly</i>.
+  </li>
+  <li>
+    <b>Wavelengths</b>: 920 to 1040&nbsp;nm, <i>one after another</i>, as with a laser that you tune. Choose <i>at the same
+    time</i> for several colours in one image: they must then also land in the same place.
+  </li>
+  <li><b>Lenses, at most</b>: 2. Three take longer.</li>
+  <li>
+    Press <b>Search</b>.
+    <figure>
+      <a href="img/finding-lenses-values.png" title="Open full size"><img src="img/finding-lenses-values.png" alt="The form for a tube lens filled in as in the steps, and beside it a drawing of what the values mean, the wavelengths looked at and how long it takes" width="2360" height="1440"></a>
+      <figcaption>The values. The drawing and the words beside them follow as you type.</figcaption>
+    </figure>
+  </li>
+</ol>
+
+<p>
+  This one took a minute; a busy computer needs longer. You can go on working, and even close the window: the search goes on.
+  It shows the best design so far. <b>Finish now</b> ends it with what it has.
+</p>
+
+<figure>
+  <a href="img/finding-lenses-search.png" title="Open full size"><img src="img/finding-lenses-search.png" alt="The search half way: the time left, five steps of which three are done, and a drawing of the best design so far" width="2360" height="1440"></a>
+  <figcaption>Half way. The best are being toleranced: worked out many times over with small errors in every lens.</figcaption>
+</figure>
+
+<h2 id="reading">Read the result</h2>
+
+<figure>
+  <a href="img/finding-lenses-compare.png" title="Open full size"><img src="img/finding-lenses-compare.png" alt="The result: above, the best with one lens, with two, and a tube lens bought whole; below at the left the designs in order; at the right the chosen one with its Strehl ratio at each angle" width="2360" height="1440"></a>
+  <figcaption>Above: one lens, two lenses, and a tube lens bought whole. Below: the designs, best first, and the one you clicked.</figcaption>
+</figure>
+
+<p>
+  Everything is compared by the <a href="tolerancing.html#answer">Strehl ratio</a>: 1 is perfect, and from 0.8 you would hardly
+  see what is left to gain. There are two kinds:
+</p>
+
+<ul class="spaced-list">
+  <li>
+    <b>The design</b>, with every lens in its exact place. For the best one: 0.96 in the middle of the image and
+    0.94 at the edge.
+  </li>
+  <li>
+    <b>In practice</b>: what <a href="tolerancing.html">tolerancing</a> suggests you will get, 0.94. That is the middle one of up to 60 simulated
+    builds, each scored where its image is worst. <b>The list is in this order.</b> A design can be excellent on the
+    screen and fall apart when a lens is slightly off centre.
+  </li>
+</ul>
+
+<p>So here two achromats, <code>ACT508-500-B</code> and <code>ACT508-250-B</code>, do the job.</p>
+
+<h3 id="count">How many lenses?</h3>
+
+<p>
+  The line at the top says what each further lens brings: 0.22 with one, 0.94 with two. A lens that adds less than 0.05
+  is called not worth it. The same
+  search with three lenses finds 0.95: not worth a third lens here.
+</p>
+
+<h3 id="bought">What can you buy instead?</h3>
+
+<p>
+  <b>Bought whole</b> is a lens sold for the job, where the catalogue has one for your wavelengths. Here it is Thorlabs&rsquo;
+  <code>TL200-2P2</code>, with 0.97 in practice: slightly better than the two achromats, and nothing to assemble. Compare the prices;
+  RayCrafter does not know them. Two things about this figure: how well the maker built the lens is not known, and it is taken at the same distance
+  from the objective as the other designs, which may not be what its maker had in mind.
+</p>
+
+<h3 id="angle">Across the image</h3>
+
+<p>
+  The small plot shows the Strehl ratio against angle, from the middle of the image (0&deg;) to its edge. The table
+  beside it gives the place in the image too. A design that drops at the edge may still suit you if your camera is
+  smaller than the field you typed.
+</p>
+
+<h3 id="closer">Look closer, then open it</h3>
+
+<figure>
+  <a href="img/finding-lenses-closer.png" title="Open full size"><img src="img/finding-lenses-closer.png" alt="One design closely: its drawing with the lengths marked, the parts, the figures and what to do when building it" width="2360" height="1440"></a>
+  <figcaption><b>Look closer</b>: the parts, the distances between them, and what to do when you build it.</figcaption>
+</figure>
+
+<ul class="spaced-list">
+  <li>
+    <b>When you build it</b> says what to make adjustable, how far it must move and how finely it must be set. Here it is only the focus,
+    &plusmn;1.5&nbsp;mm; a plain spacer does between the lenses.
+  </li>
+  <li>
+    <b>Objective to first lens</b>: 220&nbsp;mm was best, and anything from 120 to 220&nbsp;mm is about as good if you focus
+    again. 220&nbsp;mm is also the longest the search considered.
+  </li>
+  <li><b>What was searched</b> says how many lenses were tried, and what was left out and why.</li>
+  <li>
+    <b>Open on the bench</b> puts the design in place of what is there. <b>Undo</b> brings your old bench back. The search window keeps
+    its result, so you can open a second design and compare.
+  </li>
+</ul>
+
+<h2 id="searches">The searches</h2>
+
+<p>The times were measured on a Mac with 8 cores. A busy computer needs longer.</p>
+
+<div class="table">
+<table>
+  <tr><th>Search</th><th>You give</th><th>The best is</th><th>Takes</th></tr>
+  <tr>
+    <td><b>Tube lens</b><br>1 to 3 lenses</td>
+    <td>Objective and field (or the angle), back aperture, focal length, wavelengths</td>
+    <td>The sharpest in practice, at the worst place of a flat image</td>
+    <td>1 to 2 minutes with two lenses, about 4 with three</td>
+  </tr>
+  <tr>
+    <td><b>Scan lens</b><br>2 or 3 lenses</td>
+    <td>Scanner, width of the laser, scan angle, focal length, room for the mirror, wavelengths</td>
+    <td>The same. The light must also meet the image within 1&deg; of square, and the spot must move in step with the mirror to 3%</td>
+    <td>1 to 2 minutes with two, 3 to 4 with three</td>
+  </tr>
+  <tr>
+    <td><b>Beam expander</b><br>2 or 3 lenses</td>
+    <td>Beam width before and behind, longest length, wavelengths; whether the light may come to a focus on the way</td>
+    <td>The one whose light leaves most nearly parallel, in practice</td>
+    <td>1 to 2 minutes</td>
+  </tr>
+  <tr>
+    <td><b>Light onto a small detector</b><br>2 to 4 lenses</td>
+    <td>Width and NA of the light guide, cage cubes on the way (0 to 2), the detector</td>
+    <td>The most light on the detector</td>
+    <td>With one cube about 1 minute for two lenses, 4 for three, 5 for four. Two lenses without a cube: about 15</td>
+  </tr>
+  <tr>
+    <td><b>A better lens</b><br>in your own design</td>
+    <td>Which lens, and what the design is for</td>
+    <td>The smallest spot, or the most nearly parallel light</td>
+    <td>About 1 minute; much longer with an objective or an ideal lens on the bench</td>
+  </tr>
+  <tr>
+    <td><b>Scan lens and tube lens together</b><br><a href="#scripts">script</a> or <a href="agents.html">AI agent</a> only, for now</td>
+    <td>The objective&rsquo;s back aperture; the scanner, if it is not an 8&nbsp;kHz resonant one with a 4&nbsp;mm beam</td>
+    <td>The sharpest at the objective, in practice, with the beam still on the back aperture</td>
+    <td>20 to 35 minutes</td>
+  </tr>
+</table>
+</div>
+
+<h3 id="scan">Scan lens</h3>
+
+<p>
+  Check <b>Scanner to first lens</b>. It starts at 35&nbsp;mm, from the middle of the mirror to the glass. Give the
+  room that your scanner and the lens mount really need. With the values the form starts with (50&nbsp;mm focal length,
+  &plusmn;13&deg;), the best two lenses reach 0.73 in practice and the best three 0.85.
+  Thorlabs&rsquo; <code>SL50-2P2</code>, bought whole, has 0.78.
+</p>
+
+<h3 id="detector">Light onto a small detector</h3>
+
+<p>
+  For fluorescence that leaves a light guide and must reach a small detector through one or two cage cubes.
+  Lenses are tried before, between and behind the cubes. Choose <i>whichever is best</i> for the cube to have every kind tried;
+  with one cube that takes about six times as long.
+</p>
+
+<ul class="spaced-list">
+  <li>
+    <b>The dotted line is the most any lenses could do.</b> Light that leaves a wide guide at steep angles cannot all be squeezed
+    onto a small detector. For a 5&nbsp;mm guide of NA&nbsp;0.59 and the <code>PDA45</code> (3&nbsp;&times;&nbsp;3&nbsp;mm) it is
+    94%. With one <code>DFM1/M</code> cube, two lenses bring 54% and three 69%.
+  </li>
+  <li>
+    <b>In a mount</b> counts only light inside each lens&rsquo;s stated clear aperture. The bench counts light through the whole glass, so its
+    figure differs.
+  </li>
+  <li>
+    <b>Its housing&hellip;</b> shows the detector&rsquo;s housing in section. Change any size and it becomes a detector of your own.
+    The lenses are kept clear of it.
+  </li>
+  <li>This search does no tolerancing: every lens is taken as perfectly centred.</li>
+</ul>
+
+<h2 id="better">A better lens in your design</h2>
+
+<figure class="detail">
+  <a href="img/finding-lenses-menu.png" title="Open full size"><img src="img/finding-lenses-menu.png" alt="The menu of a lens on the bench, open at Find a better lens" width="1496" height="1026"></a>
+  <figcaption>Right-click the lens on the bench.</figcaption>
+</figure>
+
+<p>
+  <b>Find a better lens&hellip;</b> in a lens&rsquo;s menu tries the catalogue in that one place, each lens both ways round, and sets the
+  gaps beside it again. Say what the design is for: a sharp focus, an image, a wider beam or parallel light. Your other lenses stay.
+</p>
+
+<ul class="spaced-list">
+  <li>
+    <b>Your own lens is in the comparison</b>, with its gaps set again and, where that helps, turned round. That may be nearly
+    all it takes. In a 3&times; beam expander of <code>AC254-050-B</code> and <code>AC254-150-B</code>, built with the second lens the wrong way
+    round, turning it cuts the spread of the light from 50 to 11&nbsp;&micro;rad (1&nbsp;&micro;rad is 1&nbsp;&micro;m in a metre). The best other lens gives 8.
+  </li>
+  <li>
+    <b>The figures are for a perfect build.</b> Run the <a href="tolerancing.html">tolerance analysis</a> on the one you choose.
+  </li>
+  <li>If you change the bench meanwhile, the result no longer fits it, and the window says so.</li>
+</ul>
+
+<h2 id="limits">Limits you can set</h2>
+
+<p>Most are under <b>More choices</b>. The words beside each box say how strict it is.</p>
+
+<div class="table">
+<table>
+  <tr><th>Limit</th><th>How strict</th></tr>
+  <tr>
+    <td><b>Focal length</b></td>
+    <td>Exact wherever a gap between lenses can set it. Otherwise within 1%, which you can change.</td>
+  </tr>
+  <tr><td><b>Lenses, at most</b></td><td>Never more. Designs with fewer are shown too.</td></tr>
+  <tr><td><b>Longest design</b></td><td>Never longer.</td></tr>
+  <tr>
+    <td><b>Keep a space free</b>, for a cube, a dichroic or a mount</td>
+    <td>Never less, counted from glass to glass. The lens mounts take some of it, so ask for a little more.</td>
+  </tr>
+  <tr>
+    <td><b>Short laser pulses</b></td>
+    <td>
+      Never stretched more than you say. The two achromats of the example make a 100&nbsp;fs pulse 114&nbsp;fs long. Your objective stretches it too, and is not counted.
+    </td>
+  </tr>
+  <tr>
+    <td><b>Lenses from</b></td>
+    <td>Only makers you tick. <i>Rather</i> one maker is a preference: the other&rsquo;s lens appears only where it is clearly better.</td>
+  </tr>
+  <tr><td><b>Coatings</b></td><td>Only lenses coated for your wavelengths, unless you allow any. A lens with another coating loses more light.</td></tr>
+</table>
+</div>
+
+<ul class="spaced-list">
+  <li>The search for a detector has no free space, pulse or coating limit.</li>
+  <li>The lens you could buy whole is shown even if it breaks a limit.</li>
+  <li><b>If nothing fits</b>, the window says why, and which value to change.</li>
+</ul>
+
+<p>
+  <b>Ask for no more than you need.</b> Two lenses can be very good at 920 to 1040&nbsp;nm. For a 10&times; objective of NA&nbsp;0.45, a 2&nbsp;mm field and all
+  colours at once, the best two reach 0.76 in practice from 500 to 650&nbsp;nm, and only 0.55 from 450 to
+  650&nbsp;nm.
+</p>
+
+<h2 id="trust">How far to trust it</h2>
+
+<ul class="spaced-list">
+  <li>
+    <b>Two lenses: every pair is considered</b>, each lens both ways round. In the example that is 52,441 pairs. <b>Three or four: not
+    every combination is tried in full.</b> Groups of three are sorted by quick formulas at a few spacings, and only the best are
+    traced. A good one may have been missed.
+  </li>
+  <li>
+    <b>Left out</b>: for a tube lens, scan lens or beam expander, every lens that is not round with spherical surfaces, such as aspheres. In all of them, lenses whose glass or coating does
+    not suit your wavelengths, and lenses no longer sold. Of designs that are nearly the same, only one is shown.
+  </li>
+  <li>
+    <b>Stock and price are not known.</b> A lens can be sold out. Look at the maker&rsquo;s page before you settle on a design.
+  </li>
+  <li>
+    <b>&ldquo;In practice&rdquo; rests on assumptions</b>: every lens up to 0.15&nbsp;mm off centre, 0.17&deg; tilted and 0.1&nbsp;mm out of place, as in
+    Thorlabs lens tubes, and the makers&rsquo; own tolerances on the lenses. You are taken to focus each build. For a tube or
+    scan lens one gap may be set as well, and the design&rsquo;s notes then say so. If your mounts are looser, expect less. <a href="tolerancing.html#errors">Where these numbers come from</a>.
+  </li>
+  <li>
+    <b>Only what you asked for is judged.</b> The search for a tube lens works in a scanning microscope too, but it does not check
+    that the scanner is imaged onto the back of the objective.
+  </li>
+  <li>
+    <b>Small differences mean little.</b> Designs under one heading are too close to tell apart. Choose among them by length, price or what
+    you have in the drawer.
+  </li>
+</ul>
+
+<p>
+  <b>Try the best two or three on the bench.</b> Open each, keep it as a <a href="designs.html">named design</a>, and look at the plots that matter to you. Then run the
+  <a href="tolerancing.html">tolerance analysis</a> with your own mounts before you buy.
+</p>
+
+<h2 id="scripts">From a script or an AI agent</h2>
+
+<p>Each search is one method of <code>Bench</code>. It waits until the search has ended.</p>
+
+<div class="code"><pre class="python"><code>from raycrafter import Bench
+
+bench = Bench(empty=True)
+
+# The tube lens of this page, with 50 mm kept free behind the last lens
+result = bench.find_tube_lens(
+    200, beam_diameter_mm=20, field_deg=2.3, wavelengths_nm=[920, 980, 1040],
+    colours_together=False, most_lenses=2, free_space_mm=50, free_space_at="behind",
+)
+print(result.table())                             # a line for each design
+print(result.lens_count_advice)                   # how many lenses to take
+bench.open_found_design(result.designs[0])
+bench.save_project("tube_lens.raycrafter")
+
+# A 3x beam expander for a 4 mm beam
+result = bench.find_beam_expander(4, ratio=3, wavelengths_nm=[920, 980, 1040])
+print(result.designs[0].expander_sentence())
+
+# A better second lens (they count from 0) in the design on the bench, from Thorlabs only
+found = bench.find_better_lenses(1, suppliers=["Thorlabs"])
+print(found.table())
+bench.apply_lens_swap(found, found.designs[0])
+
+# A scan lens and a tube lens together, for an objective with a 20 mm back aperture
+result = bench.find_scan_relay(back_aperture_mm=20)
+print(result.gain)                                # what searching for both together wins
+print(result.table())</code></pre></div>
+
+<p>
+  Give <code>progress</code> a function to follow a search, and <code>stop</code> one that returns <code>True</code> to end it early. The rest is under
+  <b>Finding lenses for a job</b> on the <a href="python-api.html#reference">Python page</a>.
+</p>
+
+<p>
+  <a href="agents.html">AI agents</a> have the same searches: &ldquo;find me a scan lens and a tube lens together for a
+  20&nbsp;mm back aperture&rdquo;.
+</p>
+<nav class="pager">
+  <a href="tolerancing.html" rel="prev">← Tolerancing</a>
+  <a href="light-guide.html" rel="next">Light guide (fibre end) →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>

@@ -28,9 +28,15 @@ picture of the top of the report is then
 
 ``img/tolerancing-errors.png`` is the card "Which errors cost most" of ``tolerancing_scan.html``, cut
 out of the same kind of picture made 2660 high.
+
+The page on finding lenses takes two names as well. ``finding-lenses`` draws all its pictures from one
+search that was kept, ``scripts/finding_lenses_search.json.gz``: under a minute. ``finding-lenses-search``,
+made only when named, does that search again and keeps it: one to two minutes. Do that first where
+the words of the result have changed, as they are kept with it.
 """
 
 import gc
+import gzip
 import json
 import sys
 import tempfile
@@ -47,11 +53,18 @@ from raycrafter.core import user_parts
 from raycrafter.core.examples import two_photon_cousa
 from raycrafter.core.objective import AplanaticObjective
 from raycrafter.core.placement import make_lens
+from raycrafter.core.search_report import (
+    progress_from_plain,
+    progress_to_plain,
+    report_from_plain,
+    report_to_plain,
+)
 from raycrafter.core.tolerance_advice import result_and_advice
 from raycrafter.gui import analysis_modes
 from raycrafter.gui.analysis_modes import Mode
 from raycrafter.gui.docked_views import DockedView
 from raycrafter.gui.main_window import MainWindow
+from raycrafter.gui.search_actions import BETTER_LENS_ENTRY
 from raycrafter.gui.style import app_palette, force_light_colour_scheme
 from raycrafter.gui.tolerance_actions import ToleranceDialog
 from raycrafter.gui.tool_palette import Tool
@@ -903,6 +916,119 @@ def tolerancing_run_pictures(app: QApplication, output_dir: Path) -> None:
         print("wrote", name)
 
 
+FOUND_SEARCH = Path(__file__).with_name("finding_lenses_search.json.gz")
+# The page's example, where it differs from what the form starts with: a Nikon 16x of NA 0.8
+TUBE_LENS_ASKED = {
+    "objective_x": 16.0,
+    "objective_na": 0.8,
+    "field_mm": 1.0,
+    "from_nm": 920.0,
+    "to_nm": 1040.0,
+    "together": False,
+    "most_lenses": 2,
+}
+
+
+def search_window_of(app: QApplication, window: MainWindow):
+    """Edit > Find lenses: the search window, at its usual size (the off-screen display is small)."""
+    window.find_lenses_action.trigger()
+    found = window.lens_searches.search_window
+    found.resize(1180, 720)
+    app.processEvents()
+    return found
+
+
+def wait_until(app: QApplication, is_done, longest_s: float) -> None:
+    """Let the window go on until ``is_done()``; it fails after ``longest_s``."""
+    started = time.monotonic()
+    while not is_done():
+        app.processEvents()
+        time.sleep(0.05)
+        assert time.monotonic() - started < longest_s, "it took too long"
+
+
+def finding_lenses_search(app: QApplication, output_dir: Path) -> None:
+    """Do the page's tube lens search in the window, and keep what it found and how it looked while
+    the best designs were toleranced (``FOUND_SEARCH``)."""
+    window = new_window(app)
+    search_window = search_window_of(app, window)
+    search_window.choose("tube lens")
+    search_window.values_page.set_values(TUBE_LENS_ASKED)
+    started = time.monotonic()
+    search_window.start()
+    seen = []
+
+    def has_ended() -> bool:
+        running = search_window.running
+        if running is None:
+            return True
+        progress = running.progress()
+        if not seen and progress.stage < len(progress.stages) and progress.best is not None:
+            if progress.stages[progress.stage].startswith("Tolerancing") and progress.fraction > 0.5:
+                seen.append(progress_to_plain(progress))
+        return False
+
+    wait_until(app, has_ended, 1800.0)
+    kept = {
+        "seconds": round(time.monotonic() - started),
+        "progress": seen[0],
+        "report": report_to_plain(search_window.report),
+        "benches": search_window.search.benches,
+    }
+    FOUND_SEARCH.write_bytes(gzip.compress(json.dumps(kept).encode(), mtime=0))
+    print("wrote", FOUND_SEARCH.name, "after", kept["seconds"], "s")
+    window.lens_searches.stop()
+    window.hide()
+
+
+def finding_lenses_pictures(app: QApplication, output_dir: Path) -> None:
+    """The search window at each step of the page's example, with what ``finding_lenses_search`` kept,
+    and "Find a better lens" in a lens's menu."""
+    kept = json.loads(gzip.decompress(FOUND_SEARCH.read_bytes()))
+    window = new_window(app)
+    search_window = search_window_of(app, window)
+    save(search_window, output_dir, "finding-lenses-choose")
+
+    search_window.choose("tube lens")
+    search_window.values_page.set_values(TUBE_LENS_ASKED)
+    app.processEvents()
+    save(search_window, output_dir, "finding-lenses-values")
+
+    values = search_window.values_page.values()
+    search_window.running_asked = search_window.search.form.asked(values)
+    search_window.show_page(search_window.running_page)
+    search_window.running_page.show_progress(progress_from_plain(kept["progress"]))
+    app.processEvents()
+    save(search_window, output_dir, "finding-lenses-search")
+
+    search_window.search.take_designs(kept["benches"], values)
+    report = report_from_plain(kept["report"])
+    search_window.reports["tube lens"] = report
+    search_window.go_to_step(3)  # compare
+    best = report.designs[0]
+
+    def curve_is_fine() -> bool:  # the curve is worked out at more angles when first looked at
+        curve = search_window.curves.curve_of(best)
+        return curve is not None and not curve.can_be_finer
+
+    wait_until(app, curve_is_fine, 120.0)
+    app.processEvents()
+    save(search_window, output_dir, "finding-lenses-compare")
+    search_window.look_closer()
+    app.processEvents()
+    save(search_window, output_dir, "finding-lenses-closer")
+    search_window.open_design()
+    settle(app, window)
+    print("on the bench:", [element.name for element in window.model.state.elements])
+
+    menu = window.build_element_menu(0)
+    place = point_on_bench(window, window.model.state.elements[0].z, 0.0)
+    picture, area = with_menus(app, window, place, (menu, BETTER_LENS_ENTRY))
+    save_detail(picture, area.adjusted(-260, -120, 260, 20), output_dir, "finding-lenses-menu")
+    window.lens_searches.stop()
+    window.hide()
+
+
 def choose_text(box, text: str) -> None:
     """Choose the entry of a drop-down that reads ``text``, as a user does."""
     row = box.findText(text)
@@ -1663,6 +1789,8 @@ PICTURES = {
     "double-pass": double_pass_pictures,
     "tolerancing": tolerancing_pictures,
     "tolerancing-runs": tolerancing_run_pictures,
+    "finding-lenses": finding_lenses_pictures,
+    "finding-lenses-search": finding_lenses_search,
     "polarisation": polarisation_pictures,
     "light-on-detector": light_on_detector_pictures,
     "far-field": far_field_pictures,
@@ -1674,7 +1802,7 @@ PICTURES = {
     "org-page": org_page_picture,
 }
 # Made only when named: pictures for elsewhere than this site, and those that take many minutes.
-ONLY_WHEN_NAMED = {"org-page", "tolerancing-runs"}
+ONLY_WHEN_NAMED = {"org-page", "tolerancing-runs", "finding-lenses-search"}
 
 
 def main(output_dir: Path, names: list[str]) -> None:
