@@ -108,7 +108,7 @@
 </ol>
 
 <figure class="detail">
-  <img src="img/tolerancing-dialog.png" alt="The tolerance dialog: Mount, the largest decentre, tilt and gap error, three rows for the input beam, Adjust after assembly, Simulated builds and Random seed" width="1042" height="950">
+  <img src="img/tolerancing-dialog.png" alt="The tolerance dialog: Mount, the largest decentre, tilt and gap error, three rows for the input beam, Adjust after assembly, Simulated builds and Random seed" width="1042" height="1006">
   <figcaption>The dialog as it opens. Every number means &ldquo;up to this much, either way&rdquo;.</figcaption>
 </figure>
 
@@ -125,6 +125,7 @@
     <td>How well the light coming in is placed. A box is grey where it would change nothing; hover for the reason.</td>
   </tr>
   <tr><td><b>Adjust after assembly</b></td><td>Pick the best gap</td><td>What you set once it is built: <a href="#compensators">see below</a>.</td></tr>
+  <tr><td><b>Wavelength judged</b></td><td>The largest field&rsquo;s</td><td>The colour each build is scored at. A design with several colours can be judged at all of them together.</td></tr>
   <tr><td><b>Simulated builds</b></td><td>500</td><td>More is slower and steadier. 0 leaves them out and gives only an estimate.</td></tr>
   <tr><td><b>Random seed</b></td><td>1</td><td>Leave it. The same seed gives the same builds, so two runs can be compared.</td></tr>
 </table>
@@ -145,7 +146,7 @@
 <p>
   Quality is given as the <b>Strehl ratio</b>: how bright the middle of the spot is, beside that of a perfect lens.
   1 is perfect. From 0.8 a lens is called <b>diffraction-limited</b>: you would hardly see what is left to gain. Each
-  build is scored at 13 points over the field, and its score is the <b>worst</b> of them.
+  build is scored at 13 points over the field (5 along the line for a single scanner), and its score is the <b>worst</b> of them.
 </p>
 
 <p>
@@ -270,7 +271,7 @@
   <tr><th>Choice</th><th>What happens</th></tr>
   <tr>
     <td><b>Pick the best gap</b></td>
-    <td>Each gap is tried against the two focal-length errors that do most harm. The best is used if it wins
+    <td>Each gap that can be adjusted (none inside an assembly) is tried against the two focal-length errors that do most harm. The best is used if it wins
       back at least 0.01 of Strehl ratio. If none does, only the focus is set.</td>
   </tr>
   <tr><td><b>Refocus only</b></td><td>Only the focus is set.</td></tr>
@@ -284,7 +285,7 @@
   touching. Everything behind the gap moves along with it.
 </p>
 
-<p>Setting two or more gaps is possible from a script.</p>
+<p>Setting two or more gaps is possible from a script. The dialog then shows them as one entry, and keeps them.</p>
 
 <h3 id="example-gap">When a gap helps, and when it does not</h3>
 
@@ -304,7 +305,7 @@
   <tr><th>500 builds each</th><th>Typical build</th><th>9 in 10 reach</th><th>Builds of 0.8 or more</th></tr>
   <tr><td>Tube lens (design 0.92), focus only</td><td>0.91</td><td>0.90</td><td>100%</td></tr>
   <tr><td>Tube lens, focus and gap</td><td>0.91</td><td>0.90</td><td>100%</td></tr>
-  <tr><td>Scan lens (design 1.00), focus only</td><td>0.77</td><td>0.56</td><td>43%</td></tr>
+  <tr><td>Scan lens (design 1.00), focus only</td><td>0.78</td><td>0.55</td><td>44%</td></tr>
   <tr><td>Scan lens, focus and gap</td><td><b>0.85</b></td><td><b>0.61</b></td><td><b>60%</b></td></tr>
 </table>
 </div>
@@ -312,8 +313,8 @@
 <figure class="detail">
   <a href="img/tolerancing-gap-yield.png" title="Open full size"><img src="img/tolerancing-gap-yield.png" alt="Share of builds against Strehl ratio for the scan lens: the solid curve, with the gap set, lies to the right of the dashed one, with the focus alone" width="1320" height="780"></a>
   <figcaption>
-    The scan lens, from its report. Each curve says how many builds are at least that good. Dashed: focus only. Solid:
-    the same builds with the gap set too. The space between them is what the gap wins.
+    The scan lens, from its report. Each curve says how many builds are at least that good. Dashed: focus only, with
+    the gap left as it was built, with its own error. Solid: the same builds with the gap set too. The space between them is what the gap wins.
   </figcaption>
 </figure>
 
@@ -333,7 +334,7 @@
 
 <ul class="spaced-list">
   <li>
-    <b>The gap</b>: under <b>Must do</b>, the change that covers 90% and 95% of builds, and a picture of all of them.
+    <b>The gap</b>: if setting it helps, under <b>Must do</b>, the change that covers 90% and 95% of builds, and a picture of all of them.
     For the scan lens 95% need less than &plusmn;0.78&nbsp;mm. Have shims or a sliding tube for that range.
   </li>
   <li>
@@ -348,9 +349,9 @@
 
 <div class="note">
   <p>
-    <b>Two things to know about a gap you force.</b> The report puts it under <b>Must do</b> even if it wins nothing: check
-    that the solid curve is clear of the dashed one. And if it asks for &plusmn;2.00&nbsp;mm, as it does for the tube lens, the
-    gap is at the end of the range allowed, not at a best length.
+    <b>If you force a gap that wins nothing</b>, the report says so under <b>Relaxed</b>: it need not be adjustable, and a
+    plain spacer will do. It also says when the builds ran to the end of the range allowed (2&nbsp;mm either way), as they
+    do for the tube lens. That is then a limit, not a best length.
   </p>
 </div>
 
@@ -429,9 +430,9 @@
 
 <ul class="spaced-list">
   <li>
-    <b>One colour, unless you ask.</b> Each build is judged at the wavelength of the field furthest off the axis, even if
-    the design has others. For a lens used over a range of colours, give the wavelengths <a href="#scripts">from a
-    script</a>. The tube lens judged at 488, 555 and 640&nbsp;nm together has 0.87 as designed and
+    <b>One colour, unless you ask.</b> Each build is judged at the wavelength of the field furthest off the axis, unless you
+    choose the design&rsquo;s colours together under <b>Wavelength judged</b>. Colours the design does not have can be given
+    <a href="#scripts">from a script</a>. The tube lens judged at 488, 555 and 640&nbsp;nm together has 0.87 as designed and
     0.86 as typically built.
   </li>
   <li>
