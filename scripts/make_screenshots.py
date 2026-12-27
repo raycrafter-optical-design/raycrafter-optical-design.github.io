@@ -16,8 +16,22 @@ with a headless browser, for example:
     chrome --headless --window-size=1100,1000 --screenshot=img/comparison.png comparison.html
     chrome --headless --hide-scrollbars --window-size=1000,385 --virtual-time-budget=3000 \
         --screenshot=img/seidel-card.png seidel_card.html
+
+The page on tolerancing takes two names. ``tolerancing`` draws its dialog and its bench. Its reports
+come from ``tolerancing-runs``, made only when named: two analyses of 500 builds each, some 10
+minutes. That writes the plots, and in the temporary folder ``tolerancing_tube.html`` and
+``tolerancing_scan.html`` (the reports) with their numbers in ``.json`` files of the same names. The
+picture of the top of the report is then
+
+    chrome --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1180,1120 \
+        --virtual-time-budget=5000 --screenshot=img/tolerancing-report.png tolerancing_tube.html
+
+``img/tolerancing-errors.png`` is the card "Which errors cost most" of ``tolerancing_scan.html``, cut
+out of the same kind of picture made 2660 high.
 """
 
+import gc
+import json
 import sys
 import tempfile
 import time
@@ -33,6 +47,7 @@ from raycrafter.core import user_parts
 from raycrafter.core.examples import two_photon_cousa
 from raycrafter.core.objective import AplanaticObjective
 from raycrafter.core.placement import make_lens
+from raycrafter.core.tolerance_advice import result_and_advice
 from raycrafter.gui import analysis_modes
 from raycrafter.gui.analysis_modes import Mode
 from raycrafter.gui.docked_views import DockedView
@@ -40,6 +55,7 @@ from raycrafter.gui.main_window import MainWindow
 from raycrafter.gui.style import app_palette, force_light_colour_scheme
 from raycrafter.gui.tolerance_actions import ToleranceDialog
 from raycrafter.gui.tool_palette import Tool
+from raycrafter.report import tolerance_figures
 from raycrafter.report.comparison import ComparedDesign, build_comparison_html
 
 
@@ -796,6 +812,95 @@ def double_pass_pictures(app: QApplication, output_dir: Path) -> None:
     show_whole(app, dialog)
     save(dialog, output_dir, "double-pass-tolerances")
     dialog.close()
+
+
+def tube_lens_of_two_achromats() -> Bench:
+    """The example of the page on tolerancing: 200 mm, for an 18 mm beam at 555 nm and +-2.5 deg."""
+    bench = Bench(empty=True)
+    bench.set_field(0, diameter_mm=18.0, wavelength_nm=555.0)
+    bench.add_lens("ACT508-400-A", front_z_mm=100.0)
+    bench.add_lens("AC508-300-A", front_z_mm=300.0)
+    bench.set_gap(0, 100.0)
+    bench.lock_source_gap(False)
+    bench.set_source_z(bench.elements[0].front_z_mm - 100.0)  # the objective's back aperture
+    for angle_deg in (1.25, 2.5):
+        bench.add_field(angle_deg=angle_deg)
+    bench.select_field(0)
+    bench.autofocus()
+    return bench
+
+
+def scan_lens_with_a_gap_to_set() -> Bench:
+    """The page's second example: the 75 mm scan lens whose builds were checked against Zemax
+    (evaluation's ``tolerancing_scan_lens_D``): 5.5 mm beam, +-11 deg, 920 nm."""
+    lenses = [
+        ("ACN254-040-A", False, 0.27),
+        ("ACT508-400-C", False, 3.66),
+        ("AC300-100-B", True, 3.98),
+        ("AC508-150-B", True, 33.36),
+        ("LA5215", False, None),
+    ]
+    bench = Bench(empty=True)
+    for number, (part_number, flipped, _gap) in enumerate(lenses):
+        bench.add_lens(part_number, front_z_mm=100.0 + 1000.0 * number)  # the gaps are set below
+        if flipped:
+            bench.flip_lens(number)
+    for number, (_part_number, _flipped, gap_mm) in enumerate(lenses):
+        if gap_mm is not None:
+            bench.set_gap(number, gap_mm)
+    bench.lock_source_gap(False)
+    bench.set_source_z(bench.elements[0].front_z_mm - 18.0)  # the scanner
+    bench.set_field(0, diameter_mm=5.5, wavelength_nm=920.0)
+    for angle_deg in (5.5, 11.0):
+        bench.add_field(angle_deg=angle_deg)
+    bench.select_field(0)
+    bench.autofocus()
+    return bench
+
+
+def tolerancing_pictures(app: QApplication, output_dir: Path) -> None:
+    """The tube lens of the page on tolerancing, and the dialog as it opens on it."""
+    window = new_window(app)
+    window.model.state = tube_lens_of_two_achromats().state()
+    redraw_design(app, window)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save(window.side_view, output_dir, "tolerancing-bench")
+    dialog = ToleranceDialog(window, window.model)
+    dialog.show()
+    show_whole(app, dialog)
+    save(dialog, output_dir, "tolerancing-dialog")
+    dialog.close()
+    window.hide()  # not closed: closing a changed design asks whether to save it
+
+
+def tolerancing_run_pictures(app: QApplication, output_dir: Path) -> None:
+    """The reports of the page's two examples with the default tolerances, their numbers, and the
+    plots of what setting a gap wins on the scan lens."""
+    steps = 0
+
+    def free_memory(_fraction: float, _text: str) -> None:
+        nonlocal steps  # the traced optics are freed by the garbage collector alone
+        steps += 1
+        if steps % 25 == 0:
+            gc.collect()
+
+    folder = Path(tempfile.gettempdir())
+    for name, title, bench in (
+        ("tube", "Tube lens of two achromats", tube_lens_of_two_achromats()),
+        ("scan", "Scan lens, 75 mm", scan_lens_with_a_gap_to_set()),
+    ):
+        result = bench.tolerance_analysis(progress=free_memory)
+        bench.write_tolerance_report(folder / f"tolerancing_{name}.html", result, title)
+        numbers = json.dumps(result_and_advice(result))
+        (folder / f"tolerancing_{name}.json").write_text(numbers, encoding="utf-8")
+        print("wrote", folder / f"tolerancing_{name}.html")
+    for figure, name in (
+        (tolerance_figures.draw_yield(result), "tolerancing-gap-yield"),
+        (tolerance_figures.draw_shim(result, 0), "tolerancing-gap-travel"),
+    ):
+        figure.savefig(output_dir / f"{name}.png", dpi=200, facecolor="white")
+        print("wrote", name)
 
 
 def choose_text(box, text: str) -> None:
@@ -1556,6 +1661,8 @@ PICTURES = {
     "drawers": drawer_pictures,
     "scan-engine": scanner_pictures,
     "double-pass": double_pass_pictures,
+    "tolerancing": tolerancing_pictures,
+    "tolerancing-runs": tolerancing_run_pictures,
     "polarisation": polarisation_pictures,
     "light-on-detector": light_on_detector_pictures,
     "far-field": far_field_pictures,
@@ -1566,8 +1673,8 @@ PICTURES = {
     "seidel": seidel_lens_pictures,
     "org-page": org_page_picture,
 }
-# Pictures for elsewhere than this site, made only when named.
-ONLY_WHEN_NAMED = {"org-page"}
+# Made only when named: pictures for elsewhere than this site, and those that take many minutes.
+ONLY_WHEN_NAMED = {"org-page", "tolerancing-runs"}
 
 
 def main(output_dir: Path, names: list[str]) -> None:
