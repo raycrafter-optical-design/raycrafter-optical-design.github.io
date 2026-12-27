@@ -246,7 +246,7 @@
     <td><b>Scan lens and tube lens together</b><br><a href="#scripts">script</a> or <a href="agents.html">AI agent</a> only, for now</td>
     <td>The objective&rsquo;s back aperture; the scanner, if it is not an 8&nbsp;kHz resonant one with a 4&nbsp;mm beam</td>
     <td>The sharpest at the objective, in practice, with the beam still on the back aperture</td>
-    <td>20 to 35 minutes</td>
+    <td>10 to 35 minutes</td>
   </tr>
 </table>
 </div>
@@ -301,7 +301,7 @@
   <li>
     <b>Your own lens is in the comparison</b>, with its gaps set again and, where that helps, turned round. That may be nearly
     all it takes. In a 3&times; beam expander of <code>AC254-050-B</code> and <code>AC254-150-B</code>, built with the second lens the wrong way
-    round, turning it cuts the spread of the light from 50 to 11&nbsp;&micro;rad (1&nbsp;&micro;rad is 1&nbsp;&micro;m in a metre). The best other lens gives 8.
+    round, turning it cuts the spread of the light from 50 to 11&nbsp;&micro;rad (1&nbsp;&micro;rad is 1&nbsp;&micro;m in a metre). The best other lens gives 8, but loses more light.
   </li>
   <li>
     <b>The figures are for a perfect build.</b> Run the <a href="tolerancing.html">tolerance analysis</a> on the one you choose.
@@ -409,7 +409,7 @@ bench.save_project("tube_lens.raycrafter")
 result = bench.find_beam_expander(4, ratio=3, wavelengths_nm=[920, 980, 1040])
 print(result.designs[0].expander_sentence())
 
-# A better second lens (they count from 0) in the design on the bench, from Thorlabs only
+# A better second lens (number 1, as they count from 0), from Thorlabs only
 found = bench.find_better_lenses(1, suppliers=["Thorlabs"])
 print(found.table())
 bench.apply_lens_swap(found, found.designs[0])
