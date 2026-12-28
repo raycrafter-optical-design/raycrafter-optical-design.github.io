@@ -1753,12 +1753,13 @@ def black_box_pictures(app: QApplication, output_dir: Path) -> None:
     """A galvo and one black box, Thorlabs' LSM54-850 scan lens, at the distance it is made for."""
     window = new_window(app)
     bench = Bench(empty=True)
-    galvo = bench.add_scanner("GVS001", z_mm=30.0, light_to="+y")[0]
+    galvo_z = 175.0  # a long way in: a longer bench draws the lens in nearly its true shape
+    galvo = bench.add_scanner("GVS001", z_mm=galvo_z, light_to="+y")[0]
     bench.set_mirror_scan(galvo.index, max_angle_deg=7.5)
     bench.set_field_wavelengths([850.0])  # first: the box is known only from 750 to 1070 nm
     for index in range(len(bench.fields)):
         bench.set_field(index, diameter_mm=4.0)
-    bench.add_lens("Thorlabs LSM54-850", 30.0 + 17.8)  # the maker's scan distance
+    bench.add_lens("Thorlabs LSM54-850", galvo_z + 17.8)  # the maker's scan distance
     bench.autofocus()
     window.model.state = bench.state()
     redraw_design(app, window)
@@ -1768,7 +1769,7 @@ def black_box_pictures(app: QApplication, output_dir: Path) -> None:
     settle(app, window)
     save(window, output_dir, "black-box-bench")
     # The home page's card: the lens and its beams alone
-    save_detail(window.grab(), QRect(262, 104, 560, 212), output_dir, "tile-black-box")
+    save_detail(window.grab(), QRect(690, 104, 340, 212), output_dir, "tile-black-box")
     window.hide()  # not closed: closing a changed design asks whether to save it
 
 
