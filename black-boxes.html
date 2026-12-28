@@ -62,24 +62,24 @@
 <main>
 <h1>Black boxes</h1>
 
-<p class="lead">Lenses whose makers give out a locked file instead of the design, ready to use on your bench.</p>
+<p class="lead">Use Zemax black boxes in RayCrafter.</p>
 
 <figure>
   <a href="img/black-box-bench.png" title="Open full size"><img src="img/black-box-bench.png" alt="A galvo mirror sends red, green and blue beams at three angles into a Thorlabs LSM54-850 scan lens, drawn as a closed housing, which focuses each at its own height on the image plane" width="2560" height="1680"></a>
-  <figcaption>A galvo and Thorlabs&rsquo; LSM54-850 scan lens at 850&nbsp;nm. You see the housing, not the glass inside, but the light comes out where it should.</figcaption>
+  <figcaption>A galvo and a "white box" surrogate of Thorlabs&rsquo; LSM54-850 scan lens at 850&nbsp;nm. The housing is derived from the CAD model; the lens behaviour is derived from Zemax.</figcaption>
 </figure>
 
 <h2 id="how">How they work</h2>
 
 <p>
-  Some makers do not say what glass is inside their lens. Instead they give out a locked file, a
-  <b>black box</b>, that only Zemax can use. Zemax tells you where light comes out, but not what
-  happened on the way.
+  Zemax ZMX files are plain-text descriptions of optical systems, which can be loaded into RayCrafter.
+  Vendors can choose to make encrypted versions of these files (so-called black boxes) that Zemax can decrypt and load without displaying the lens prescriptions to the user.
+  These files cannot be loaded by other software due to the encryption; however, the behaviour of the black box can be studied within Zemax.
 </p>
 
 <p>
-  That is enough to copy the lens&rsquo;s behaviour. Many rays are sent into the black box in Zemax,
-  at different positions, angles and colours, and a record is kept of where each one comes out and
+  RayCrafter makes available "white boxes", which are basically mathematical functions that replicate the behaviour of a black box without breaking its encryption or revealing what is inside.
+  Many rays are sent into the black box in Zemax, at different positions, angles and colours, and a record is kept of where each one comes out and
   which way it is heading. A formula is then fitted that turns &ldquo;ray in&rdquo; into &ldquo;ray
   out&rdquo;. It is a set of polynomials in the ray&rsquo;s position and direction, fitted separately at
   each wavelength traced. It also gives the optical path length through the lens, which the wavefront,
@@ -88,7 +88,12 @@
 </p>
 
 <p>
-  This approach has been described before. Goossens and colleagues did the same with camera lenses, from Zemax
+  Building white boxes requires a Zemax licence, and RayCrafter comes with a selection.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter/issues">File an issue</a> if you want one added that is not there or you want instructions on how to make them yourself.
+</p>
+
+<p>
+  This "white box" approach has been described before. Goossens and colleagues did the same with camera lenses, from Zemax
   black boxes, in <a href="https://arxiv.org/abs/2202.08880">Ray-transfer functions for camera
   simulation of 3D scenes with hidden lens design</a> (<i>Optics Express</i>, 2022). Describing a
   lens by polynomials goes back further, for example to Hullin and colleagues&rsquo;
