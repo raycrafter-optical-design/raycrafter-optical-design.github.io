@@ -1103,7 +1103,7 @@ def black_box_pictures(app: QApplication, output_dir: Path) -> None:
     """A galvo and one black box, Thorlabs' LSM54-850 scan lens, at the distance it is made for."""
     window = new_window(app)
     bench = Bench(empty=True)
-    galvo_z = 175.0  # a long way in: a longer bench draws the lens in nearly its true shape
+    galvo_z = 120.0  # puts the lens in the middle of the bench shown
     galvo = bench.add_scanner("GVS001", z_mm=galvo_z, light_to="+y")[0]
     bench.set_mirror_scan(galvo.index, max_angle_deg=7.5)
     bench.set_field_wavelengths([850.0])  # first: the box is known only from 750 to 1070 nm
@@ -1114,13 +1114,17 @@ def black_box_pictures(app: QApplication, output_dir: Path) -> None:
     window.model.state = bench.state()
     redraw_design(app, window)
     show_plots(window, Mode.RAYS, window.spot_panel, window.ray_fan_panel, window.through_focus_panel)
-    window.side_view.fit_closely = True  # the lens fills the bench
+    # 320 mm of bench draws the lens in its true shape, as a mm is then as long along it as across
+    side_view_module = sys.modules[type(window.side_view).__module__]
+    usual_ranges = side_view_module.axis_ranges
+    side_view_module.axis_ranges = lambda *args, **kwargs: ((0.0, 320.0), usual_ranges(*args, **kwargs)[1])
     window.side_view.fit_to_design()
     settle(app, window)
     save(window, output_dir, "black-box-bench")
     # The home page's card: the lens and its beams alone
-    save_detail(window.grab(), QRect(690, 104, 340, 212), output_dir, "tile-black-box")
+    save_detail(window.grab(), QRect(486, 104, 340, 212), output_dir, "tile-black-box")
     window.hide()  # not closed: closing a changed design asks whether to save it
+    side_view_module.axis_ranges = usual_ranges
 
 
 def tile_pictures(app: QApplication, output_dir: Path) -> None:
