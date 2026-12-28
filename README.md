@@ -26,6 +26,8 @@ served with GitHub Pages at raycrafter.org. Plain HTML: no build step.
 - After adding a picture to a page, or regenerating pictures or a generated page, run
   `python3 scripts/set_image_sizes.py`: it writes each picture's width and height into its `<img>`
   tag, so pages do not jump as pictures load
+- `img/published-*.png`, the 3D pictures of the published designs, are made by
+  `scripts/make_3d_pictures.py` (instructions in its docstring)
 - `favicon.ico` is made from `theme/icon.png`
 - `lessons/` is generated from the software: run `uv run python scripts/make_lesson_pages.py
   path/to/raycrafter-docs` in the RayCrafter repository

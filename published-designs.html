@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Published designs · RayCrafter docs</title>
+<meta name="description" content="Microscope designs from papers, ready to explore in RayCrafter: the Diesel2p, TWINKLE, remote focusing and a parabolic scan engine.">
+<meta property="og:title" content="Published designs">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Microscope designs from papers, ready to explore in RayCrafter: the Diesel2p, TWINKLE, remote focusing and a parabolic scan engine.">
+<meta property="og:url" content="https://raycrafter.org/published-designs.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <a href="guide.html">Contents</a>
+  <details open>
+  <summary>Start here</summary>
+  <a href="first-design.html">Your first design</a>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  </details>
+  <details open>
+  <summary>Reference</summary>
+  <a href="window.html">The window</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="objective.html">Objective from a datasheet</a>
+  <a href="lenses.html">Catalogue lenses</a>
+  <a href="black-boxes.html">Black boxes</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="double-pass.html">Sending the light back</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
+  <a href="published-designs.html" class="here">Published designs</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+  </details>
+</nav>
+<script src="sidenav.js"></script>
+<main>
+<h1>Published designs</h1>
+
+<p>
+  The <b>Instruments</b> menu has microscope designs from papers. Each opens as a working model, with
+  its beam and scan set up. Change its main numbers in the bar at the top and the plots follow.
+  To edit the parts one by one, right-click &rarr; <b>Detach instrument</b>.
+</p>
+
+<p>
+  <i>These designs are newer than version 0.1.8. Until the next release, use the
+  <a href="install.html#dev">development version</a>.</i>
+</p>
+
+<h2 id="diesel2p">Diesel2p</h2>
+
+<p>
+  A two-photon mesoscope with a 5 &times; 5 mm field at NA 0.54, covered by two independent scan paths.
+  RayCrafter has one of the two, from the first galvo to 0.5 mm deep in the sample, with every lens as
+  published. The galvos are Thorlabs parts in place of the originals. Change how far it scans.
+</p>
+
+<figure>
+  <a href="img/carousel-diesel2p.png" title="Open full size"><img src="img/carousel-diesel2p.png" alt="The Diesel2p in 3D: a galvo, the relay, a second galvo, the scan lens, a beam splitter cube, the tube lens and the objective" loading="lazy" width="2560" height="1680"></a>
+  <figcaption>One scan path of the Diesel2p. The light enters at the top right; the sample is at the bottom left.</figcaption>
+</figure>
+
+<p>
+  Yu et al., <a href="https://doi.org/10.1038/s41467-021-26736-4">Nature Communications 12, 6639 (2021)</a>.
+  <a href="https://raycrafter.org/evaluation/designs/from_raycrafter/diesel2p/HTML_summary/index.html">Compared with Zemax</a> at nine scan positions.
+</p>
+
+<h2 id="twinkle">TWINKLE</h2>
+
+<p>
+  An open-source two-photon microscope for teaching and research, made largely of parts you can buy. A
+  resonant scanner and a galvo sweep a 920 nm laser over a field about 1 mm wide. RayCrafter has the
+  laser&rsquo;s path from the scanners to the sample. Change the scan, the beam width and the distance
+  from the scanners to the scan lens. The Nikon 16x/0.8 objective comes from a patent, so it may differ a
+  little from the real one.
+</p>
+
+<figure>
+  <a href="img/published-twinkle.png" title="Open full size"><img src="img/published-twinkle.png" alt="The TWINKLE in 3D: two scanners, the scan lens, two mirrors, the tube lens, a third mirror, the dichroic and the objective" loading="lazy" width="1781" height="1107"></a>
+  <figcaption>TWINKLE, from the scanners (left) to the objective and sample (right).</figcaption>
+</figure>
+
+<p>
+  Schottdorf et al., <a href="https://doi.org/10.1371/journal.pone.0318924">PLoS ONE 20(2), e0318924 (2025)</a>.
+  The check against Zemax is of <a href="https://raycrafter.org/evaluation/designs/from_zemax/twinkle_excitation/HTML_summary/index.html">the
+  authors&rsquo; own Zemax file</a>, which has an ideal objective.
+</p>
+
+<h2 id="remote-focusing">Remote focusing</h2>
+
+<p>
+  Rupprecht et al. focus a two-photon microscope without moving the objective or the sample: a voice
+  coil moves a small mirror far from the sample, and the focus follows. Choose
+  <b>Remote focusing&hellip;</b>, then <b>Rupprecht 2016, 2x telescope</b>. Move the mirror by 1 mm and the
+  focus moves by about 58 &micro;m; a panel shows how sharp it stays. The paper gives focal lengths, not
+  part numbers, so the lenses are catalogue ones to match, and the objective is a similar one from a
+  patent.
+</p>
+
+<figure>
+  <a href="img/published-remote-focusing.png" title="Open full size"><img src="img/published-remote-focusing.png" alt="The remote focusing microscope in 3D: a small mirror behind a lens, a telescope, a beam splitter cube, the scanners, the scan and tube lenses and the objective" loading="lazy" width="2003" height="895"></a>
+  <figcaption>The moving mirror is at the top right; the objective and sample are at the bottom left.</figcaption>
+</figure>
+
+<p>
+  Rupprecht et al., <a href="https://doi.org/10.1364/BOE.7.001656">Biomed. Opt. Express 7, 1656 (2016)</a>.
+  This system has no published comparison with Zemax yet; a
+  <a href="https://raycrafter.org/evaluation/designs/from_raycrafter/remote_focusing/HTML_summary/index.html">simpler one with a moving mirror</a> does.
+</p>
+
+<h2 id="parabolic">Parabolic scan engine</h2>
+
+<p>
+  The scanning part of a laser scanning microscope, relayed by mirrors instead of lenses. Two off-axis
+  parabolas image one scanning mirror onto the other, so the beam stays centred on both, and short
+  pulses are not stretched. The parabolas are Thorlabs parts of 101.6 mm focal length (the
+  paper&rsquo;s have 100 mm). An ideal 100 mm lens stands where your scan lens goes. Change the scan angle.
+</p>
+
+<figure>
+  <a href="img/published-parabolic.png" title="Open full size"><img src="img/published-parabolic.png" alt="The parabolic scan engine in 3D: a scanning mirror, two off-axis parabolas, a second scanning mirror and an ideal lens" loading="lazy" width="2318" height="1066"></a>
+  <figcaption>From the first scanning mirror (right), over the two parabolas, to the second mirror and the ideal lens (left).</figcaption>
+</figure>
+
+<p>
+  Holdsworth et al., <a href="https://doi.org/10.1117/12.903430">Proc. SPIE 8011, 80112D (2011)</a>.
+  The four mirrors are <a href="https://raycrafter.org/evaluation/designs/from_raycrafter/parabolic_scan_engine/HTML_summary/index.html">compared
+  with Zemax</a> at 25 scan positions.
+</p>
+<nav class="pager">
+  <a href="instruments.html" rel="prev">← Instruments</a>
+  <a href="python-api.html" rel="next">Python API →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>
