@@ -26,7 +26,7 @@ from pathlib import Path
 from PyQt6.QtCore import QEvent, QPoint, QPointF, QRect, QSettings, Qt, QTimer
 from PyQt6.QtGui import QPainter, QPixmap
 from PyQt6.QtTest import QTest
-from PyQt6.QtWidgets import QAbstractButton, QApplication, QMessageBox
+from PyQt6.QtWidgets import QAbstractButton, QApplication, QLabel, QMessageBox
 
 from raycrafter import Bench
 from raycrafter.core import user_parts
@@ -812,10 +812,14 @@ def walkthrough_pictures(app: QApplication, output_dir: Path) -> None:
     model.new_design_from_example("Galvo pair, scan and tube lens")
     model.set_aperture_diameter(4, 18.0)
     redraw_design(app, window)
-    show_plots(
-        window, Mode.FIELD, window.footprint_panel, window.curvature_panel, window.back_aperture_panel
-    )
+    footprints = window.footprint_diagram_panel
+    show_plots(window, Mode.FIELD, footprints, window.curvature_panel, window.back_aperture_panel)
     window.side_view.fit_to_design()
+    settle(app, window)
+    # The beams on the tube lens, beside those on the back aperture
+    surface = footprints.surface_box.findText("ACT508-300-A (front)")
+    footprints.surface_box.setCurrentIndex(surface)
+    footprints.surface_box.activated.emit(surface)
     settle(app, window)
     save(window, output_dir, "example-scan")
 
@@ -1164,7 +1168,51 @@ def tile_pictures(app: QApplication, output_dir: Path) -> None:
     window.hide()
 
 
+
+def optimiser_pictures(app: QApplication, output_dir: Path) -> None:
+    """The Lens optimiser: its first page, and the designs of a real search for a two-photon
+    microscope's tube lens. The search takes 4 to 11 minutes."""
+    from raycrafter.control.lens_search_jobs import LensSearchJobs, joined_searches
+    from raycrafter.core.search_forms import TUBE_LENS
+    from raycrafter.gui.search_curve import WORKING
+    from raycrafter.gui.search_pages import first_page_drawings
+    from raycrafter.gui.search_window import SearchWindow
+    from raycrafter.gui.style import style_sheet
+
+    bench = Bench(empty=True)
+    jobs = LensSearchJobs()
+    window = SearchWindow(joined_searches(jobs, bench.state), first_page_drawings())
+    window.setStyleSheet(style_sheet())
+    window.resize(1180, 800)
+    window.show()
+    QTest.qWait(500)
+    save(window, output_dir, "optimiser-choose")
+    try:
+        window.choose(TUBE_LENS)
+        window.values_page.set_values({"from_nm": 920.0, "to_nm": 1040.0})
+        window.start()
+        deadline = time.monotonic() + 1500
+        while window.page is not window.compare_page and time.monotonic() < deadline:
+            QTest.qWait(500)
+        if window.page is not window.compare_page:
+            raise RuntimeError("the search did not end")
+        # The finer curve of the chosen design is worked out once the search has ended
+        while any(label.text() == WORKING and label.isVisible() for label in window.findChildren(QLabel)):
+            if time.monotonic() > deadline:
+                raise RuntimeError("the curve was not worked out")
+            QTest.qWait(500)
+        save(window, output_dir, "optimiser-compare")
+        # The home page's card: the chosen design and its curve
+        pane = area_of(window, window.compare_page.pane, margin=0)
+        save_detail(window.grab(), QRect(pane.x(), pane.y(), pane.width(), pane.width() * 10 // 16), output_dir, "tile-optimiser")
+    finally:
+        window.cancel()
+        jobs.close()
+        window.hide()
+
+
 PICTURES = {
+    "optimiser": optimiser_pictures,
     "black-boxes": black_box_pictures,
     "tiles": tile_pictures,
     "carousel": carousel_pictures,
@@ -1198,8 +1246,8 @@ PICTURES = {
     "seidel": seidel_lens_pictures,
     "org-page": org_page_picture,
 }
-# Pictures for elsewhere than this site, made only when named.
-ONLY_WHEN_NAMED = {"org-page"}
+# Made only when named: pictures for elsewhere than this site, and slow ones.
+ONLY_WHEN_NAMED = {"org-page", "optimiser"}  # the optimiser: a search of minutes
 
 
 def main(output_dir: Path, names: list[str]) -> None:

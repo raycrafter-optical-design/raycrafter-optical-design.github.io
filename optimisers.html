@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimisers · RayCrafter docs</title>
+<meta name="description" content="Optimisers in RayCrafter: search the Thorlabs and Edmund Optics catalogues for a tube lens, scan lens, beam expander and more.">
+<meta property="og:title" content="Optimisers">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Optimisers in RayCrafter: search the Thorlabs and Edmund Optics catalogues for a tube lens, scan lens, beam expander and more.">
+<meta property="og:url" content="https://raycrafter.org/optimisers.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <a href="guide.html">Contents</a>
+  <details open>
+  <summary>Start here</summary>
+  <a href="first-design.html">Your first design</a>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  </details>
+  <details open>
+  <summary>Reference</summary>
+  <a href="window.html">The window</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="objective.html">Objective from a datasheet</a>
+  <a href="lenses.html">Catalogue lenses</a>
+  <a href="black-boxes.html">Black boxes</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="double-pass.html">Sending the light back</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="optimisers.html" class="here">Optimisers</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
+  <a href="published-designs.html">Published designs</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+  </details>
+</nav>
+<script src="sidenav.js"></script>
+<main>
+<h1>Optimisers</h1>
+
+<p>
+  RayCrafter can choose lenses for you. The <b>Lens optimiser</b> searches the Thorlabs and Edmund
+  Optics catalogues for combinations that do a job well, and you can keep working while it runs.
+</p>
+
+<p>
+  <i>The Lens optimiser is newer than version 0.1.8. Until the next release, use the
+  <a href="install.html#dev">development version</a>.</i>
+</p>
+
+<h2 id="build">Choose what to build</h2>
+
+<p>Open <b>Analyse &rarr; Lens optimiser&hellip;</b> and pick one:</p>
+
+<figure>
+  <a href="img/optimiser-choose.png" title="Open full size"><img src="img/optimiser-choose.png" alt="The first page of the Lens optimiser: tube lens, scan lens, beam expander, scan and tube lens together, relay one scan mirror onto the next, and light onto a small detector" loading="lazy" width="2360" height="1600"></a>
+  <figcaption>What the Lens optimiser can build.</figcaption>
+</figure>
+
+<h2 id="search">Set the values and search</h2>
+
+<ol>
+  <li>
+    Fill in the form: focal length, beam, angles, wavelengths and the most lenses to use. A drawing
+    shows what the values mean.
+  </li>
+  <li>
+    Under <b>More choices</b>, set limits if you need them, such as the maker, the length, space to
+    keep free or how much a short pulse may be stretched.
+  </li>
+  <li>
+    Click <b>Search</b>. Most searches take a few minutes; a scan and tube lens together takes 20 to
+    40. <b>Finish now</b> stops early with the best designs so far.
+  </li>
+</ol>
+
+<h2 id="compare">Compare the designs</h2>
+
+<figure>
+  <a href="img/optimiser-compare.png" title="Open full size"><img src="img/optimiser-compare.png" alt="The designs found for a tube lens, listed by how sharp they are in practice, with the chosen design drawn beside its Strehl ratio across the image" loading="lazy" width="2360" height="1600"></a>
+  <figcaption>Designs found for a two-photon microscope&rsquo;s 200 mm tube lens, for 920 to 1040 nm.</figcaption>
+</figure>
+
+<ul>
+  <li>
+    Imaging designs are ranked by the <b>Strehl ratio</b> (1 is perfect) to expect <b>in practice</b>,
+    with every lens a little out of place, as in a real build. For a detector, it is the light collected.
+  </li>
+  <li>The strip along the top shows whether another lens is worth it, and what you could buy whole.</li>
+  <li><b>Look closer</b> lists the parts and spacings, and what to make adjustable.</li>
+  <li>Tick two to four designs and click <b>Compare</b> to see them side by side in your browser.</li>
+  <li><b>Open on the bench</b> replaces your design with the chosen one. <b>Undo</b> brings yours back.</li>
+</ul>
+
+<h2 id="better-lens">Find a better lens</h2>
+
+<p>
+  To improve a design you already have, right-click a lens &rarr; <b>Find a better lens&hellip;</b>
+  RayCrafter tries catalogue lenses in its place, sets the gaps beside it for each, and lists the best
+  next to your own.
+</p>
+
+<h2 id="gap">Find a gap</h2>
+
+<p>
+  To set only the distance between two lenses, <a href="gaps.html#optimise-gap">let RayCrafter find the
+  gap</a> that collimates or focuses the light.
+</p>
+<nav class="pager">
+  <a href="gaps.html" rel="prev">← Gaps and assemblies</a>
+  <a href="light.html" rel="next">Light, apertures and detector →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>
