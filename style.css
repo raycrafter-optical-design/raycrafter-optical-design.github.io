@@ -254,7 +254,9 @@ main.home { max-width: 1160px; margin: 0 auto; padding: 0 16px; background: none
 
 /* The carousel (carousel.js): one picture at a time, moving on by itself until the reader moves it.
    The first is a clip of a lens being moved. */
-.carousel { max-width: 960px; margin: 28px auto 0; }
+/* As wide as lets a picture and its caption be seen together: the picture is the window's height less
+   75px, but 550px to 650px high (its shape is 1138 by 770). A narrow screen makes it smaller still. */
+.carousel { max-width: clamp(813px, calc((100vh - 75px) * 1138 / 770), 960px); margin: 28px auto 0; }
 .carousel .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   border-radius: 10px; }
 .carousel .slides::-webkit-scrollbar { display: none; }
