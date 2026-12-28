@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black boxes · RayCrafter docs</title>
+<meta name="description" content="Black-box lenses in RayCrafter: what they are, how RayCrafter traces a lens whose maker gives out a locked file instead of its design, and how the results compare with Zemax.">
+<meta property="og:title" content="Black boxes">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Black-box lenses in RayCrafter: what they are, how RayCrafter traces a lens whose maker gives out a locked file instead of its design, and how the results compare with Zemax.">
+<meta property="og:url" content="https://raycrafter.org/black-boxes.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <a href="guide.html">Contents</a>
+  <details open>
+  <summary>Start here</summary>
+  <a href="first-design.html">Your first design</a>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  </details>
+  <details open>
+  <summary>Reference</summary>
+  <a href="window.html">The window</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="objective.html">Objective from a datasheet</a>
+  <a href="lenses.html">Catalogue lenses</a>
+  <a href="black-boxes.html" class="here">Black boxes</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="double-pass.html">Sending the light back</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+  </details>
+</nav>
+<script src="sidenav.js"></script>
+<main>
+<h1>Black boxes</h1>
+
+<p class="lead">Lenses whose makers give out a locked file instead of the design, ready to use on your bench.</p>
+
+<figure>
+  <a href="img/black-box-bench.png" title="Open full size"><img src="img/black-box-bench.png" alt="A galvo mirror sends red, green and blue beams at three angles into a Thorlabs LSM54-850 scan lens, drawn as a closed housing, which focuses each at its own height on the image plane" width="2560" height="1680"></a>
+  <figcaption>A galvo and Thorlabs&rsquo; LSM54-850 scan lens at 850&nbsp;nm. You see the housing, not the glass inside, but the light comes out where it should.</figcaption>
+</figure>
+
+<h2 id="how">How they work</h2>
+
+<p>
+  Some makers do not say what glass is inside their lens. Instead they give out a locked file, a
+  <b>black box</b>, that only Zemax can use. Zemax tells you where light comes out, but not what
+  happened on the way.
+</p>
+
+<p>
+  That is enough to copy the lens&rsquo;s behaviour. We send many rays into the black box in Zemax,
+  at different positions, angles and colours, and note where each one comes out and which way it is
+  heading. We then fit a formula that turns &ldquo;ray in&rdquo; into &ldquo;ray out&rdquo;.
+  RayCrafter uses that formula in place of the glass, so you do not need Zemax or the maker&rsquo;s file.
+</p>
+
+<h2 id="use">Use one</h2>
+
+<ol class="steps">
+  <li>Set your beam to a wavelength the lens covers (see the table).</li>
+  <li>Choose <b>Lens</b> and type its part number, such as <code>LSM54</code>. Black boxes are listed under the vendor <b>Whitebox</b>.</li>
+  <li>Click on the axis. Then move it, flip it and focus it like any other lens.</li>
+</ol>
+
+<h2 id="lenses">The lenses, and how well they match Zemax</h2>
+
+<p>
+  Each one is compared with the maker&rsquo;s own black box in Zemax: spot sizes, focus, wavefront,
+  MTF and more.
+</p>
+
+<table>
+  <thead><tr><th>Lens</th><th>Type</th><th>Focal length</th><th>Wavelengths</th><th>Against Zemax</th></tr></thead>
+  <tbody>
+    <tr><td>Thorlabs LSM04-BB</td><td>Scan lens</td><td>53.7&nbsp;mm</td><td>750 to 1380&nbsp;nm</td><td><a href="https://raycrafter.org/evaluation/designs/blackbox/LSM04-BB/HTML_summary/index.html">Results</a></td></tr>
+    <tr><td>Thorlabs LSM54-850</td><td>Scan lens</td><td>53.9&nbsp;mm</td><td>750 to 1070&nbsp;nm</td><td><a href="https://raycrafter.org/evaluation/designs/blackbox/LSM54-850/HTML_summary/index.html">Results</a></td></tr>
+    <tr><td>Thorlabs SL50-2P2</td><td>Scan lens</td><td>50&nbsp;mm</td><td>680 to 1600&nbsp;nm</td><td><a href="https://raycrafter.org/evaluation/designs/blackbox/SL50-2P2/HTML_summary/index.html">Results</a></td></tr>
+    <tr><td>Thorlabs FTH100-1064</td><td>Scan lens (F-theta)</td><td>100&nbsp;mm</td><td>1062 to 1066&nbsp;nm</td><td><a href="https://raycrafter.org/evaluation/designs/blackbox/FTH100-1064/HTML_summary/index.html">Results</a></td></tr>
+    <tr><td>Thorlabs TL200-2P2</td><td>Tube lens</td><td>200&nbsp;mm</td><td>680 to 1600&nbsp;nm</td><td><a href="https://raycrafter.org/evaluation/designs/blackbox/TL200-2P2/HTML_summary/index.html">Results</a></td></tr>
+    <tr><td>Pacific Optica Cousa</td><td>Microscope objective</td><td>20&nbsp;mm</td><td>405 to 1300&nbsp;nm</td><td><a href="https://raycrafter.org/evaluation/designs/blackbox/Cousa/HTML_summary/index.html">Results</a></td></tr>
+  </tbody>
+</table>
+
+<p>They are also checked as parts of whole microscopes:</p>
+
+<ul>
+  <li><a href="https://raycrafter.org/evaluation/designs/from_raycrafter/scan_system_SL50_TL200_Cousa/HTML_summary/index.html">Three black boxes in a row</a>: a galvo pair, the SL50-2P2, the TL200-2P2 and the Cousa.</li>
+  <li><a href="https://raycrafter.org/evaluation/designs/from_raycrafter/cousa_with_achromat_scan_engine/HTML_summary/index.html">The Cousa behind a scan engine</a> made of achromats.</li>
+  <li><a href="https://raycrafter.org/evaluation/designs/blackbox/LSM54-850-in-system/HTML_summary/index.html">The LSM54-850 in a scan microscope</a>, with a tube lens and a focusing lens.</li>
+</ul>
+
+<p><a href="https://raycrafter.org/evaluation/designs/blackbox/index.html">All the black box results</a></p>
+
+<h2 id="limits">What they cannot do</h2>
+
+<ul>
+  <li>The formula holds only for the beams it was made from. If your beam is too wide or too steep, the status line says so.</li>
+  <li>They need air on both sides.</li>
+  <li>They cannot be exported to Zemax or STEP.</li>
+</ul>
+<nav class="pager">
+  <a href="lenses.html" rel="prev">← Catalogue lenses</a>
+  <a href="mirrors-scanners.html" rel="next">Mirrors, scanners and other parts →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+<script>
+if (['paraxial', 'custom', 'objective'].includes(location.hash.slice(1)))
+  location.replace('ideal-lenses.html' + location.hash);
+</script>
+</body>
+</html>

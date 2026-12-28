@@ -1099,6 +1099,29 @@ def carousel_pictures(app: QApplication, output_dir: Path) -> None:
     window.hide()  # not closed: closing a changed design asks whether to save it
 
 
+def black_box_pictures(app: QApplication, output_dir: Path) -> None:
+    """A galvo and one black box, Thorlabs' LSM54-850 scan lens, at the distance it is made for."""
+    window = new_window(app)
+    bench = Bench(empty=True)
+    galvo = bench.add_scanner("GVS001", z_mm=30.0, light_to="+y")[0]
+    bench.set_mirror_scan(galvo.index, max_angle_deg=7.5)
+    bench.set_field_wavelengths([850.0])  # first: the box is known only from 750 to 1070 nm
+    for index in range(len(bench.fields)):
+        bench.set_field(index, diameter_mm=4.0)
+    bench.add_lens("Thorlabs LSM54-850", 30.0 + 17.8)  # the maker's scan distance
+    bench.autofocus()
+    window.model.state = bench.state()
+    redraw_design(app, window)
+    show_plots(window, Mode.RAYS, window.spot_panel, window.ray_fan_panel, window.through_focus_panel)
+    window.side_view.fit_closely = True  # the lens fills the bench
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save(window, output_dir, "black-box-bench")
+    # The home page's card: the lens and its beams alone
+    save_detail(window.grab(), QRect(262, 104, 560, 212), output_dir, "tile-black-box")
+    window.hide()  # not closed: closing a changed design asks whether to save it
+
+
 def tile_pictures(app: QApplication, output_dir: Path) -> None:
     """Close-ups for the home page's tiles, which are too small for a whole window: two plots
     (the wavefront map and the PSF of a singlet), and a galvo scanning three beams through a
@@ -1137,6 +1160,7 @@ def tile_pictures(app: QApplication, output_dir: Path) -> None:
 
 
 PICTURES = {
+    "black-boxes": black_box_pictures,
     "tiles": tile_pictures,
     "carousel": carousel_pictures,
     "main-window": main_window_pictures,
