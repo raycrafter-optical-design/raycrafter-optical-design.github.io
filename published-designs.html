@@ -60,22 +60,18 @@
 <h1>Published designs</h1>
 
 <p>
-  The <b>Instruments</b> menu has microscope designs from papers. Each opens as a working model, with
-  its beam and scan set up. Change its main numbers in the bar at the top and the plots follow.
-  To edit the parts one by one, right-click &rarr; <b>Detach instrument</b>.
+  The <b>Instruments</b> menu has interactive microscope designs from papers.
+  Each opens as a working model.
+  You can even dismantle it to edit the parts: right-click &rarr; <b>Detach instrument</b>.
 </p>
 
-<p>
-  <i>These designs are newer than version 0.1.8. Until the next release, use the
-  <a href="install.html#dev">development version</a>.</i>
-</p>
 
 <h2 id="diesel2p">Diesel2p</h2>
 
 <p>
   A two-photon mesoscope with a 5 &times; 5 mm field at NA 0.54, covered by two independent scan paths.
-  RayCrafter has one of the two, from the first galvo to 0.5 mm deep in the sample, with every lens as
-  published. The galvos are Thorlabs parts in place of the originals. Change how far it scans.
+  RayCrafter has one of the two, from the first galvo to 0.5 mm deep in the sample.
+  The model has Thorlabs galvos in place of the originals.
 </p>
 
 <figure>
@@ -91,10 +87,10 @@
 <h2 id="twinkle">TWINKLE</h2>
 
 <p>
-  An open-source two-photon microscope for teaching and research, made largely of parts you can buy. A
-  resonant scanner and a galvo sweep a 920 nm laser over a field about 1 mm wide. RayCrafter has the
+  TWINKLE is an open-source two-photon microscope for teaching and research, made largely of off-the-shelf parts. A
+  resonant scanner and a galvo sweep a 920 nm beam over a field about 1 mm wide. RayCrafter models the
   laser&rsquo;s path from the scanners to the sample. Change the scan, the beam width and the distance
-  from the scanners to the scan lens. The Nikon 16x/0.8 objective comes from a patent, so it may differ a
+  from the scanners to the scan lens. The model includes an approximation of the Nikon 16x/0.8 objective, which may differ a
   little from the real one.
 </p>
 
@@ -112,12 +108,11 @@
 <h2 id="remote-focusing">Remote focusing</h2>
 
 <p>
-  Rupprecht et al. focus a two-photon microscope without moving the objective or the sample: a voice
-  coil moves a small mirror far from the sample, and the focus follows. Choose
+  Rupprecht et al. showed how to focus a two-photon microscope without moving the objective or the sample: a voice
+  coil moves a small remote mirror to shift the imaging plane. Choose
   <b>Remote focusing&hellip;</b>, then <b>Rupprecht 2016, 2x telescope</b>. Move the mirror by 1 mm and the
-  focus moves by about 58 &micro;m; a panel shows how sharp it stays. The paper gives focal lengths, not
-  part numbers, so the lenses are catalogue ones to match, and the objective is a similar one from a
-  patent.
+  focus moves by about 58 &micro;m; a panel shows how sharp it stays.
+  The model uses equivalent catalogue lenses and a similar objective.
 </p>
 
 <figure>
@@ -134,10 +129,10 @@
 <h2 id="parabolic">Parabolic scan engine</h2>
 
 <p>
-  The scanning part of a laser scanning microscope, relayed by mirrors instead of lenses. Two off-axis
-  parabolas image one scanning mirror onto the other, so the beam stays centred on both, and short
-  pulses are not stretched. The parabolas are Thorlabs parts of 101.6 mm focal length (the
-  paper&rsquo;s have 100 mm). An ideal 100 mm lens stands where your scan lens goes. Change the scan angle.
+  This is a scan engine composed of two scanners optically coupled by a pair of off-axis parabolic mirrors.
+  The system is compact and, because it uses mirrors, the relay adds no chromatic aberration or pulse
+  broadening. The parabolas are Thorlabs parts of 101.6 mm focal length (the
+  paper&rsquo;s have 100 mm). An ideal 100 mm lens stands where your scan lens goes.
 </p>
 
 <figure>
