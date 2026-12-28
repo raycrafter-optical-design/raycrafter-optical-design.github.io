@@ -1162,6 +1162,37 @@ def polarisation_pictures(app: QApplication, output_dir: Path) -> None:
     save_status(window, output_dir, "polarisation-range", width=495, right=True)
 
 
+def remote_focusing_pictures(app: QApplication, output_dir: Path) -> None:
+    """The page on remote focusing: the example with Lock focus on, and the focus behind the
+    second lens before and after the gap in front of the mirror is typed."""
+    window = new_window(app)
+    window.files.new_from_example("Remote focusing")
+    settle(app, window)
+    side_view = window.side_view
+    window.lock_focus_button.setChecked(True)
+    settle(app, window)
+    save(window, output_dir, "remote-focusing")
+
+    def picture_focus(name: str) -> None:
+        """The focus behind the last lens's window, enlarged. The window stands at the same place in
+        each picture: z runs along the light, so in the drawing it moves as the mirror does."""
+        window_z = window.model.state.elements[-1].z
+        side_view.zoom._show((window_z - 1.0, window_z + 2.6), (-1.0, 1.0))
+        settle(app, window)
+        save(side_view, output_dir, name)
+
+    def type_gap(gap_mm: float) -> None:
+        mirror = next(i for i, e in enumerate(window.model.state.elements) if hasattr(e, "incidence_deg"))
+        side_view.set_gap(mirror - 1, gap_mm)
+        settle(app, window)
+
+    picture_focus("remote-focusing-before")
+    type_gap(0.60)
+    state = window.model.state
+    assert round(state.image_z - state.elements[-1].back_z, 2) == 0.89
+    picture_focus("remote-focusing-after")
+
+
 def press(app: QApplication, window: MainWindow, widget, *keys) -> None:
     """Keys pressed one after another in a widget: texts are typed, the rest are keys of Qt."""
     for key in keys:
@@ -1792,6 +1823,7 @@ PICTURES = {
     "finding-lenses": finding_lenses_pictures,
     "finding-lenses-search": finding_lenses_search,
     "polarisation": polarisation_pictures,
+    "remote-focusing": remote_focusing_pictures,
     "light-on-detector": light_on_detector_pictures,
     "far-field": far_field_pictures,
     "two-photon": two_photon_pictures,

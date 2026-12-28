@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote focusing · RayCrafter docs</title>
+<meta name="description" content="Remote focusing in RayCrafter: move the focus of an objective by moving a small mirror far from the sample.">
+<meta property="og:title" content="Remote focusing">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Remote focusing in RayCrafter: move the focus of an objective by moving a small mirror far from the sample.">
+<meta property="og:url" content="https://raycrafter.org/remote-focusing.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <a href="guide.html">Contents</a>
+  <details open>
+  <summary>Start here</summary>
+  <a href="first-design.html">Your first design</a>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  </details>
+  <details open>
+  <summary>Reference</summary>
+  <a href="window.html">The window</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="objective.html">Objective from a datasheet</a>
+  <a href="lenses.html">Catalogue lenses and blackboxes</a>
+  <a href="cousa.html">Two models of one objective</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="double-pass.html">Sending the light back</a>
+  <a href="polarisation.html">Polarisation and beam splitter cubes</a>
+  <a href="remote-focusing.html" class="here">Remote focusing</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="tolerancing.html">Tolerancing</a>
+  <a href="finding-lenses.html">Finding lenses</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+  </details>
+</nav>
+<script src="sidenav.js"></script>
+<main>
+<h1>Remote focusing</h1>
+
+<p class="lead">For moving the focus in the sample quickly, without moving the objective or the sample.</p>
+
+<p>
+  A small mirror sits at the focus of a second lens, the <b>remote lens</b>, far from the sample. Move the
+  mirror, and the focus in the sample moves. A mirror is light, so it can move much faster than an
+  objective. The method is from
+  <a href="https://doi.org/10.1364/OL.32.002007">Botcherby et al. (2007)</a>.
+</p>
+
+<figure>
+  <a href="img/remote-focusing.png" title="Open full size"><img src="img/remote-focusing.png" alt="The example: a cube, a wave plate, an asphere and a mirror on the left, the way back on a shaded background, then two relay lenses and a second asphere that focuses the light on the image plane" width="2560" height="1680"></a>
+  <figcaption>The example, with <b>Lock focus</b> on. The light goes through the cube to the mirror near z = 64&nbsp;mm, comes back, leaves by the side of the cube and goes on to the second lens.</figcaption>
+</figure>
+
+<h2 id="idea">The idea</h2>
+
+<p>
+  An objective is made to focus at one depth. Focus it at another, by sending in light that is not parallel,
+  and the spot blurs: this is spherical aberration. The remote lens makes the same error the other way round
+  when the mirror is off its focus, so the two cancel.
+</p>
+
+<p>They cancel best when the lenses match:</p>
+
+<p><b>M &times; f of the remote lens = n &times; f of the objective</b></p>
+
+<p>
+  M is how much the two relay lenses magnify the beam on its way to the objective, and n is the index of what
+  the objective looks into: 1 for air, 1.33 for water. If they match, the focus moves by 2/n times what the
+  mirror moves.
+</p>
+
+<p>
+  A <a href="polarisation.html">polarising cube and a quarter-wave plate</a> part the light that comes back
+  from the light going in.
+</p>
+
+<h2 id="try">Try it</h2>
+
+<ol class="steps">
+  <li>
+    Choose <b>Help &rarr; Examples: double pass &rarr; Remote focusing</b>. Both lenses are the same asphere,
+    <code>354240-B</code> (f = 8&nbsp;mm), and the relay is 1:1, so they match.
+  </li>
+  <li>
+    Click the padlock at the left of the footer bar, <b>Lock focus</b>. The image plane now stays on the focus.
+  </li>
+  <li>
+    Click the gap label in front of the mirror, the left one of the two that say 0.70&nbsp;mm, type
+    <code>0.6</code> and press <kbd>Enter</kbd>. The gap behind the mirror follows.
+  </li>
+  <li>
+    Read the last gap, from the second lens to the image plane. It went from 0.70 to 0.89&nbsp;mm: the mirror
+    moved 0.1&nbsp;mm, and the focus nearly 0.2&nbsp;mm. The Strehl ratio, above the PSF, is still 0.97.
+  </li>
+  <li>
+    Try <code>0.8</code>: the last gap is 0.49&nbsp;mm, on the other side. At <code>0.5</code> the lenses no
+    longer cancel well, and the Strehl ratio falls to about 0.4.
+  </li>
+</ol>
+
+<div class="pair">
+<figure class="detail">
+  <img src="img/remote-focusing-before.png" alt="The light focuses 0.70 mm behind the window of the second lens" width="2444" height="560">
+  <figcaption>The focus behind the second lens&rsquo;s window, with the mirror gap at 0.70&nbsp;mm.</figcaption>
+</figure>
+<figure class="detail">
+  <img src="img/remote-focusing-after.png" alt="The light focuses 0.89 mm behind the window of the second lens" width="2444" height="560">
+  <figcaption>The same with the mirror gap at 0.60&nbsp;mm.</figcaption>
+</figure>
+</div>
+
+<p>
+  The side view measures z along the light. When the mirror gap gets shorter, everything behind the mirror
+  moves to the left in the drawing. On a real bench the second lens stands still; go by the last gap, not by z.
+</p>
+
+<h2 id="objective">With an objective in water</h2>
+
+<p>
+  <b>Help &rarr; Examples: double pass &rarr; Remote focusing, Olympus 40x</b> has an Olympus 40&times;, NA 0.8, as
+  the second lens. The picture compares remote lenses for it. Above a Strehl ratio of 0.8 the spot is close to
+  the best that light allows.
+</p>
+
+<figure>
+  <a href="img/remote-focusing-lenses.png" title="Open full size"><img src="img/remote-focusing-lenses.png" alt="Strehl ratio against focus shift from -200 to 200 micrometres for nine ways of focusing the Olympus 40x. A second Olympus stays above 0.88 throughout; the asphere 354240-B is above 0.8 from about -145 to 115 micrometres; the tunable lens only from about -43 to 27" width="1640" height="840"></a>
+  <figcaption>On the axis, at 920&nbsp;nm. The ratio after each name is that of the relay.</figcaption>
+</figure>
+
+<ul class="spaced-list">
+  <li>
+    <b>A second Olympus</b>, with its mirror in water, is best: above 0.8 over 0.56&nbsp;mm.
+  </li>
+  <li>
+    <b>The asphere 354240-B</b> is the best single lens around the objective&rsquo;s own focus: 0.26&nbsp;mm. It is the one
+    in the example.
+  </li>
+  <li>
+    <b>No remote lens</b>, but a lens of variable power (a tunable lens) where the beam is parallel: 0.07&nbsp;mm.
+  </li>
+  <li>
+    <b>The other aspheres</b> blur the light themselves at this NA, and the light meets them twice. Some match the
+    rule better than 354240-B and are still worse at zero shift. Check a lens on its own at your wavelength first.
+  </li>
+  <li>
+    <b>The achromat</b> is far from matching, so it is hardly better than the tunable lens, and the <b>Plossl pair</b>
+    cannot take a beam this wide.
+  </li>
+</ul>
+
+<h2 id="limits">Know before you build</h2>
+
+<ul class="spaced-list">
+  <li>
+    <b>Scan after the remote lens, not before it.</b> A single asphere is sharp only on its axis. With
+    354240-B, light tilted to reach 0.1&nbsp;mm to the side in the sample gives a Strehl ratio of about 0.3.
+    Put the scanning mirrors between the cube and the objective.
+  </li>
+  <li>
+    <b>Some light is lost near the Olympus.</b> As the focus moves towards the objective, the beam gets wider at
+    its back aperture. The example loses 8% at 0.045&nbsp;mm and 21% at 0.13&nbsp;mm. The picture leaves this out: it was made
+    with the opening widened.
+  </li>
+  <li>
+    <b>The cube is a perfect one</b> in the examples, so all the light that comes back leaves by its side. The
+    footer&rsquo;s 70% (40% with the Olympus) is what the glass and coatings let through.
+  </li>
+</ul>
+<nav class="pager">
+  <a href="polarisation.html" rel="prev">← Polarisation and beam splitter cubes</a>
+  <a href="gaps.html" rel="next">Gaps and assemblies →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>
