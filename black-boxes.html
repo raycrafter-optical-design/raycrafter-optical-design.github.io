@@ -73,14 +73,17 @@
 </p>
 
 <p>
-  That is enough to copy the lens&rsquo;s behaviour. We send many rays into the black box in Zemax,
-  at different positions, angles and colours, and note where each one comes out and which way it is
-  heading. We then fit a formula that turns &ldquo;ray in&rdquo; into &ldquo;ray out&rdquo;.
-  RayCrafter uses that formula in place of the glass, so you do not need Zemax or the maker&rsquo;s file.
+  That is enough to copy the lens&rsquo;s behaviour. Many rays are sent into the black box in Zemax,
+  at different positions, angles and colours, and a record is kept of where each one comes out and
+  which way it is heading. A formula is then fitted that turns &ldquo;ray in&rdquo; into &ldquo;ray
+  out&rdquo;. It is a set of polynomials in the ray&rsquo;s position and direction, fitted separately at
+  each wavelength traced. It also gives the optical path length through the lens, which the wavefront,
+  PSF and MTF are worked out from. RayCrafter uses that formula in place of the glass, so neither Zemax
+  nor the maker&rsquo;s file is needed.
 </p>
 
 <p>
-  The idea is not ours alone. Goossens and colleagues did the same with camera lenses, from Zemax
+  This approach has been described before. Goossens and colleagues did the same with camera lenses, from Zemax
   black boxes, in <a href="https://arxiv.org/abs/2202.08880">Ray-transfer functions for camera
   simulation of 3D scenes with hidden lens design</a> (<i>Optics Express</i>, 2022). Describing a
   lens by polynomials goes back further, for example to Hullin and colleagues&rsquo;
