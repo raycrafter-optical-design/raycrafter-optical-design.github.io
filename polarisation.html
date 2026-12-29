@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Polarisation and beam splitter cubes · RayCrafter docs</title>
-<meta name="description" content="Polarisation in RayCrafter: part the light coming back from the light going in, with a polarising beam splitter cube and a quarter-wave plate.">
+<meta name="description" content="Polarisation in RayCrafter, step by step: polarise the light, add wave plates, polarisers and beam splitter cubes, and see how much light goes each way.">
 <meta property="og:title" content="Polarisation and beam splitter cubes">
 <meta property="og:site_name" content="RayCrafter">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Polarisation in RayCrafter: part the light coming back from the light going in, with a polarising beam splitter cube and a quarter-wave plate.">
+<meta property="og:description" content="Polarisation in RayCrafter, step by step: polarise the light, add wave plates, polarisers and beam splitter cubes, and see how much light goes each way.">
 <meta property="og:url" content="https://raycrafter.org/polarisation.html">
 <meta property="og:image" content="https://raycrafter.org/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -62,62 +62,36 @@
 <main>
 <h1>Polarisation and beam splitter cubes</h1>
 
-<p class="lead">For light that comes back the way it went in, and has to leave by another way.</p>
-
-<p>
-  A <a href="double-pass.html">mirror that sends the light back</a> sends it towards the laser. To catch
-  it, you part it from the light going in. The usual way is a <b>polarising beam splitter cube</b> and a
-  <b>quarter-wave plate</b>. This page builds one, step by step.
-</p>
+<p class="lead">Wave plates, polarisers and beam splitter cubes: dim a laser, or part light coming back from light going in.</p>
 
 <figure>
-  <a href="img/polarisation.png" title="Open full size"><img src="img/polarisation.png" alt="The finished example, folded: light enters a cube from the left, passes a wave plate and a lens, meets a mirror, comes back, and leaves the cube upwards through a second lens to the image" width="2560" height="1680"></a>
-  <figcaption>The example below, finished and drawn folded. The light goes in from the left, comes back, and leaves by the top of the cube.</figcaption>
+  <a href="img/polarisation-dim-225.png" title="Open full size"><img src="img/polarisation-dim-225.png" alt="A half-wave plate, a polarising cube and a detector. Half of the light leaves the cube downwards, and the spot on the card is dimmer" width="2560" height="1680"></a>
+  <figcaption>A half-wave plate in front of a polarising cube sets how much light goes each way.</figcaption>
 </figure>
 
 <p>
-  Contents: <a href="#idea">The idea</a> &middot; <a href="#build">Build it</a> &middot;
-  <a href="#turn">Turn the plate</a> &middot; <a href="#table">Read the table</a> &middot;
-  <a href="#range">A share with a range</a> &middot; <a href="#plain">A plain 50:50 cube</a> &middot;
-  <a href="#on-detector">Light on the detector</a> &middot;
-  <a href="#touch">Lenses that touch</a> &middot; <a href="#limits">What is not modelled</a> &middot;
-  <a href="#files">Files</a> &middot; <a href="#scripts">Scripts and agents</a>
+  Contents: <a href="#first">First, polarise the light</a> &middot; <a href="#parts">Find the parts</a> &middot;
+  <a href="#see">See what they do</a> &middot; <a href="#on-detector">Example 1: dim a laser</a> &middot;
+  <a href="#build">Example 2: part the light coming back</a> &middot; <a href="#nothing">Nothing happens?</a> &middot;
+  <a href="#table">Read the table</a> &middot; <a href="#range">A share with a range</a> &middot;
+  <a href="#plain">Plain cubes</a> &middot; <a href="#touch">Lenses that touch</a> &middot;
+  <a href="#limits">What is not modelled</a> &middot; <a href="#files">Files</a> &middot;
+  <a href="#scripts">Scripts and agents</a>
 </p>
 
-<h2 id="idea">The idea</h2>
+<h2 id="first">First, polarise the light</h2>
 
-<p>
-  Light is a wave that swings from side to side. Its <b>polarisation</b> says in which direction. In
-  <b>linear</b> light the direction stays the same; in <b>circular</b> light it goes round and round.
-</p>
-
-<ul class="spaced-list">
-  <li>
-    A <b>polarising cube</b> is two prisms joined along a diagonal. Light that swings one way goes straight
-    through. Light that swings the other way is turned out of the side.
-  </li>
-
-  <li>
-    A <b>quarter-wave plate</b> at 45&deg; makes linear light circular. When the light comes back
-    through it, it becomes linear again, but at right angles to how it started.
-  </li>
-</ul>
-
-<p>So light that went straight through the cube is turned out of its side when it comes back.</p>
-
-<h2 id="build">Build it</h2>
-
-<h3 id="light">1. Start with linear light</h3>
+<div class="note warn">
+  <p>
+    <b>The light starts unpolarised.</b> A wave plate does nothing to unpolarised light, so turning it changes nothing.
+    Most lasers are linearly polarised: tell RayCrafter so first.
+  </p>
+</div>
 
 <ol class="steps">
-  <li>Choose <b>File &rarr; New</b>. The beam is 10&nbsp;mm wide, at 555&nbsp;nm; leave it.</li>
-  <li>
-    Click <b>Field</b> at the bottom right, or press <kbd>R</kbd>. The <a href="light.html#fields">light
-    editor</a> opens.
-  </li>
-  <li>
-    Set <b>Polarisation</b> to <b>Linear</b>, and leave the angle at 90&deg;. Press <kbd>Esc</kbd>.
-  </li>
+  <li>Click <b>Field</b> at the bottom right, or press <kbd>R</kbd>. The <a href="light.html#fields">light editor</a> opens.</li>
+  <li>Set <b>Polarisation</b> to <b>Linear</b>.</li>
+  <li>Leave the angle at 90&deg; and press <kbd>Esc</kbd>.</li>
 </ol>
 
 <figure class="small">
@@ -125,24 +99,225 @@
   <figcaption>90&deg; is up in the side view; 0&deg; is away from you. The setting is for every field.</figcaption>
 </figure>
 
+<p>
+  Light is a wave that swings from side to side, and its <b>polarisation</b> says in which direction. In <b>linear</b>
+  light the direction stays the same. In <b>circular</b> light it goes round and round. <b>Unpolarised</b> light, as from a lamp,
+  swings in all directions at once.
+</p>
+
+<h2 id="parts">Find the parts</h2>
+
+<p>They share one button, directly under <b>Window</b>. Click the small triangle in its corner, or right-click the button.</p>
+
+<figure class="small">
+  <img src="img/polarisation-menu.png" alt="The menu of the button under Window: Add half-wave plate, Add quarter-wave plate, Add linear polariser, Add beam splitter cube" width="592" height="488">
+  <figcaption>The button then shows the part you chose last.</figcaption>
+</figure>
+
+<div class="table">
+  <table>
+    <thead><tr><th>Part</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><b>Half-wave plate</b></td><td>Turns linear light, by twice the angle between the light and the plate&rsquo;s axis</td></tr>
+      <tr><td><b>Quarter-wave plate</b></td><td>With its axis at 45&deg; to the light, makes linear light circular, and circular light linear</td></tr>
+      <tr><td><b>Linear polariser</b></td><td>Lets light along its axis through and stops the rest</td></tr>
+      <tr><td><b>Beam splitter cube</b></td><td>Lets part of the light straight on and turns the rest out of a side. A <b>polarising</b> cube parts it by its direction; a plain one shares all light alike</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 id="catalogue">Real parts, or your own</h3>
+
+<p>Choosing one of them opens a drawer.</p>
+
+<figure>
+  <a href="img/polarisation-drawer.png" title="Open full size"><img src="img/polarisation-drawer.png" alt="The drawer of half-wave plates with WPH10M-633 found and chosen, and its size, retardance and coating beside it" width="2560" height="1680"></a>
+  <figcaption>Search for a part, click it, then click on the axis to place it.</figcaption>
+</figure>
+
+<ul class="spaced-list">
+  <li>
+    <b>Thorlabs parts</b>: 690 of them, with the maker&rsquo;s size, glass, coating and quality. The search box takes part
+    numbers and words, such as <code>glan</code>, <code>achromatic</code>, <code>cage</code> or <code>50:50</code>.
+  </li>
+  <li><b>Suits the beams</b> lists only parts made for the wavelengths of your light. Untick it to see them all.</li>
+  <li><b>Custom</b>, the first row, is a part of your own: set its values in the bar at the top.</li>
+</ul>
+
+<p>
+  You set the <b>axis</b> of a catalogue plate, and which way the light goes in a cube. The maker&rsquo;s values are greyed.
+  Under the cubes, the search <code>variable</code> finds the variable beam splitters: a half-wave plate and a cube, placed together.
+</p>
+
+<h2 id="see">See what they do</h2>
+
+<p>The rays in the side view look the same however little light is left. Look here instead:</p>
+
+<ul class="spaced-list">
+  <li><b>Polarisation</b>, in the status bar: the share of the light that is left. Click it for <a href="#table">a table</a>, part by part.</li>
+  <li><b>Beside a cube</b>: the share that goes each way. The dashed light is what leaves by the other side.</li>
+  <li>
+    <b>Card</b>, under <b>Field</b>: the spot gets dimmer. If another plot is shown there, click its name and choose <b>Card</b>.
+  </li>
+  <li><b>On the detector</b>, in the status bar, once there is a detector: the share that lands, all losses counted.</li>
+</ul>
+
+<h2 id="on-detector">Example 1: dim a laser</h2>
+
+<p>
+  A half-wave plate turns the direction of the light, and a polarising cube lets one direction through. So the
+  angle of the plate sets how much light goes on. This is the usual way to dim a laser.
+</p>
+
+<ol class="steps">
+  <li>
+    Choose <b>File &rarr; New</b>. Press <kbd>R</kbd>. In the table, set <b>Wavelength</b> to 633&nbsp;nm and <b>Width</b> to
+    5&nbsp;mm. Set <b>Polarisation</b> to <b>Linear</b> (90&deg;) and press <kbd>Esc</kbd>.
+  </li>
+  <li>
+    In the menu of the button under <b>Window</b>, choose <b>Add half-wave plate</b>. Click the search box, type
+    <code>WPH10M-633</code>, and click the part in the list. Then click on the axis, near the left.
+  </li>
+  <li>
+    In the same menu, choose <b>Add beam splitter cube</b>. Find <code>PBS252</code> the same way, and click to the right of the
+    plate.
+  </li>
+  <li>Press <kbd>D</kbd> and click to the right of the cube. This adds a round detector, 10&nbsp;mm wide.</li>
+  <li>
+    Under Analysis, click <b>Field</b>. If the first plot is not the <b>Card</b>, click its name and choose <b>Card</b>.
+  </li>
+  <li>
+    Click the plate. Type <b>0</b> in its <b>axis</b> box and press <kbd>Return</kbd>. Then try <b>22.5</b> and <b>45</b>, or
+    use the arrows of the box.
+  </li>
+</ol>
+
+<figure class="small">
+  <img src="img/polarisation-drawer-cube.png" alt="The drawer of beam splitter cubes with PBS252 chosen: 25.4 mm, N-SF1, Tp 90 percent, Rs 95 percent" width="1490" height="890">
+  <figcaption>
+    Step 3. <b>Tp</b> is the share of the first kind of light (p) that goes straight on. <b>Rs</b> is the share of the second (s) that is turned.
+  </figcaption>
+</figure>
+
+<figure>
+  <a href="img/polarisation-dim-0.png" title="Open full size"><img src="img/polarisation-dim-0.png" alt="The plate at 0 degrees: 90 percent goes on to the detector, 5 percent leaves downwards, and the spot on the card is bright" width="2560" height="1680"></a>
+  <figcaption>The plate at 0&deg;: nearly all of the light goes on.</figcaption>
+</figure>
+
+<figure>
+  <a href="img/polarisation-dim-45.png" title="Open full size"><img src="img/polarisation-dim-45.png" alt="The plate at 45 degrees: less than 1 percent goes on, 95 percent leaves downwards, and the card is dark" width="2560" height="1680"></a>
+  <figcaption>The plate at 45&deg;: nearly all of it is turned out of the side, and the card is dark.</figcaption>
+</figure>
+
+<div class="table">
+  <table>
+    <thead><tr><th>Axis of the plate</th><th>Straight on</th><th>Out of the side</th><th>On the detector</th></tr></thead>
+    <tbody>
+      <tr><td>0&deg;</td><td>90%</td><td>5%</td><td>87%</td></tr>
+      <tr><td>10&deg;</td><td>79%</td><td>15%</td><td>77%</td></tr>
+      <tr><td>22.5&deg;</td><td>45%</td><td>50%</td><td>44%</td></tr>
+      <tr><td>35&deg;</td><td>11%</td><td>84%</td><td>10%</td></tr>
+      <tr><td>45&deg;</td><td>&lt;1%</td><td>95%</td><td>0.1%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The two ways add up to 95%: this cube loses the rest.</p>
+
+<p>
+  <b>Try it with unpolarised light.</b> Press <kbd>R</kbd> and set <b>Polarisation</b> to <b>Unpolarised</b>. Now 44% reaches the
+  detector at every angle of the plate. Set it back to <b>Linear</b>.
+</p>
+
+<ul class="spaced-list">
+  <li>
+    <b>Where the light went.</b> Click <b>On the detector</b> in the status bar. Glass and coatings let 96.7% through here, and the
+    cube 45.0% of that: 43.6% lands.
+  </li>
+  <li><b>In mW.</b> Press <kbd>R</kbd> and give the <b>Power</b> of the beam, under Polarisation.</li>
+  <li>
+    <b>The dashed light</b> is only the first 15&nbsp;mm of the other way out; you cannot put parts there.
+    <b>View &rarr; Light leaving cubes the other way</b> hides it.
+  </li>
+</ul>
+
+<figure class="small">
+  <img src="img/polarisation-detector-table.png" alt="The breakdown: rays that reach the detector 100.0%, passed by glass and coatings 96.7%, left by polarisation 45.0%, light that lands 43.6%" width="1120" height="1120">
+  <figcaption>The plate at 22.5&deg;. A beam wider than the detector, or cut by a rim, is listed under <i>Rays lost</i>.</figcaption>
+</figure>
+
+<h3 id="glan">With a Glan-Taylor polariser</h3>
+
+<ol class="steps">
+  <li>Click the cube and press <kbd>Delete</kbd>.</li>
+  <li>
+    In the menu, choose <b>Add linear polariser</b>. Find <code>GT10-A</code>, and click where the cube was.
+  </li>
+  <li>Set the polariser&rsquo;s <b>axis</b> to 90&deg;, along the light. Then turn the plate as before.</li>
+</ol>
+
+<figure>
+  <a href="img/polarisation-glan.png" title="Open full size"><img src="img/polarisation-glan.png" alt="The half-wave plate at 22.5 degrees in front of a Glan-Taylor polariser; the status bar says Polarisation 50.0% left" width="2560" height="1680"></a>
+  <figcaption>The plate at 22.5&deg;: half of the light is left.</figcaption>
+</figure>
+
+<div class="table">
+  <table>
+    <thead><tr><th>Axis of the plate</th><th>Polarisation, left</th><th>On the detector</th></tr></thead>
+    <tbody>
+      <tr><td>0&deg;</td><td>100.0%</td><td>97%</td></tr>
+      <tr><td>22.5&deg;</td><td>50.0%</td><td>49%</td></tr>
+      <tr><td>45&deg;</td><td>&lt;0.05%</td><td>&lt;0.1%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>
+  A real Glan polariser throws the stopped light out of its side. RayCrafter does not draw that light: it counts as
+  absorbed. To see both ways, use a polarising cube.
+</p>
+
+<h2 id="build">Example 2: part the light coming back</h2>
+
+<p>
+  A <a href="double-pass.html">mirror that sends the light back</a> sends it towards the laser. To catch
+  it, you part it from the light going in, with a <b>polarising cube</b> and a <b>quarter-wave plate</b>:
+</p>
+
+<ul class="spaced-list" id="idea">
+  <li>Linear light goes straight through the cube.</li>
+  <li>The plate, at 45&deg;, makes it circular.</li>
+  <li>Coming back through the plate, it becomes linear again, but at right angles to how it started. So the cube turns it out of its side.</li>
+</ul>
+
+<figure>
+  <a href="img/polarisation.png" title="Open full size"><img src="img/polarisation.png" alt="The finished example, folded: light enters a cube from the left, passes a wave plate and a lens, meets a mirror, comes back, and leaves the cube upwards through a second lens to the image" width="2560" height="1680"></a>
+  <figcaption>The example, finished and drawn folded. The light goes in from the left, comes back, and leaves by the top of the cube.</figcaption>
+</figure>
+
+<p>The cube and the plate here are <b>Custom</b> ones, to show their settings. Catalogue parts work the same way.</p>
+
+<h3 id="light">1. Start with linear light</h3>
+
+<ol class="steps">
+  <li>Choose <b>File &rarr; New</b>. The beam is 10&nbsp;mm wide, at 555&nbsp;nm; leave it.</li>
+  <li>
+    Press <kbd>R</kbd>, set <b>Polarisation</b> to <b>Linear</b>, leave the angle at 90&deg; and press <kbd>Esc</kbd>.
+  </li>
+</ol>
+
 <h3 id="cube">2. Add the cube</h3>
 
 <ol class="steps">
   <li>
-    Click the small triangle in the corner of the <b>Mirror</b> button (or right-click the button), and
-    choose <b>Add beam splitter cube</b>.
+    In the menu of the button under <b>Window</b>, choose <b>Add beam splitter cube</b>. Leave <b>Custom</b> chosen in the drawer.
   </li>
   <li>In the bar at the top, change <b>split</b> to <b>polarising</b>.</li>
   <li>Click on the axis, near the left.</li>
 </ol>
 
-<figure class="small">
-  <img src="img/polarisation-cube-menu.png" alt="The menu of the Mirror button, with Add beam splitter cube highlighted" width="590" height="320">
-  <figcaption>The cube is in the Mirror button&rsquo;s menu. The button then shows the cube.</figcaption>
-</figure>
-
 <figure>
-  <img src="img/polarisation-cube-bar.png" alt="The context bar with the cube selected: 25.40 mm, polarising, Tp 95 percent, Rs 99.5 percent, in: straight, back: turned, to +y, N-BK7, Uncoated" width="1780" height="104">
+  <img src="img/polarisation-cube-bar.png" alt="The context bar with the cube selected: 25.40 mm, polarising, Tp 95 percent, Rs 99.5 percent, in: straight, back: turned, to +y, N-BK7, Uncoated" width="1810" height="104">
   <figcaption>The cube&rsquo;s settings. Leave them as they are.</figcaption>
 </figure>
 
@@ -154,7 +329,7 @@
   <li>
     <b>Tp</b> and <b>Rs</b>: how good the cube is. Tp is the share of the first kind of light that goes
     straight through, Rs the share of the second kind that is turned. 95% and 99.5% are typical; put in
-    your maker&rsquo;s values.
+    your maker&rsquo;s values, or choose the real part in the drawer.
   </li>
 </ul>
 
@@ -164,7 +339,7 @@
 
 <ol class="steps">
   <li>
-    Click the button directly under <b>Window</b>: it adds a quarter-wave plate.
+    In the same menu, choose <b>Add quarter-wave plate</b>, again <b>Custom</b>.
   </li>
   <li>
     The bar already says <b>Quarter-wave plate</b>, <b>axis 45.0&deg;</b>, <b>for 555&nbsp;nm</b>. Click to the
@@ -172,11 +347,6 @@
   </li>
   <li>Click the gap label between the two, type 10 and press <kbd>Return</kbd>.</li>
 </ol>
-
-<figure class="small">
-  <img src="img/polarisation-plate-menu.png" alt="The button under Window, with its menu open: Add half-wave plate, Add quarter-wave plate (highlighted), Add linear polariser" width="592" height="404">
-  <figcaption>The triangle in the button&rsquo;s corner opens this menu, for a half-wave plate or a linear polariser.</figcaption>
-</figure>
 
 <figure>
   <img src="img/polarisation-plate-bar.png" alt="The context bar with the plate selected: Quarter-wave plate, axis 45 degrees, for 555 nm, 25.40 mm wide, 2 mm thick, UV fused silica, Uncoated" width="1860" height="104">
@@ -214,7 +384,7 @@
 </p>
 
 <figure class="detail">
-  <img src="img/polarisation-dialog.png" alt="The dialog: a sketch of the light passing the cube, the plate and the lens, meeting the mirror, coming back and leaving by the cube's side" width="1164" height="664">
+  <img src="img/polarisation-dialog.png" alt="The dialog: a sketch of the light passing the cube, the plate and the lens, meeting the mirror, coming back and leaving by the cube's side" width="1168" height="672">
   <figcaption>The way back ends at the cube, where the light leaves by the side.</figcaption>
 </figure>
 
@@ -251,7 +421,7 @@
   bar, and it becomes 91.4%.
 </p>
 
-<h2 id="turn">Turn the plate</h2>
+<h3 id="turn">8. Turn the plate</h3>
 
 <p>
   Click the plate and change its <b>axis</b> with the arrows of the box. <b>Polarisation</b> in the status bar follows
@@ -282,17 +452,26 @@
   the plate&rsquo;s axis.
 </p>
 
-<div class="note">
-  <p>
-    <b>Almost no light left?</b> The light&rsquo;s angle must fit the side of the cube: 90&deg; for a cube that turns
-    <b>to +y</b> or <b>-y</b>, and 0&deg; for <b>+x</b> or <b>-x</b>.
-  </p>
+<h2 id="nothing">Nothing happens?</h2>
+
+<div class="table">
+  <table>
+    <thead><tr><th>What you see</th><th>Why, and what to do</th></tr></thead>
+    <tbody>
+      <tr><td>Turning a wave plate changes nothing</td><td>The light is unpolarised. Set it to <a href="#first">Linear</a>.</td></tr>
+      <tr><td>Still nothing, with linear light</td><td>No polariser or polarising cube behind the plate. A plate only changes the direction; it takes a polariser to turn that into more or less light. A plain 50:50 cube does not count.</td></tr>
+      <tr><td>Half of the light is lost at a polariser, whatever you do</td><td>The light is unpolarised, or circular when it gets there.</td></tr>
+      <tr><td>Almost no light left</td><td>The light&rsquo;s direction is across the polariser&rsquo;s axis, or does not fit the side of the cube: 90&deg; for a cube that turns <b>to +y</b> or <b>-y</b>, and 0&deg; for <b>+x</b> or <b>-x</b>.</td></tr>
+      <tr><td>The rays do not get fainter</td><td>They never do. See <a href="#see">where to look</a>.</td></tr>
+      <tr><td>A part is not in the list</td><td>It is not made for your wavelength. Untick <b>Suits the beams</b>, or change the light.</td></tr>
+    </tbody>
+  </table>
 </div>
 
 <h2 id="table">Read the table</h2>
 
 <p>
-  Set the plate back to 45&deg;, then click <b>Polarisation</b> in the status bar. The table follows the light from part to part, for each
+  In example 2, set the plate back to 45&deg;, then click <b>Polarisation</b> in the status bar. The table follows the light from part to part, for each
   wavelength. The <a href="files.html#report">web report</a> has the same table.
 </p>
 
@@ -333,72 +512,20 @@
   put it <b>between the cube and the plate</b>: the share stays 94.5%. Behind the plate, where the light is circular, it could be anything from 4.8% to 94.5%.
 </p>
 
-<h2 id="plain">A plain 50:50 cube</h2>
+<h2 id="plain">Plain cubes</h2>
 
 <p>
-  Click the cube and change <b>polarising</b> to <b>split</b>. It now turns the same share of all light,
+  In example 2, click the cube and change <b>polarising</b> to <b>split</b>. It now turns the same share of all light,
   50% unless you change it. Half goes in, and half of that is turned out on the way back, so
   <b>25.0%</b> is left, whatever the plate does. Another 25.0% goes back to the source.
 </p>
 
 <p>So a plain cube needs no plate and no polarised light, but it wastes three quarters of the light.</p>
 
-<h2 id="on-detector">How much light reaches the detector?</h2>
-
 <p>
-  A smaller example: a <b>half-wave plate</b>, a polarising cube and a detector. A half-wave plate turns the direction of
-  linear light by twice the angle you turn the plate, so the plate sets how much light passes the cube. This is a common way to dim a laser.
+  The drawer has real ones too, from 10:90 to 90:10: search for <code>non-polarising</code>. A real 50:50 cube sends about 47%
+  each way and loses the rest.
 </p>
-
-<ol class="steps">
-  <li>
-    Choose <b>File &rarr; New</b>. Press <kbd>R</kbd>, set <b>Polarisation</b> to <b>Linear</b> (90&deg;) and press <kbd>Esc</kbd>.
-  </li>
-  <li>
-    In the menu of the button under <b>Window</b>, choose <b>Add half-wave plate</b>. Click on the axis, near the left.
-  </li>
-  <li>
-    In the menu of the <b>Mirror</b> button, choose <b>Add beam splitter cube</b>. Change <b>split</b> to
-    <b>polarising</b>, and click to the right of the plate.
-  </li>
-  <li>Press <kbd>D</kbd> and click to the right of the cube. This adds a round detector, 10&nbsp;mm wide.</li>
-  <li>Click the plate. Type <b>0</b> in its <b>axis</b> box and press Return. Then try <b>22.5</b> and <b>45</b>, or use the arrows of the box.</li>
-</ol>
-
-<figure>
-  <a href="img/polarisation-detector.png" title="Open full size"><img src="img/polarisation-detector.png" alt="A half-wave plate at 22.5 degrees, a polarising cube and a detector. Dashed light leaves the cube downwards, marked 52%; 48% goes on to the detector. The status bar says On the detector 41%" width="2560" height="1680"></a>
-  <figcaption>The plate at 22.5&deg;. The dashed light leaves the cube the other way.</figcaption>
-</figure>
-
-<div class="table">
-  <table>
-    <thead><tr><th>Axis of the plate</th><th>Straight on</th><th>Out of the side</th><th>On the detector</th></tr></thead>
-    <tbody>
-      <tr><td>0&deg;</td><td>95%</td><td>5%</td><td>81%</td></tr>
-      <tr><td>22.5&deg;</td><td>48%</td><td>52%</td><td>41%</td></tr>
-      <tr><td>45&deg;</td><td>&lt;1%</td><td>&gt;99%</td><td>0.4%</td></tr>
-    </tbody>
-  </table>
-</div>
-
-<ul class="spaced-list">
-  <li>
-    <b>Beside the cube</b>: how the cube shares the light that reaches its diagonal. The dashed light is only the first 15&nbsp;mm
-    of the other way out; you cannot put parts there. <b>View &rarr; Light leaving cubes the other way</b> hides it.
-  </li>
-  <li>
-    <b>On the detector</b>, in the status bar: the share of the beam that lands. Click it to see what it is made of. Here the four bare glass faces and the
-    glass let 85% through, and the cube 47.8% of that: 41%. Choose a coating for the plate and the cube to lose less.
-  </li>
-  <li>
-    <b>In mW</b>: press <kbd>R</kbd> and give the <b>Power</b> of the beam, under Polarisation.
-  </li>
-</ul>
-
-<figure class="small">
-  <img src="img/polarisation-detector-table.png" alt="The breakdown: rays that reach the detector 100.0%, passed by glass and coatings 85.0%, left by polarisation 47.8%, light that lands 40.6%" width="1120" height="1120">
-  <figcaption>Click <b>On the detector</b> for this window. A beam wider than the detector, or cut by a rim, is listed under <i>Rays lost</i>.</figcaption>
-</figure>
 
 <h2 id="touch">Lenses that touch</h2>
 
@@ -434,8 +561,9 @@
   </li>
 
   <li>
-    <b>Other wavelengths</b> are estimated. A wave plate is taken to be the thinnest kind (zero-order). With light at
-    633&nbsp;nm, the example&rsquo;s 555&nbsp;nm plate leaves 91.2%. A multi-order plate is much worse away from its wavelength.
+    <b>Other wavelengths</b> are estimated. A custom wave plate is taken to be the thinnest kind (zero-order): with light at
+    633&nbsp;nm, the 555&nbsp;nm plate of example 2 leaves 91.2%. A multi-order plate from the catalogue drifts much faster, as a real one does. A warning says when a
+    catalogue part is used outside its wavelengths.
   </li>
 
   <li>
@@ -444,6 +572,11 @@
   </li>
 
   <li><b>Tilted wave plates and cubes</b> are not possible.</li>
+
+  <li>
+    <b>A maker&rsquo;s limits are taken as they are.</b> &ldquo;More than 95%&rdquo; counts as 95%, so a real part may do better. Non-polarising cubes are taken
+    to treat all directions alike; Thorlabs allows a difference of 10 points or more.
+  </li>
 
   <li>
     <b>Polarisation and the share of light have not been compared with Zemax.</b> Where a cube sends the light has: two
@@ -470,7 +603,25 @@
 
 <h2 id="scripts">Scripts and agents</h2>
 
-<p>The same example in <a href="python-api.html#polarisation">Python</a>:</p>
+<p>Example 1 in <a href="python-api.html#polarisation">Python</a>:</p>
+
+<pre><code>from raycrafter import Bench
+
+bench = Bench(empty=True)
+bench.set_field(0, wavelength_nm=633, diameter_mm=5)
+bench.set_source_polarisation("linear", 90)
+
+for part in bench.find_polarisation_parts("zero-order", wavelength_nm=633, kind="half_wave_plate"):
+    print(part.part_number, part.description)
+
+[plate] = bench.add_polarisation_part("WPH10M-633")
+bench.add_polarisation_part("PBS252")
+
+for axis_deg in (0, 22.5, 45):
+    bench.set_polarisation_plate(plate.id, axis_deg=axis_deg)
+    print(axis_deg, round(100 * bench.polarisation()[0].share, 1))  # 90.0, 45.0, 0.1</code></pre>
+
+<p>And example 2:</p>
 
 <pre><code>from raycrafter import Bench
 
