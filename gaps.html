@@ -63,6 +63,7 @@
 
 <p>
   Contents: <a href="#gaps">Gaps and locks</a> &middot;
+  <a href="#several-gaps">Optimise several gaps</a> &middot;
   <a href="#assemblies">Assemblies and saved parts</a>
 </p>
 
@@ -106,6 +107,101 @@
   You see the result before and after, then <b>Apply</b> it. If turning a lens round would do clearly
   better, it says so.
 </p>
+
+<h3 id="several-gaps">Optimise several gaps at once</h3>
+
+<p>
+  Some designs need more than one gap set together. In a beam expander of three lenses, for example,
+  both gaps change the magnification and both change how parallel the light leaves.
+  <b>Optimise several gaps&hellip;</b> finds them together. It keeps your lenses as they are.
+</p>
+
+<p>
+  <i>This is newer than version 0.1.8. Until the next release, use the
+  <a href="install.html#dev">development version</a>.</i>
+</p>
+
+<figure>
+  <a href="img/several-gaps-before.png" title="Open full size"><img src="img/several-gaps-before.png" alt="Side view of three lenses 40 mm and 80 mm apart; the beam leaves narrower than it came in" loading="lazy" width="2444" height="560"></a>
+  <figcaption>Before: three lenses at rough distances. The beam leaves narrower than it came in.</figcaption>
+</figure>
+
+<ol>
+  <li>
+    Right-click a gap, or open the <b>Analyse</b> menu, and choose <b>Optimise several gaps&hellip;</b>
+  </li>
+  <li>
+    Choose the <b>Task</b>, and type a <b>Magnification</b> if you need a certain one:
+    <ul>
+      <li><b>Expand a beam:</b> parallel light out. The magnification is beam width out over beam width in.</li>
+      <li>
+        <b>Relay an image:</b> a sharp image of <a href="light.html#finite-object">object points</a>.
+        The magnification is image size over object size.
+      </li>
+      <li><b>Focus to a spot:</b> the smallest spot on the image plane.</li>
+      <li><b>Collimate a source:</b> parallel light out, with no magnification to set.</li>
+    </ul>
+  </li>
+  <li>
+    Tick the gaps that may change. A gap that cannot is grey, with the reason: a locked gap, for
+    example, must be unlocked first.
+  </li>
+  <li>
+    If space is short, set the <b>Longest total length</b>. <b>Smallest gap</b> is the least air to
+    leave between two parts.
+  </li>
+  <li>
+    Click <b>Optimise</b>. It takes seconds to minutes, and you can keep working. <b>Stop</b> ends it
+    early with the best gaps so far.
+  </li>
+  <li>
+    Compare <b>Now</b> with <b>Best found</b>, then click <b>Apply</b>. Nothing in your design changes
+    before that, and <b>Undo</b> puts the old gaps back.
+  </li>
+</ol>
+
+<div class="pair">
+<figure>
+  <a href="img/several-gaps-menu.png" title="Open full size"><img src="img/several-gaps-menu.png" alt="The menu of a gap, with Optimise several gaps highlighted" loading="lazy" width="1204" height="642"></a>
+  <figcaption>The menu of a gap.</figcaption>
+</figure>
+<figure>
+  <a href="img/several-gaps-window.png" title="Open full size"><img src="img/several-gaps-window.png" alt="The Optimise several gaps window: a 3x magnification asked for, two gaps ticked, and their lengths, the angle of the light out, the magnification and the length now and as found" loading="lazy" width="1180" height="1168"></a>
+  <figcaption>The result for a 3&times; expander, before <b>Apply</b>.</figcaption>
+</figure>
+</div>
+
+<figure>
+  <a href="img/several-gaps-after.png" title="Open full size"><img src="img/several-gaps-after.png" alt="Side view of the same three lenses, now 121.06 mm and 178.58 mm apart; the beam leaves parallel and three times as wide" loading="lazy" width="2444" height="560"></a>
+  <figcaption>After: the same lenses. The beam leaves parallel and three times as wide.</figcaption>
+</figure>
+
+<p>To read the result:</p>
+
+<ul>
+  <li>
+    The first line under <b>The design</b> says how good the light is, over all the fields; smaller is
+    better. It is the <b>RMS angle of the light out</b> for parallel light, or the <b>RMS spot
+    radius</b> for a focus.
+  </li>
+  <li>The magnification counts as met within 1%, so 2.97&times; is accepted for 3&times;.</li>
+  <li>
+    <b>Target not met:</b> these lenses did not reach what you asked for. You get the nearest design
+    found. Allow more length, tick more gaps or try other lenses.
+  </li>
+  <li>
+    <b>There may be a better one:</b> it searches from several sets of gaps, and few of them ended at
+    this design. Try again from other gaps, or with a limit on the length.
+  </li>
+  <li>
+    <b>The bench has changed:</b> you edited the design after the search began, so the result no longer
+    fits it. Click <b>Optimise again</b>.
+  </li>
+  <li>
+    For <b>Relay an image</b> and <b>Focus to a spot</b>, <b>Apply</b> switches off
+    <a href="window.html#focus">Lock focus</a>, which would move the image plane.
+  </li>
+</ul>
 
 <h2 id="assemblies">Assemblies and saved parts</h2>
 

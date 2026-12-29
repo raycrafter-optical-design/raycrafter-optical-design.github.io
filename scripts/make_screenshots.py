@@ -266,6 +266,50 @@ def gap_pictures(app: QApplication, output_dir: Path) -> None:
     save(window.side_view, output_dir, "gaps")
 
 
+def several_gaps_pictures(app: QApplication, output_dir: Path) -> None:
+    """Optimise several gaps: a gap's menu, the window with what a real search found, and the beam
+    expander before and after it."""
+    window = new_window(app)
+    model = window.model
+    for part_number in ("AC254-100-A", "ACN254-050-A", "AC508-200-A"):
+        model.add_lens(part_number)
+    model.set_gap(0, 40.0)
+    model.set_gap(1, 80.0)
+    model.state.fields[0].diameter_mm = 6.0
+    model.state.image_z = 250.0
+    redraw_design(app, window)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save(window.side_view, output_dir, "several-gaps-before")
+
+    side_view = window.side_view
+    label = side_view.mapFromScene(side_view.gap_dimensions.label_scene_centre(1))
+    pointer = side_view.viewport().mapTo(window, label) + QPoint(6, 8)  # leaves the label in sight
+    picture, area = with_menus(app, window, pointer, (window.build_gap_menu(1), "Optimise several gaps…"))
+    area = area.adjusted(-240, -170, 160, 12).intersected(window.rect())
+    save_detail(picture, area, output_dir, "several-gaps-menu")
+
+    window.optimise_gaps_action.trigger()
+    dialog = window.gaps_window
+    dialog.magnification_box.setValue(3.0)
+    dialog.optimise_button.click()
+    deadline = time.monotonic() + 180
+    while dialog.is_running and time.monotonic() < deadline:
+        QTest.qWait(100)
+    if dialog.result is None:
+        dialog.leave_no_process()
+        raise RuntimeError(f"the search found nothing: {dialog.last_words}")
+    show_whole(app, dialog)
+    save(dialog, output_dir, "several-gaps-window")
+    dialog.apply_button.click()
+    settle(app, window)
+    dialog.close()  # ends its worker process; it is the main window that asks to save
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save(window.side_view, output_dir, "several-gaps-after")
+    window.hide()
+
+
 def focal_point_pictures(app: QApplication, output_dir: Path) -> None:
     """A 4f relay with the second lens selected, so that its focal points are marked."""
     window = new_window(app)
@@ -1223,6 +1267,7 @@ PICTURES = {
     "example-imaging-steps": example_imaging_pictures,
     "example-real-steps": example_real_pictures,
     "gaps": gap_pictures,
+    "several-gaps": several_gaps_pictures,
     "focal-points": focal_point_pictures,
     "stop": stop_pictures,
     "detector": detector_pictures,
