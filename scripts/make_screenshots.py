@@ -10,17 +10,21 @@ NAME picks some of the pictures (``PICTURES``, e.g. ``seidel``); with none, all 
 
 The 3D view has no picture: OpenGL cannot be drawn off screen. The comparison of named
 designs and the report's Seidel card are web pages, so this script only writes them (to
-``comparison.html`` and ``seidel_card.html`` in the system's temporary folder); picture them
+``comparison.html``, ``better_lens_comparison.html`` and ``seidel_card.html`` in the system's temporary folder); picture them
 with a headless browser, for example:
 
     chrome --headless --window-size=1100,1000 --screenshot=img/comparison.png comparison.html
     chrome --headless --hide-scrollbars --window-size=1000,385 --virtual-time-budget=3000 \
         --screenshot=img/seidel-card.png seidel_card.html
+    chrome --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1300,1116 \
+        --virtual-time-budget=8000 --screenshot=img/better-lens-comparison.png better_lens_comparison.html
 """
 
+import os
 import sys
 import tempfile
 import time
+import urllib.request
 from pathlib import Path
 
 from PyQt6.QtCore import QEvent, QPoint, QPointF, QRect, QSettings, Qt, QTimer
@@ -1255,7 +1259,82 @@ def optimiser_pictures(app: QApplication, output_dir: Path) -> None:
         window.hide()
 
 
+def better_lens_pictures(app: QApplication, output_dir: Path) -> None:
+    """Find a better lens: a 4x beam expander of two achromats, the menu, the form, what a real search
+    finds, the comparison page (written to ``better_lens_comparison.html`` in the system's temporary
+    folder, to be pictured with a browser) and the bench with the best lens."""
+    os.environ["RAYCRAFTER_SAVED_SEARCHES"] = tempfile.mkdtemp()  # not among your own searches
+    from raycrafter.gui import comparison_opener
+
+    window = new_window(app)
+    model = window.model
+    model.add_lens("32496")
+    model.add_lens("ACT508-200-A")
+    model.set_gap(0, 241.3678)
+    model.state.fields[0].diameter_mm = 4.0
+    model.state.fields[0].wavelength_nm = 647.0
+    model.set_beam_profile("gaussian")
+    model.state.image_z = model.state.elements[1].back_z + 80.0
+    redraw_design(app, window)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save(window.side_view, output_dir, "better-lens-before")
+
+    bar = window.menuBar()
+    menu = window.better_lens_menu.menuAction().associatedObjects()[0]
+    window.lens_searches.fill_better_lens_menu(window.better_lens_menu)
+    place = bar.mapTo(window, bar.actionGeometry(menu.menuAction()).bottomLeft())
+    picture, area = with_menus(
+        app, window, place, (menu, "A better lens"), (window.better_lens_menu, "1. 32496")
+    )
+    save_detail(picture, area.adjusted(-150, -24, 60, 30).intersected(window.rect()), output_dir, "better-lens-menu")
+
+    window.lens_searches.show_better_lens(0)
+    dialog = window.lens_searches.search_window
+    dialog.resize(1180, 800)
+    pages: list[str] = []
+    opened = comparison_opener.webbrowser.open
+    comparison_opener.webbrowser.open = pages.append
+    try:
+        QTest.qWait(500)
+        save(dialog, output_dir, "better-lens-form")
+        dialog.start()
+        deadline = time.monotonic() + 600
+        while dialog.page is not dialog.compare_page and time.monotonic() < deadline:
+            QTest.qWait(200)
+        if dialog.page is not dialog.compare_page:
+            raise RuntimeError(f"the search did not end: {dialog.message.text()}")
+        QTest.qWait(1500)
+        report = dialog.report
+        best, present = report.designs[0].key, report.beside[0].key
+        print(report.summary)
+        for key in (best, present):
+            dialog.compare_page.designs._tick(key, True)
+        for box in (dialog.compare_page.designs.tick_boxes[key] for key in (best, present)):
+            box.setChecked(True)
+        QTest.qWait(300)
+        save(dialog, output_dir, "better-lens-results")
+        dialog.compare_designs()
+        while not pages and time.monotonic() < deadline:
+            QTest.qWait(200)
+        page = Path(tempfile.gettempdir()) / "better_lens_comparison.html"
+        page.write_bytes(urllib.request.urlopen(pages[0]).read())
+        print("wrote", page)
+        dialog.compare_page.designs.choose(best)
+        dialog.open_design()
+        window.side_view.fit_to_design()
+        settle(app, window)
+        save(window.side_view, output_dir, "better-lens-after")
+    finally:
+        comparison_opener.webbrowser.open = opened
+        dialog.cancel()
+        window.lens_searches.jobs.close()
+        dialog.hide()
+        window.hide()
+
+
 PICTURES = {
+    "better-lens": better_lens_pictures,
     "optimiser": optimiser_pictures,
     "black-boxes": black_box_pictures,
     "tiles": tile_pictures,
