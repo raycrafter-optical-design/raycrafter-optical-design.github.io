@@ -476,6 +476,8 @@ def objective_pictures(app: QApplication, output_dir: Path) -> None:
     kinds = window.objective_panel.kind_box
     kinds.setCurrentIndex(kinds.findText("Front aperture"))
     kinds.activated.emit(kinds.currentIndex())  # as if chosen with the mouse
+    # Narrower than the automatic one, so that the picture differs from the one before.
+    window.objective_panel.front_diameter_box.setValue(1.61)
     settle(app, window)
     save(window, output_dir, "objective-field-limit")
     window.tools.choose_tool(Tool.MOVE)

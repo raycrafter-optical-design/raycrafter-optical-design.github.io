@@ -156,7 +156,7 @@
 </ol>
 
 <figure>
-  <a href="img/objective-drawer.png" title="Open full size"><img src="img/objective-drawer.png" alt="The datasheet objective's drawer. On the left its focal length, NA, working distance, medium and index, back aperture and field limit; on the right a section of it, with the sample, a cone of 53.1 degrees, the principal sphere and a back aperture of 14.4 mm" width="2560" height="1680"></a>
+  <a href="img/objective-drawer.png" title="Open full size"><img src="img/objective-drawer.png" alt="The datasheet objective's drawer. On the left its focal length, NA, working distance, medium and index, back aperture and an automatic field limit, a front aperture of 2.7 mm at 0.6 mm; on the right a section of it, with the sample, a cone of 53.1 degrees, the principal sphere, a back aperture of 14.4 mm and a curve of the light collected across the field" width="2560" height="1680"></a>
   <figcaption>The values of the next objective, before it is placed, and what they mean.</figcaption>
 </figure>
 
@@ -184,7 +184,8 @@
   <li><b>in</b>: what the sample is in: air, water, oil, or another index typed in <b>n</b>.</li>
   <li>
     <b>WD</b>: the working distance, from the sample to the front of the objective. It sets where
-    the front is drawn and changes no ray.
+    the front is drawn, and where the automatic <a href="#field-limit">field limit</a> puts its
+    aperture. Type it in if the datasheet gives it.
   </li>
   <li>
     <b>Back aperture</b>: its diameter (<b>auto</b> is 2&nbsp;f&nbsp;NA) and its distance behind the
@@ -209,8 +210,9 @@
 <ul>
   <li><b>No aberrations.</b> A real objective&rsquo;s remaining wavefront error is not modelled.</li>
   <li>
-    <b>No vignetting.</b> It accepts the whole NA cone from every point of the sample, where a real
-    objective cuts light off towards the edge of its field.
+    <b>Only approximate vignetting.</b> A real objective cuts light off towards the edge of its
+    field. The <a href="#field-limit">field limit</a> estimates this, but a datasheet does not say
+    how it happens.
   </li>
   <li><b>No loss in the glass</b>, no colour (one index) and no polarisation.</li>
   <li><b>Away from its focus</b> it is right only for small defocus.</li>
@@ -221,23 +223,49 @@
     <b>Collected light reads high.</b> With a <a href="tissue-phantom.html">tissue phantom</a>,
     scattered light arrives from well off the axis, which a real objective partly cuts off. Against
     the patent design of an Olympus 20&times;, the datasheet objective delivered 13 to 47&nbsp;% more
-    light to the detector, and 64 to 229&nbsp;% more to the back aperture. Use it to compare
+    light to the detector, and 30 to 131&nbsp;% more to the back aperture, with the automatic field
+    limit. With no field limit the figures were 13 to 47&nbsp;% and 64 to 229&nbsp;%. Use it to compare
     collection paths, not for the absolute percentage. See
     <a href="https://raycrafter.org/2p_tissue_phantom/aplanatic_objective.html">the validation page</a>.
   </p>
 </div>
 
+<h3 id="field-limit">Field limit</h3>
+
 <p>
-  <b>Field limit</b> can add a cut-off: a <b>front aperture</b>, or a <b>fall-off table</b> of the
-  share of the cone accepted at each height in the sample. The diagram then plots
-  the light collected against the distance from the axis, and marks where it falls to 50&nbsp;%. A table has to come from a measurement or
-  a design. A front aperture sized from the datasheet did not reproduce a real objective&rsquo;s
-  vignetting in the validation.
+  The <b>field limit</b> sets how much of the NA cone gets in from a point off the axis. Choose it
+  in the drawer:
+</p>
+
+<ul>
+  <li>
+    <b>Automatic</b>, which a new objective has: a front aperture worked out from the focal length,
+    NA and working distance. It passes the whole cone across a field of view of field number 22
+    behind a 180&nbsp;mm tube lens (0.55&nbsp;mm to each side of the axis for a 20&times;) and cuts
+    it off gradually further out. It follows those values as you change them. With no working
+    distance, RayCrafter estimates where the aperture goes.
+  </li>
+  <li>
+    <b>Front aperture</b>: your own diameter (<b>&Oslash;</b>) and distance from the sample
+    (<b>at</b>). Typing in the boxes of the automatic limit also selects this.
+  </li>
+  <li>
+    <b>Fall-off table</b>: the share of the cone accepted at each height in the sample. A table has
+    to come from a measurement or a design.
+  </li>
+  <li><b>No field limit</b>: the whole cone from every point.</li>
+</ul>
+
+<p>
+  With a field limit, the diagram plots the light collected against the distance from the axis, and
+  marks where it falls to 50&nbsp;%. No front aperture tried in the validation reproduced a real
+  objective&rsquo;s vignetting. Objectives in designs saved before RayCrafter 0.1.10 keep the
+  setting they had.
 </p>
 
 <figure>
   <a href="img/objective-field-limit.png" title="Open full size"><img src="img/objective-field-limit.png" alt="The drawer with a front aperture of 1.61 mm at 0.6 mm from the sample. Beside the section of the objective, a curve of the light collected against the distance from the axis, falling to 50 % at 0.713 mm" width="2560" height="1680"></a>
-  <figcaption>With a front aperture as the field limit: the curve on the right is the light collected across the field.</figcaption>
+  <figcaption>With a narrower front aperture than the automatic one: less light is collected off the axis.</figcaption>
 </figure>
 
 <p>
