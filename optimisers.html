@@ -62,15 +62,28 @@
 
 <p>
   RayCrafter can design optimised optical systems for a range of common tasks.
-  The <b>Lens optimiser</b> searches the Thorlabs and Edmund Optics catalogues for good combinations and arrangements whilst you continue to work.
+  It searches the Thorlabs and Edmund Optics catalogues for good combinations and arrangements whilst you continue to work.
 </p>
+
+<p>
+  <i>This is newer than version 0.1.8. Until the next release, use the
+  <a href="install.html#dev">development version</a>.</i>
+</p>
+
+<p>The <b>Optimise</b> menu has three entries:</p>
+
+<ul>
+  <li><b>Gaps&hellip;</b> keeps your lenses and <a href="gaps.html#several-gaps">changes the distances between them</a>.</li>
+  <li><b>A better lens</b> <a href="#better-lens">replaces one lens</a> on your bench.</li>
+  <li><b>A new design&hellip;</b> finds all the lenses for you, as described next.</li>
+</ul>
 
 <h2 id="build">Choose what to build</h2>
 
-<p>Open <b>Analyse &rarr; Lens optimiser&hellip;</b> and pick one:</p>
+<p>Open <b>Optimise &rarr; A new design&hellip;</b> and pick one:</p>
 
 <figure>
-  <a href="img/optimiser-choose.png" title="Open full size"><img src="img/optimiser-choose.png" alt="The first page of the Lens optimiser: tube lens, scan lens, beam expander, scan and tube lens together, relay one scan mirror onto the next, and light onto a small detector" loading="lazy" width="2360" height="1600"></a>
+  <a href="img/optimiser-choose.png" title="Open full size"><img src="img/optimiser-choose.png" alt="The first page of the optimiser: tube lens, scan lens, beam expander, optical relays, tissue phantom collection path, fibre collection system, and collimate or image a source" loading="lazy" width="2360" height="1600"></a>
 </figure>
 
 <h2 id="search">Set the values and search</h2>
@@ -79,6 +92,11 @@
   <li>
     Fill in the form: focal length, beam, angles, wavelengths and the most lenses to use. A drawing
     shows what the values mean.
+  </li>
+  <li>
+    Under <b>Lenses held in</b>, choose Thorlabs parts, machined holders or your own values. This sets how
+    far each part may be off its place in the simulated builds. Some searches also ask
+    whether your scanner or detector can be moved once it is built, and rank the designs by that.
   </li>
   <li>
     Under <b>More choices</b>, set limits if you need them, such as the maker, the length, space to
@@ -98,20 +116,31 @@
 <ul>
   <li>
     Imaging designs are ranked by the <b>Strehl ratio</b> that can be expected <b>in practice</b>,
-    with every lens a little out of place, as in a real build. For a detector, it is the light collected.
+    with every lens a little out of place, as in a real build. For a detector, it is the light that nine
+    builds in ten collect.
+  </li>
+  <li>
+    The small graph in each row shows how all the simulated builds came out. The dashed line is the design
+    with <b>perfect alignment</b>.
   </li>
   <li>The strip along the top shows whether another lens is worth it, and what you could buy whole.</li>
-  <li><b>Look closer</b> lists the parts and spacings, and what to make adjustable.</li>
+  <li><b>Look closer</b> lists the parts and spacings, and which gap or lens to make adjustable (the compensator), if any.</li>
   <li>Tick two to four designs and click <b>Compare</b> to see them side by side in your browser.</li>
   <li><b>Open on the bench</b> replaces your design with the chosen one. <b>Undo</b> brings yours back.</li>
+  <li>
+    <b>Save</b> writes the results to a file. <b>Past searches</b>, on the first page, keeps your last 50
+    searches and opens saved files.
+  </li>
 </ul>
 
 <h2 id="better-lens">Find a better lens</h2>
 
 <p>
-  To improve a design you already have, right-click a lens &rarr; <b>Find a better lens&hellip;</b>
+  To improve a design you already have, right-click a lens &rarr; <b>Find a better lens&hellip;</b>,
+  or choose the lens under <b>Optimise &rarr; A better lens</b>.
   RayCrafter tries catalogue lenses in its place, sets the gaps beside it for each, and lists the best
-  next to your own.
+  next to your own. If the best designs are close to diffraction-limited, it simulates real builds of them
+  and ranks them by those, because the sharpest lens on paper is not always the sharpest once built.
 </p>
 
 <h2 id="gap">Find a gap</h2>

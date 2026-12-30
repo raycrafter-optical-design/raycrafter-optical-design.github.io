@@ -1214,7 +1214,7 @@ def tile_pictures(app: QApplication, output_dir: Path) -> None:
 
 
 def optimiser_pictures(app: QApplication, output_dir: Path) -> None:
-    """The Lens optimiser: its first page, and the designs of a real search for a two-photon
+    """The optimiser (Optimise > A new design): its first page, and the designs of a real search for a two-photon
     microscope's tube lens. The search takes 4 to 11 minutes."""
     from raycrafter.control.lens_search_jobs import LensSearchJobs, joined_searches
     from raycrafter.core.search_forms import TUBE_LENS
