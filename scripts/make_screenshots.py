@@ -16,7 +16,7 @@ with a headless browser, for example:
     chrome --headless --window-size=1100,1000 --screenshot=img/comparison.png comparison.html
     chrome --headless --hide-scrollbars --window-size=1000,385 --virtual-time-budget=3000 \
         --screenshot=img/seidel-card.png seidel_card.html
-    chrome --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1300,1116 \
+    chrome --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1300,1505 \
         --virtual-time-budget=8000 --screenshot=img/better-lens-comparison.png better_lens_comparison.html
 """
 
