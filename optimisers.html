@@ -61,13 +61,8 @@
 <h1>Optimisers</h1>
 
 <p>
-  RayCrafter can choose lenses for you. The <b>Lens optimiser</b> searches the Thorlabs and Edmund
-  Optics catalogues for combinations that do a job well, and you can keep working while it runs.
-</p>
-
-<p>
-  <i>The Lens optimiser is newer than version 0.1.8. Until the next release, use the
-  <a href="install.html#dev">development version</a>.</i>
+  RayCrafter can design optimised optical systems for a range of common tasks.
+  The <b>Lens optimiser</b> searches the Thorlabs and Edmund Optics catalogues for good combinations and arrangements whilst you continue to work.
 </p>
 
 <h2 id="build">Choose what to build</h2>
@@ -76,7 +71,6 @@
 
 <figure>
   <a href="img/optimiser-choose.png" title="Open full size"><img src="img/optimiser-choose.png" alt="The first page of the Lens optimiser: tube lens, scan lens, beam expander, scan and tube lens together, relay one scan mirror onto the next, and light onto a small detector" loading="lazy" width="2360" height="1600"></a>
-  <figcaption>What the Lens optimiser can build.</figcaption>
 </figure>
 
 <h2 id="search">Set the values and search</h2>
@@ -91,8 +85,7 @@
     keep free or how much a short pulse may be stretched.
   </li>
   <li>
-    Click <b>Search</b>. Most searches take a few minutes; a scan and tube lens together takes 20 to
-    40. <b>Finish now</b> stops early with the best designs so far.
+    Click <b>Search</b>. Most searches take under 5 minutes, although more complicated ones can take longer. <b>Finish now</b> stops early with the best designs so far.
   </li>
 </ol>
 
@@ -100,12 +93,11 @@
 
 <figure>
   <a href="img/optimiser-compare.png" title="Open full size"><img src="img/optimiser-compare.png" alt="The designs found for a tube lens, listed by how sharp they are in practice, with the chosen design drawn beside its Strehl ratio across the image" loading="lazy" width="2360" height="1600"></a>
-  <figcaption>Designs found for a two-photon microscope&rsquo;s 200 mm tube lens, for 920 to 1040 nm.</figcaption>
 </figure>
 
 <ul>
   <li>
-    Imaging designs are ranked by the <b>Strehl ratio</b> (1 is perfect) to expect <b>in practice</b>,
+    Imaging designs are ranked by the <b>Strehl ratio</b> that can be expected <b>in practice</b>,
     with every lens a little out of place, as in a real build. For a detector, it is the light collected.
   </li>
   <li>The strip along the top shows whether another lens is worth it, and what you could buy whole.</li>
