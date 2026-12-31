@@ -1137,7 +1137,7 @@ live.add_lens("AC254-050-A", front_z_mm=180)
 live.add_field(angle_deg=1.5, colour="#d62728")
 live.select_field(0)
 live.autofocus()</code></pre>
-<figure><a href="img/api-window.png" title="Open full size"><img src="img/api-window.png" alt="The RayCrafter window" loading="lazy" width="2560" height="1680"></a></figure>
+<figure><a href="img/api-window.png" title="Open full size"><img src="img/api-window.png" alt="The RayCrafter window" loading="lazy" width="1280" height="840"></a></figure>
 
 <p>Move a lens from the script and the window follows:</p>
 
@@ -1148,7 +1148,7 @@ live = Bench.connect()  # needs RayCrafter to be running
 live.move_element(1, front_z_mm=140)
 
 live.autofocus()</code></pre>
-<figure><a href="img/api-window-moved.png" title="Open full size"><img src="img/api-window-moved.png" alt="The RayCrafter window" loading="lazy" width="2560" height="1680"></a></figure>
+<figure><a href="img/api-window-moved.png" title="Open full size"><img src="img/api-window-moved.png" alt="The RayCrafter window" loading="lazy" width="1280" height="840"></a></figure>
 
 <h3>Which index is which?</h3>
 
@@ -1163,7 +1163,7 @@ live.autofocus()</code></pre>
 live = Bench.connect()  # needs RayCrafter to be running
 
 print([(e.index, e.part_number) for e in live.elements])</code></pre>
-<figure><a href="img/api-viewer.png" title="Open full size"><img src="img/api-viewer.png" alt="The RayCrafter window" loading="lazy" width="2560" height="1680"></a></figure>
+<figure><a href="img/api-viewer.png" title="Open full size"><img src="img/api-viewer.png" alt="The RayCrafter window" loading="lazy" width="1280" height="840"></a></figure>
 
 <h2 id="files">Files and reports</h2>
 

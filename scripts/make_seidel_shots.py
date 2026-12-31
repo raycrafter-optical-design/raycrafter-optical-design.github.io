@@ -17,17 +17,22 @@ os.environ["QT_SCALE_FACTOR"] = "2"  # sharp when opened full size
 
 from PyQt6.QtCore import QPoint, Qt
 from PyQt6.QtGui import QColor, QPainter, QPixmap
-from PyQt6.QtWidgets import QApplication, QRadioButton
+from PyQt6.QtWidgets import QApplication
 
 from raycrafter import Bench
+from raycrafter.gui.analysis_modes import Mode
 from raycrafter.gui.main_window import MainWindow
 from raycrafter.gui.style import force_light_colour_scheme
 
 IMG = Path(__file__).resolve().parent.parent / "img"
 WINDOW_SIZE = (1150, 780)
 TERMS = ["w040", "w131", "w222", "w220", "w311"]
-# plot name: (the window's tab widget, tab number)
-PLOTS = {"spot": ("spot_tabs", 0), "fan": ("mtf_tabs", 1), "wavefront": ("field_tabs", 3)}
+# plot name: (the analysis mode, the window's plot panel)
+PLOTS = {
+    "spot": (Mode.RAYS, "spot_panel"),
+    "fan": (Mode.RAYS, "ray_fan_panel"),
+    "wavefront": (Mode.FIELD, "quality_panel"),
+}
 
 
 def shoot(app, window, bench, name, plot, limit, field=0):
@@ -41,23 +46,21 @@ def shoot(app, window, bench, name, plot, limit, field=0):
         path = Path(folder) / "shot.raycrafter"
         bench.save_project(str(path))
         window.model.load_project(str(path))
-        window.files._show_replaced_design()
-    tabs_name, number = PLOTS[plot]
-    tabs = getattr(window, tabs_name)
-    tabs.setCurrentIndex(number)
+        window.files.show_replaced_design()
+    mode, panel_name = PLOTS[plot]
+    panel = getattr(window, panel_name)
+    window.set_analysis_mode(mode)
+    window.show_tab(panel)
+    if plot == "wavefront":
+        panel.choose("RMS wavefront")
     window.update_timer.stop()
     window.slow_timer.stop()
     window.recompute_and_redraw()
     window.update_slow_plots()
     for _ in range(10):
         app.processEvents()
-    panel = tabs.currentWidget()
     if plot == "wavefront":
-        for button in panel.findChildren(QRadioButton):
-            if button.text() == "RMS wavefront":
-                button.setChecked(True)
-        app.processEvents()
-        getattr(panel, "plot_widget", panel).setYRange(0, limit, padding=0.02)
+        panel.shown_plot().setYRange(0, limit, padding=0.02)
     elif plot == "fan":
         getattr(panel, "plot_widget", panel).setYRange(-limit, limit, padding=0)
     else:

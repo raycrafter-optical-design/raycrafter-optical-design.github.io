@@ -34,6 +34,7 @@ from PyQt6.QtWidgets import QAbstractButton, QApplication, QLabel, QMessageBox
 
 from raycrafter import Bench
 from raycrafter.core import user_parts
+from raycrafter.core.examples import EXAMPLE_MENUS
 from raycrafter.core.objective import AplanaticObjective
 from raycrafter.gui import analysis_modes
 from raycrafter.gui.analysis_modes import Mode
@@ -125,12 +126,13 @@ def with_menus(app: QApplication, window: MainWindow, place: QPoint, *menus) -> 
 
 
 def save_examples_menu(app: QApplication, window: MainWindow, example: str, output_dir: Path, name: str) -> None:
-    """Help > Examples, open at one example."""
+    """The Help menu, open at one example in its submenu."""
     bar = window.menuBar()
     help_place = bar.mapTo(window, bar.actionGeometry(window.help_menu.menuAction()).bottomLeft())
-    examples = next(action for action in window.help_menu.actions() if action.text() == "Examples")
+    title = next(title for title, menu in EXAMPLE_MENUS.items() if example in menu)
+    examples = next(action for action in window.help_menu.actions() if action.text() == title)
     picture, area = with_menus(
-        app, window, help_place, (window.help_menu, "Examples"), (examples.menu(), example)
+        app, window, help_place, (window.help_menu, title), (examples.menu(), example)
     )
     area = area.adjusted(-60, -24, 16, 12).intersected(window.rect())
     save_detail(picture, area, output_dir, name)
@@ -646,10 +648,36 @@ def drawer_pictures(app: QApplication, output_dir: Path) -> None:
         settle(app, window)
 
 
-def scanner_pictures(app: QApplication, output_dir: Path) -> None:
-    """The parabolic scan engine example, with its spots on the alignment card."""
+def expander_pictures(app: QApplication, output_dir: Path) -> None:
+    """The beam expander list, and a bought one on the bench with its Focus on the bar."""
     window = new_window(app)
-    window.model.new_design_from_example("Parabolic scan engine")
+    add_paraxial_lens(window.model, 1e9, 5.0)  # parallel light in
+    redraw_design(app, window)
+    window.tools.choose_tool(Tool.ADD_BEAM_EXPANDER)
+    QTest.qWait(1000)  # the drawer slides out
+    settle(app, window)
+    save(window, output_dir, "expander-drawer")
+    window.tools.choose_tool(Tool.MOVE)
+    window.model.delete_element(0)
+    window.model.set_field_value(0, "diameter_mm", 2.0)
+    window.model.add_instrument("beam_expander", {"part": "GBE05-A"}, front_z=50.0)
+    window.model.set_source_gap_locked(False)
+    window.model.set_source_z(0.0)
+    window.model.set_image_z(230.0)
+    redraw_design(app, window)
+    window.side_view.set_selected_element(0)
+    settle(app, window)
+    next(b for b in window.findChildren(QAbstractButton) if b.text() == "Collimate").click()
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save(window, output_dir, "expander")
+    window.hide()  # not close(): see CLAUDE.md
+
+
+def scanner_pictures(app: QApplication, output_dir: Path) -> None:
+    """The parabolic scan engine instrument, with its spots on the alignment card."""
+    window = new_window(app)
+    window.model.add_instrument("parabolic_scan_engine")
     redraw_design(app, window)
     show_plots(window, Mode.FIELD, window.alignment_card_panel)
     window.side_view.fit_to_design()
@@ -1367,6 +1395,7 @@ PICTURES = {
     "designs": design_pictures,
     "drawers": drawer_pictures,
     "scan-engine": scanner_pictures,
+    "expander": expander_pictures,
     "double-pass": double_pass_pictures,
     "telescope": telescope_pictures,
     "seidel": seidel_lens_pictures,
