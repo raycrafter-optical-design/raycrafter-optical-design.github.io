@@ -67,6 +67,7 @@
   Contents: <a href="#add-lens">Add a catalogue lens</a> &middot;
   <a href="#cylinders">Cylindrical lenses</a> &middot;
   <a href="#black-boxes">Blackboxes</a> &middot;
+  <a href="#beam-expanders">Beam expanders</a> &middot;
   <a href="#move-lens">Move, flip, copy, delete</a> &middot;
   <a href="#replace">Replace a lens</a> &middot;
   <a href="#focal-points">Focal points and snapping</a> &middot;
@@ -110,6 +111,29 @@
   Some Thorlabs lenses and the Pacific Optica Cousa objective come as locked files that only Zemax can use.
   RayCrafter has models of them, under the vendor <b>Whitebox</b>. See
   <a href="black-boxes.html">Black boxes</a>.
+</p>
+
+<h3 id="beam-expanders">Beam expanders</h3>
+
+<p>
+  Thorlabs&rsquo; GBE beam expanders are placed as one part, in their housing: 2x, 3x, 5x, 10x, 15x and 20x, each with
+  coating A, B or C (390 to 1680&nbsp;nm in all).
+</p>
+
+<ol class="steps">
+  <li>Click the triangle in the corner of <b>Lens</b> and choose <b>Add beam expander</b>.</li>
+  <li>Select one in the list, then click on the axis. It is placed focused so that the selected beam leaves parallel.</li>
+</ol>
+
+<p>
+  Select it to set <b>Focus</b> in the bar at the top, which does what its focus ring does. <b>Collimate</b> sets it
+  for the beam again, after a change of wavelength for example, and takes a beam that converges or diverges by up to
+  4 dioptres. The limits of <b>Focus</b> are not those of the real ring, which are not known.
+</p>
+
+<p>
+  The lenses are fitted to Thorlabs&rsquo; Zemax files and agree with Zemax at each of Thorlabs&rsquo; focus
+  settings. The transmission is taken as 98&nbsp;% within the coating&rsquo;s range, without what the glass absorbs.
 </p>
 
 <h3 id="move-lens">Move, flip, copy, delete</h3>
