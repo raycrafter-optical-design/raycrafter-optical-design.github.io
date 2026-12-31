@@ -62,7 +62,7 @@
 <h1>Known problems</h1>
 
 <p class="lead">
-  RayCrafter is pre-alpha. These are the main problems known in version 0.1.10; GitHub has the
+  RayCrafter is pre-alpha. These are the main problems known in version 0.1.11; GitHub has the
   <a href="https://github.com/raycrafter-optical-design/raycrafter/issues?q=is%3Aissue+state%3Aopen+label%3A%22known+problem%22">full, current list</a>. For how
   closely RayCrafter matches Zemax, see <a href="https://raycrafter.org/evaluation/">the
   comparison</a>.
@@ -86,8 +86,13 @@
   </li>
 
   <li>
-    <b><a href="lenses.html#rim">Thorlabs lenses let light through at the rim</a></b>, which a mount would block.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/145">#145</a>
+    <b>Light cannot be sent back</b> through a <a href="ideal-lenses.html#etl">tunable lens</a> or a bought
+    <a href="lenses.html#beam-expanders">beam expander</a>.
+    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/639">#639</a>
+  </li>
+
+  <li>
+    <b><a href="lenses.html#rim">Thorlabs lenses let light through at the rim</a></b>, which a mount would block. RayCrafter warns when 1&nbsp;% or more of a beam passes outside the clear aperture.
   </li>
 </ul>
 
@@ -95,13 +100,8 @@
 
 <ul class="spaced-list">
   <li>
-    <b>Diffraction at the rim of a later lens or mirror</b> is left out. In our test designs this changes the MTF by up to 0.025. It matters more where the exit pupil is close to the image.
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/581">#581</a>
-  </li>
-
-  <li>
-    <b>Tolerancing has not been compared with Zemax.</b>
-    <a href="https://github.com/raycrafter-optical-design/raycrafter/issues/257">#257</a>
+    <b>Diffraction at the rim of a later lens or mirror</b> is left out. In our test designs this changes the MTF by up to 0.025. Where it matters, the plot&rsquo;s notes name the part and
+    say how far off the result can be.
   </li>
 </ul>
 

@@ -1435,9 +1435,13 @@ except ValueError as error:
     <tr>
       <td>
         <code>make_singlet_part(focal_length_mm, diameter_mm, [&hellip;])</code>,
-        <code>make_mirror_part(&hellip;)</code>
+        <code>make_mirror_part(&hellip;)</code>,
+        <code>make_tunable_lens_part(min_power_dpt, max_power_dpt, diameter_mm, [&hellip;])</code>
       </td>
-      <td>Design a lens or mirror, saved as a user part</td>
+      <td>
+        Design a lens, a mirror or a <a href="ideal-lenses.html#etl">tunable lens</a>, saved as a user part. Set a placed
+        tunable lens with <code>set_instrument_inputs(element, power_dpt=&hellip;)</code>
+      </td>
     </tr>
     <tr>
       <td>

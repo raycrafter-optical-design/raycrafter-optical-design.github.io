@@ -674,6 +674,23 @@ def expander_pictures(app: QApplication, output_dir: Path) -> None:
     window.hide()  # not close(): see CLAUDE.md
 
 
+def tunable_lens_pictures(app: QApplication, output_dir: Path) -> None:
+    """The form of a custom ETL, and the light-sheet example with its ETL selected."""
+    window = new_window(app)
+    window.tools.choose_tool(Tool.ADD_CUSTOM_ETL)
+    QTest.qWait(1000)  # the drawer slides out
+    settle(app, window)
+    save(window, output_dir, "etl-drawer")
+    window.tools.choose_tool(Tool.MOVE)
+    # As from the Help menu, which also selects the ETL and switches "Lock focus" on
+    window.files.new_from_example("Light-sheet detection with an ETL, camera to sample")
+    settle(app, window)
+    window.side_view.fit_to_design()
+    settle(app, window)
+    save(window, output_dir, "etl-example")
+    window.hide()  # not close(): see CLAUDE.md
+
+
 def scanner_pictures(app: QApplication, output_dir: Path) -> None:
     """The parabolic scan engine instrument, with its spots on the alignment card."""
     window = new_window(app)
@@ -1289,6 +1306,42 @@ def optimiser_pictures(app: QApplication, output_dir: Path) -> None:
         window.hide()
 
 
+def optimiser_wavelength_pictures(app: QApplication, output_dir: Path) -> None:
+    """The designs of a real search for a scan lens over a range of wavelengths, with "Ranked for". The
+    search takes 5 to 18 minutes."""
+    from raycrafter.control.lens_search_jobs import LensSearchJobs, joined_searches
+    from raycrafter.core.search_forms import SCAN_LENS
+    from raycrafter.gui.search_curve import WORKING
+    from raycrafter.gui.search_pages import first_page_drawings
+    from raycrafter.gui.search_window import SearchWindow
+    from raycrafter.gui.style import style_sheet
+
+    bench = Bench(empty=True)
+    jobs = LensSearchJobs()
+    window = SearchWindow(joined_searches(jobs, bench.state), first_page_drawings())
+    window.setStyleSheet(style_sheet())
+    window.resize(1180, 960)  # room for the map of the wavelengths
+    window.show()
+    try:
+        window.choose(SCAN_LENS)
+        window.values_page.set_values({"from_nm": 780.0, "to_nm": 1040.0, "most_lenses": 3})
+        window.start()
+        deadline = time.monotonic() + 1500
+        while window.page is not window.compare_page and time.monotonic() < deadline:
+            QTest.qWait(500)
+        if window.page is not window.compare_page:
+            raise RuntimeError("the search did not end")
+        while any(label.text() == WORKING and label.isVisible() for label in window.findChildren(QLabel)):
+            if time.monotonic() > deadline:
+                raise RuntimeError("the curve was not worked out")
+            QTest.qWait(500)
+        save(window, output_dir, "optimiser-wavelengths")
+    finally:
+        window.cancel()
+        jobs.close()
+        window.hide()
+
+
 def better_lens_pictures(app: QApplication, output_dir: Path) -> None:
     """Find a better lens: a 4x beam expander of two achromats, the menu, the form, what a real search
     finds, the comparison page (written to ``better_lens_comparison.html`` in the system's temporary
@@ -1366,6 +1419,7 @@ def better_lens_pictures(app: QApplication, output_dir: Path) -> None:
 PICTURES = {
     "better-lens": better_lens_pictures,
     "optimiser": optimiser_pictures,
+    "optimiser-wavelengths": optimiser_wavelength_pictures,
     "black-boxes": black_box_pictures,
     "tiles": tile_pictures,
     "carousel": carousel_pictures,
@@ -1396,13 +1450,14 @@ PICTURES = {
     "drawers": drawer_pictures,
     "scan-engine": scanner_pictures,
     "expander": expander_pictures,
+    "etl": tunable_lens_pictures,
     "double-pass": double_pass_pictures,
     "telescope": telescope_pictures,
     "seidel": seidel_lens_pictures,
     "org-page": org_page_picture,
 }
 # Made only when named: pictures for elsewhere than this site, and slow ones.
-ONLY_WHEN_NAMED = {"org-page", "optimiser"}  # the optimiser: a search of minutes
+ONLY_WHEN_NAMED = {"org-page", "optimiser", "optimiser-wavelengths"}  # the optimiser: searches of minutes
 
 
 def main(output_dir: Path, names: list[str]) -> None:

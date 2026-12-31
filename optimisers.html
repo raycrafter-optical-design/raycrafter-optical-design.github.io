@@ -90,6 +90,10 @@
     shows what the values mean.
   </li>
   <li>
+    A laser beam is taken as <b>Gaussian</b>, with its width at 1/e&sup2;. Choose <b>evenly lit</b> if yours is not. If
+    you choose a scanner, the form shows how far the beam fills it and how much of the power lands on it.
+  </li>
+  <li>
     Under <b>Lenses held in</b> (often among <b>More choices</b>), choose Thorlabs parts, machined holders or your own values. This sets how
     far each part may be off its place in the simulated builds. Some searches also ask
     whether your scanner or detector can be moved once it is built, and rank the designs by that.
@@ -120,6 +124,10 @@
     with <b>perfect alignment</b>.
   </li>
   <li>The strip along the top shows whether another lens is worth it, and what you could buy whole.</li>
+  <li>
+    <b>Add your own design&hellip;</b> judges a design of yours beside those found. In the search for a relay from one scan
+    mirror onto the next, it may also be a pair of off-axis parabolas.
+  </li>
   <li><b>Look closer</b> lists the parts and spacings, and which gap or lens to make adjustable (the compensator), if any.</li>
   <li>Tick two to four designs and click <b>Compare</b> to see them side by side in your browser.</li>
   <li><b>Open on the bench</b> replaces your design with the chosen one. <b>Undo</b> brings yours back.</li>
@@ -128,6 +136,29 @@
     searches and opens saved files.
   </li>
 </ul>
+
+<h3 id="wavelengths">Several laser wavelengths</h3>
+
+<p>
+  Search for a scan lens or a scan relay over a range of wavelengths, and one search covers every way of using them.
+  Choose yours at <b>Ranked for</b>, above the designs:
+</p>
+
+<ul>
+  <li><b>One wavelength at a time</b>: you focus again when you change it.</li>
+  <li><b>Two at the same time</b>: both have to be sharp in one focus.</li>
+  <li><b>All at the same time</b>: the whole range in one focus.</li>
+</ul>
+
+<p>
+  The list is ranked again at once, with no new search. A table beside the list shows the Strehl ratio of the
+  chosen design at each wavelength alone (on the diagonal) and for every two together.
+</p>
+
+<figure>
+  <a href="img/optimiser-wavelengths.png" title="Open full size"><img src="img/optimiser-wavelengths.png" alt="Scan lenses found for a range of laser wavelengths, with the choice Ranked for above the list" loading="lazy" width="2360" height="1920"></a>
+  <figcaption>Scan lenses for 780 to 1040&nbsp;nm, ranked for one wavelength at a time.</figcaption>
+</figure>
 
 <h2 id="better-lens">Find a better lens</h2>
 

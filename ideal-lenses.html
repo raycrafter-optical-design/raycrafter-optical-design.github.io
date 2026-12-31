@@ -67,6 +67,7 @@
   Contents: <a href="#paraxial">Ideal (paraxial) lens</a> &middot;
   <a href="#objective">Objective from a datasheet</a> &middot;
   <a href="#custom">Custom lens or mirror</a> &middot;
+  <a href="#etl">Tunable lens (ETL)</a> &middot;
   <a href="#insert">Lenses from a file</a>
 </p>
 
@@ -112,6 +113,47 @@
 <figure>
   <a href="img/custom-drawer.png" title="Open full size"><img src="img/custom-drawer.png" alt="The custom lens form: focal length, diameter, glass, shape, asphere and thickness, with the resulting radii" width="2560" height="1680"></a>
   <figcaption>A best-form singlet, with the radii RayCrafter works out for it.</figcaption>
+</figure>
+
+<h3 id="etl">Tunable lens (ETL)</h3>
+
+<p>
+  An electrically tunable lens changes its focal length without moving. RayCrafter has a generic one, a liquid
+  behind an elastic membrane, to which you give the range and size of yours.
+</p>
+
+<ol class="steps">
+  <li>Click the triangle in the corner of <b>Custom</b> and choose <b>Add custom ETL</b>.</li>
+  <li>
+    Set the lowest and highest power in dioptres (below zero: diverging) and the diameter. The liquid, windows and
+    thicknesses can stay as they are if you do not know them.
+  </li>
+  <li>Click <b>Save part</b>, then click on the axis to place it.</li>
+</ol>
+
+<figure>
+  <a href="img/etl-drawer.png" title="Open full size"><img src="img/etl-drawer.png" alt="The form for a new ETL at the bottom left: range of powers, diameter, liquid, air gap and windows" loading="lazy" width="2560" height="1680"></a>
+  <figcaption>A new ETL from &minus;2 to 3 dioptres. The form shows the focal lengths this gives.</figcaption>
+</figure>
+
+<p>
+  Select it to set its <b>power</b> or <b>focal length</b> in the bar at the top, within its range. Its length stays the
+  same, so nothing else moves. The effect of gravity on the liquid is left out: mount a real one flat.
+</p>
+
+<h3 id="etl-example">An ETL that focuses a light-sheet microscope</h3>
+
+<p>
+  Open <b>Help &rarr; Examples: custom optics &rarr; Light-sheet detection with an ETL, camera to sample</b>, after
+  <a href="https://doi.org/10.1364/OE.21.021010">Fahrbach et al. (2013)</a>. The camera stays still, and the ETL sets
+  which plane of the sample it sees. The light is traced backwards, from the camera on the left to the sample on the right,
+  so the image plane is the plane that the camera sees. <b>Lock focus</b> (the padlock at the bottom left) is
+  on: change the ETL&rsquo;s power, and that plane moves by about 0.17&nbsp;mm per dioptre.
+</p>
+
+<figure>
+  <a href="img/etl-example.png" title="Open full size"><img src="img/etl-example.png" alt="A camera, a relay with the ETL in its middle, a tube lens and an objective, with the ETL's power and focal length in the bar at the top" loading="lazy" width="2560" height="1680"></a>
+  <figcaption>The ETL is selected, with its power and focal length at the top.</figcaption>
 </figure>
 
 <h3 id="insert">Lenses from a file</h3>
