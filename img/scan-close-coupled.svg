@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" role="img" font-family="EB Garamond, Palatino, Georgia, serif" font-size="18"><title>Two close-coupled scan mirrors: both beams walk on the back aperture</title>
+<rect width="1000" height="330" fill="#fbf4e4"/>
+<line x1="10" y1="165" x2="810.0" y2="165" stroke="#b09c7c" stroke-dasharray="5 5"/>
+<rect x="10" y="156.0" width="164.0" height="18.0" fill="#66553f" fill-opacity="0.22"/>
+<text x="10" y="147" fill="#66553f" text-anchor="start">laser</text>
+<polygon points="126.0,156.0 280.0,103.6 280.0,121.6 126.0,174.0" fill="#35688f" fill-opacity="0.20"/><polygon points="280.0,103.6 610.0,147.2 610.0,119.5 280.0,121.6" fill="#35688f" fill-opacity="0.20"/><polygon points="610.0,147.2 810.0,191.4 810.0,163.7 610.0,119.5" fill="#35688f" fill-opacity="0.20"/><polyline points="126.0,165.0 280.0,112.6 610.0,133.4 810.0,177.6" fill="none" stroke="#35688f" stroke-width="2"/>
+<polygon points="126.0,156.0 280.0,208.4 280.0,226.4 126.0,174.0" fill="#35688f" fill-opacity="0.20"/><polygon points="280.0,208.4 610.0,210.5 610.0,182.8 280.0,226.4" fill="#35688f" fill-opacity="0.20"/><polygon points="610.0,210.5 810.0,166.3 810.0,138.6 610.0,182.8" fill="#35688f" fill-opacity="0.20"/><polyline points="126.0,165.0 280.0,217.4 610.0,196.6 810.0,152.4" fill="none" stroke="#35688f" stroke-width="2"/>
+<polygon points="174.0,156.0 280.0,132.7 280.0,150.7 174.0,174.0" fill="#b8521c" fill-opacity="0.20"/><polygon points="280.0,132.7 610.0,142.1 610.0,114.4 280.0,150.7" fill="#b8521c" fill-opacity="0.20"/><polygon points="610.0,142.1 810.0,170.7 810.0,143.0 610.0,114.4" fill="#b8521c" fill-opacity="0.20"/><polyline points="174.0,165.0 280.0,141.7 610.0,128.3 810.0,156.9" fill="none" stroke="#b8521c" stroke-width="2"/>
+<polygon points="174.0,156.0 280.0,179.3 280.0,197.3 174.0,174.0" fill="#b8521c" fill-opacity="0.20"/><polygon points="280.0,179.3 610.0,215.6 610.0,187.9 280.0,197.3" fill="#b8521c" fill-opacity="0.20"/><polygon points="610.0,215.6 810.0,187.0 810.0,159.3 610.0,187.9" fill="#b8521c" fill-opacity="0.20"/><polyline points="174.0,165.0 280.0,188.3 610.0,201.7 810.0,173.1" fill="none" stroke="#b8521c" stroke-width="2"/>
+<path d="M280.0 91 Q302.0 165 280.0 239 Q258.0 165 280.0 91Z" fill="#a9c0cf" fill-opacity="0.55" stroke="#47718f" stroke-width="1.5"/><text x="280.0" y="263" fill="#3b2f22" text-anchor="middle">scan lens</text>
+<path d="M610.0 91 Q632.0 165 610.0 239 Q588.0 165 610.0 91Z" fill="#a9c0cf" fill-opacity="0.55" stroke="#47718f" stroke-width="1.5"/><text x="610.0" y="263" fill="#3b2f22" text-anchor="middle">tube lens</text>
+<line x1="115.0" y1="189" x2="137.0" y2="141" stroke="#35688f" stroke-width="6" stroke-linecap="round"/>
+<line x1="163.0" y1="189" x2="185.0" y2="141" stroke="#b8521c" stroke-width="6" stroke-linecap="round"/>
+<text x="126.0" y="123" fill="#35688f" text-anchor="end">mirror 1</text>
+<text x="174.0" y="123" fill="#b8521c" text-anchor="start">mirror 2</text>
+<line x1="810.0" y1="207" x2="810.0" y2="249" stroke="#3b2f22" stroke-width="5"/>
+<line x1="810.0" y1="123" x2="810.0" y2="81" stroke="#3b2f22" stroke-width="5"/>
+<text x="810.0" y="53" fill="#3b2f22" text-anchor="middle">objective’s</text>
+<text x="810.0" y="71" fill="#3b2f22" text-anchor="middle">back aperture</text>
+<circle cx="930" cy="165" r="42" fill="none" stroke="#3b2f22" stroke-width="2"/><circle cx="930.0" cy="177.6" r="27" fill="#35688f" fill-opacity="0.14" stroke="#35688f" stroke-width="2"/><circle cx="930.0" cy="152.4" r="27" fill="#35688f" fill-opacity="0.14" stroke="#35688f" stroke-width="2"/><circle cx="938.1" cy="165.0" r="27" fill="#b8521c" fill-opacity="0.14" stroke="#b8521c" stroke-width="2"/><circle cx="921.9" cy="165.0" r="27" fill="#b8521c" fill-opacity="0.14" stroke="#b8521c" stroke-width="2"/><text x="930" y="233" fill="#3b2f22" text-anchor="middle">seen end-on</text>
+<text x="500.0" y="318" fill="#66553f" text-anchor="middle">Only the point midway between the mirrors is imaged onto the back aperture, so both beams walk.</text>
+</svg>

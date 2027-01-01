@@ -11,3 +11,5 @@ The documentation site for RayCrafter: plain HTML and `style.css`, no build step
   `scripts/make_clip.py`), never `close()` a window whose design has been changed: closing asks
   "save changes?" in a dialog nobody can answer, and the script hangs for ever with no output.
   `hide()` it, or leave it open.
+- Text runs as wide as the pictures on every documentation page: paragraphs, lists, notes and quotes
+  fill the sheet. Do not give them a `max-width`, in `style.css` or in a page.

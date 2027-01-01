@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Wide beams on parabolas</title>
+<meta name="claude:search" content="An illustrated explainer of why a parabolic scan relay with a wide 4 kHz scanner beam is far harder to build than the same relay with a narrow 8 kHz beam. Diagrams, charts of Strehl ratio against mirror misalignment, and an alignment checklist.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111417);--ink:light-dark(#14181c,#eef0f1);--soft:light-dark(#59636b,#a9b2b8);--line:light-dark(#d9dde0,#343b41);--wide:light-dark(#c8321f,#ff7a63);--narrow:light-dark(#1f56b8,#7fb0ff);--slab:light-dark(#fbe9e4,#2b1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,4vw,56px) max(5vw,16px)}section>*,header>*{max-width:1160px;margin-inline:auto}
+header{background:var(--slab)}section+section{border-top:1px solid var(--line)}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.06;margin:0 0 18px;text-wrap:balance}h2{font-size:clamp(23px,2.8vw,31px);line-height:1.15;margin:0 auto 12px;text-wrap:balance}h3{margin:0 0 4px;font-size:17px}
+p{max-width:68ch;margin:0 0 14px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+figure{margin:0}figcaption,.note{color:var(--soft);font-size:14px;margin-top:8px}svg{width:100%;height:auto;display:block;color:var(--ink)}svg text{fill:currentColor;font:600 13px Manrope,system-ui,sans-serif}
+.w{color:var(--wide);font-weight:700}.n{color:var(--narrow);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft)}td.v,th.v{text-align:right;padding-right:22px;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
+.track{position:relative;height:26px;background:var(--line)}.track i{position:absolute;inset:0 auto 0 0;background:var(--wide)}.track b{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink)}
+.track s{position:absolute;top:0;bottom:0;left:80%;border-left:2px dashed var(--soft)}.bar small{color:var(--soft);display:block;font-size:14px}
+ol{padding-left:1.3em}ol li{max-width:72ch}li{margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px}.grid p{margin:0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
+</style></head><body>
+<header><div class="two"><div>
+<h1>The 4 kHz relay isn’t a worse design. It needs aligning, and the 8 kHz one mostly doesn’t.</h1>
+<p>You’re right that it is the beam. Putting the 8 kHz beam through the 4 kHz bench gives it nearly the 8 kHz design’s tolerance. The beam is about twice as wide, and a tilted parabola’s error grows with the <em>square</em> of the width.</p>
+<p>The 0.19 describes mirrors given coarse alignment only (±10′ left in every angle). In 20 simulated builds, four angular adjustments brought every one back to <b>0.93 or better</b>.</p>
+</div><figure>
+<svg viewBox="0 0 520 345" role="img" aria-label="Relay layout: scan mirror, parabola 1, a focus, parabola 2, second scan mirror, scan lens. The wide 4 kHz beam and narrow 8 kHz beam follow the same path. The three parts to adjust are marked.">
+<g fill="var(--wide)" opacity=".33"><path d="M97 196H123V303L245 303 219 303 245 277H97Z" opacity="0"/><path d="M97 196H123V277H245L219 303H123L97 277Z"/><path d="M245 277L219 303 232 168Z"/><path d="M232 168L219 59 245 33Z"/><path d="M219 59L245 33H341L367 59V166H341V59Z"/><path d="M341 166H367L354 286Z"/></g>
+<g fill="var(--narrow)" opacity=".8"><path d="M103.500 196H116.500V283.500H238.500L225.500 296.500H116.500L103.500 283.500Z"/><path d="M238.500 283.500L225.500 296.500 232 168Z"/><path d="M232 168L225.500 52.500 238.500 39.500Z"/><path d="M225.500 52.500L238.500 39.500H347.500L360.500 52.500V166H347.500V52.500Z"/><path d="M347.500 166H360.500L354 286Z"/></g>
+<g stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"><path d="M90 270L130 310"/><path d="M206 316Q236 292 258 264"/><path d="M206 72Q228 44 258 20"/><path d="M334 26L374 66"/></g>
+<path d="M322 166Q354 156 386 166Q354 176 322 166Z" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><path d="M314 286H394" stroke="currentColor" stroke-width="2"/>
+<text x="8" y="188">Laser in</text><text x="8" y="300">Scan mirror</text><text x="8" y="318" style="fill:var(--wide)">adjust: tip</text>
+<text x="262" y="316">Parabola 1</text><text x="262" y="334" style="fill:var(--wide)">adjust: rotation</text>
+<text x="106" y="28">Parabola 2</text><text x="70" y="46" style="fill:var(--wide)">adjust: tip + tilt</text>
+<text x="246" y="172">focus</text><text x="382" y="38">Slow scanner</text><text x="396" y="170">Scan lens</text><text x="402" y="291">Image plane</text>
+<text x="136" y="222" style="fill:var(--wide)">4 kHz beam</text><text x="136" y="240" style="fill:var(--narrow)">8 kHz beam</text>
+</svg><figcaption>Same path and same mirrors, but two beam widths (drawn wider than life). Red labels mark the four adjustments that recover the image.</figcaption></figure></div></header>
+
+<section><div class="two"><div><h2>Twice the beam, four times the error, about fifteen times the loss</h2>
+<p>The two parabolas are a matched pair: the second undoes the first’s aberrations. Turn one by a few arcminutes and they no longer cancel. What is left is <b>astigmatism</b>: the wavefront bends into a saddle, so horizontal and vertical rays focus at different depths.</p>
+<p>A saddle gets steeper away from its centre. The <span class="n">narrow beam</span> uses only the flat middle. The <span class="w">wide beam</span> (7.75 mm against 3.96 mm) reaches 1.96 times further out, where the error is 1.96² = 3.8 times larger. For small errors, lost Strehl goes as the error squared, so about 15 times more.</p>
+<p>The simulation agrees. With Parabola 1 turned by 10′, the astigmatism is 0.057 waves for the narrow beam and 0.217 for the wide one, in the same bench: a ratio of 3.8.</p></div>
+<figure><svg viewBox="0 0 480 270" role="img" aria-label="A curved wavefront error. The narrow beam covers the flat middle; the wide beam reaches edges where the error is 3.8 times larger.">
+<rect x="82" y="20" width="316" height="190" fill="var(--wide)" opacity=".14"/><rect x="159" y="20" width="162" height="190" fill="var(--narrow)" opacity=".2"/>
+<path d="M40 210H440" stroke="currentColor" stroke-dasharray="4 5"/><path d="M60 5Q240 415 420 5" fill="none" stroke="currentColor" stroke-width="3"/>
+<path d="M82 230H398" stroke="var(--wide)" stroke-width="6"/><path d="M159 243H321" stroke="var(--narrow)" stroke-width="6"/>
+<text x="240" y="264" text-anchor="middle">Width of the beam on the mirror</text><text x="240" y="120" text-anchor="middle" style="fill:var(--narrow)">small error</text><text x="240" y="40" text-anchor="middle" style="fill:var(--wide)">3.8× the error at the edges</text><text x="44" y="204">ideal</text></svg>
+<figcaption>One slice through the wavefront error left by the same tilt (sketch).</figcaption></figure></div></section>
+
+<section><h2>Swap only the beam and the difference disappears</h2><div class="two"><figure><svg id="turn" role="img" aria-label="Worst Strehl against rotation of Parabola 1 for three cases"></svg><figcaption>Worst Strehl ratio in the ±10° field against rotation of Parabola 1, refocused each time. The dashed line at 0.8 is the usual “diffraction-limited” mark.</figcaption></figure>
+<figure><svg id="diam" role="img" aria-label="Worst Strehl against beam width, aligned and with Parabola 1 turned by 10 arcminutes"></svg><figcaption>The 4 kHz bench with different beam widths. Perfectly built, all look fine. That is why the design comparison doesn’t warn you.</figcaption></figure></div></section>
+
+<section><div class="two"><div><h2>A second effect: the focus tilts, and a wide beam can’t hide it</h2>
+<p>Misaligned mirrors also tilt the surface of best focus. Both designs tilt about equally: up to roughly 430 µm at the field edge in 9 builds of 10. But a wide beam converges more steeply, so its depth of focus is shorter: about ±150 µm, against ±550 µm for the narrow one.</p>
+<p>The report judges every point on one flat plane, so this counts as lost Strehl. In a laser-scanning microscope it is gentler than it sounds, because you image a slightly tilted sheet, with each point sharp at its own depth. Tipping the fast scan mirror does almost only this.</p>
+<p>It is the smaller effect. Removing the tilt alone lifts the median 4 kHz build from 0.34 only to 0.43.</p></div>
+<figure><svg id="tilt" role="img" aria-label="Tilted focus against the depth of focus of the two beams"></svg><figcaption>Focus error across the field for a build near the poor end. Bands: quarter-wave depth of focus, ±2λN², at f/9.2 and f/17.5.</figcaption></figure></div></section>
+
+<section><h2>Which errors matter</h2><p>Angles of the parabolas dominate. Position, spacing and focal length hardly matter. The 4 kHz limits are about four times tighter throughout, as the square law predicts.</p>
+<table><thead><tr><th>Error, alone</th><th class="v">Strehl lost, <span class="w">4 kHz</span></th><th class="v">Strehl lost, <span class="n">8 kHz</span></th><th class="v">Limit, 4 kHz</th><th class="v">Limit, 8 kHz</th></tr></thead><tbody id="errs"></tbody></table>
+<p class="note">From your two tolerance reports. “Lost” is at the assumed tolerance (±10′, ±150 µm, ±1 %). “Limit” is the size that costs 0.02 of Strehl. 1′ is 0.3 mrad.</p></section>
+
+<section><h2>What rescues the 4 kHz build</h2><p>Bar: the worst-field Strehl that 9 builds in 10 reach. Black tick: the typical build. Dashed: 0.8.</p><div id="fix"></div>
+<p class="note">My simulations of the same design: 20 to 50 builds each, so read them to about ±0.05. The aligned rows assume the aberrations are measured perfectly. The as-assembled row is your report’s (250 builds).</p></section>
+
+<section><h2>Aligning it</h2><ol>
+<li><b>Set the pivot first.</b> Put a camera where the slow scanner goes, run the fast mirror, and move parts until the beam stops walking. The image will not tell you about this error.</li>
+<li><b>Aim the input beam into the scan plane.</b> Pointing errors <em>along</em> the fast scan are harmless, as the relay is built to accept them. Pointing errors <em>across</em> it are not: 20′ costs about 0.14.</li>
+<li><b>Tip and tilt Parabola 2 until the centre spot is round</b> on both sides of focus. Either parabola’s astigmatism can be cancelled by the other, so you need not know which one is off.</li>
+<li><b>Then look at the edges.</b> Compare best focus at both ends of both scans. Take out the difference with Parabola 1’s rotation and the scan mirror’s tip, and touch up Parabola 2 each time.</li>
+<li><b>Lock, then check again</b> with the full beam and full scan.</li></ol>
+<p><b>The trap is stopping at step 3.</b> With only Parabola 2 adjusted, the centre reaches a typical 0.93 while the worst part of the field stays near 0.73.</p></section>
+
+<section><h2>What to watch for in any parabolic scan relay</h2><div class="grid">
+<div><h3>Judge the beam that is really there</h3><p>7.75 mm is the 1/e² width. The faint edges extend to the 12.7 mm scan mirror’s rim, and those edges suffer most.</p></div>
+<div><h3>Spend money on angle, not position</h3><p>Fine tip, tilt and rotation on the parabolas, settable to about 1′. ±150 µm in position is already adequate.</p></div>
+<div><h3>Stability counts as much as resolution</h3><p>If 1′ matters when you set it, 1′ of drift matters later. Choose stiff, lockable mounts.</p></div>
+<div><h3>Don’t bother shimming the parabola gap</h3><p>The 4 kHz report lists it as a must, but with and without it the results are practically the same (0.19 and 0.34 either way).</p></div>
+<div><h3>Keep the parabolas this way round</h3><p>Each has its focus on a scan pivot, which keeps the scan clean. The price is the spherical aberration you noticed: it grows as width⁴ and is the reason for 0.95, not 1.00. Reversed, the axis is perfect but the scanned field collapses.</p></div>
+<div><h3>Only use the width you need</h3><p>If the objective’s back aperture will not use the whole beam, a narrower one is the cheapest tolerance you can buy.</p></div></div></section>
+
+<section><h2>What this doesn’t cover</h2><p>The scan lens is ideal; a real one adds its own aberrations and tolerances. Mirror surface errors are left out, and they also hurt a wide beam more. The ±10′ and ±150 µm are RayCrafter’s assumptions for standard mounts, not measurements of yours. None of this has been checked against Zemax.</p></section>
+
+<section><h2>Follow-up: “Would a beam profiler help with aligning this thing?”</h2>
+<p><b>Yes, quite a lot, as long as you look at a focus and not only at the collimated beam.</b> It should get the parabolas to about ±2–3′, which is what the tolerance report calls fine alignment. Getting to ±1′ probably needs a wavefront sensor.</p>
+<div class="two"><div><h3>Why the focus</h3>
+<p>A misaligned parabola mainly adds astigmatism. That hardly changes the shape of the collimated beam, so a profiler placed straight in it sees almost nothing. At a focus it is plain: the spot stretches one way just before focus, and at right angles just after.</p>
+<p>The distance between those two stretched spots measures the error. Bring it down and you are aligning the parabola.</p>
+<h3>The setup</h3>
+<p>Stop the scanners. Put a good long lens, say an f = 500 mm achromat, after the second parabola, and the profiler on a rail through its focus. For the 4 kHz beam at 900 nm the spot there is about 75 µm across and stays sharp for about ±5 mm, so there is room to work. A longer lens spreads the effect out further.</p></div>
+<figure><svg id="spots" role="img" aria-label="Spot shapes through focus for a perfect build and for a parabola turned by 3 and 10 arcminutes. The larger the error, the more the spot stretches, one way before focus and the other way after."></svg><figcaption>What the profiler would see along the rail, calculated for a Gaussian beam with the simulated astigmatism. The real stretch may lie at any angle.</figcaption></figure></div></section>
+
+<section><h2>How small an error can it show?</h2>
+<table><thead><tr><th>Angle error of one parabola</th><th class="v">Distance between the two stretched foci</th><th>With a profiler</th></tr></thead><tbody>
+<tr><td>None (perfectly built)</td><td class="v">1.5 mm</td><td>This is the floor: do not try to reach zero</td></tr>
+<tr><td>1′</td><td class="v">2 to 3 mm</td><td>Hard to tell from perfect; needs careful fits of width against position</td></tr>
+<tr><td>3′</td><td class="v">4.5 to 5.7 mm</td><td>Yes, with care</td></tr>
+<tr><td>10′</td><td class="v">14 to 15 mm</td><td>Obvious</td></tr></tbody></table>
+<p class="note">Simulated on the 4 kHz design at the centre of the field, with an ideal f = 500 mm lens, for Parabola 1’s rotation and tilt x and Parabola 2’s tilt x and y. Parabola 1’s tilt y barely shows, and barely matters. The “with a profiler” column is my judgement from the ±5 mm depth of focus, not a measurement.</p></section>
+
+<section><div class="two"><div><h2>Using the profiler, step by step</h2><ol>
+<li><b>Check the light before the parabolas.</b> Measure the input beam’s focus with the same lens. Otherwise you will correct the parabolas for astigmatism that belongs to the laser or the lens.</li>
+<li><b>Coarse: no lens.</b> Centre the beam on each mirror, and compare its size at two well-separated distances to check that it leaves collimated.</li>
+<li><b>Fine: lens in.</b> Adjust one parabola’s tip and tilt until the spot stays round on <em>both sides</em> of focus. A round spot at best focus alone proves nothing: an astigmatic beam has one too.</li>
+<li><b>Hold the scan mirrors at each edge of the field and look again.</b> This matters most. Adjusting one parabola fixes the centre and leaves the edges poor. Move the lens and profiler to follow the beam, and keep the lens square to it, as a tilted lens adds astigmatism of its own.</li>
+<li><b>Share the correction</b> between the two parabolas until centre and edges agree, then lock and repeat the check.</li></ol></div>
+<div><h2>Before you trust the picture</h2>
+<p><b>Wavelength.</b> The sensor must respond at your laser’s wavelength.</p>
+<p><b>Pixels.</b> About 5 µm is plenty for a 75 µm spot. With a short lens the spot soon becomes too small to measure.</p>
+<p><b>Power.</b> Attenuate with good flat filters: a poor one adds its own aberration. Saturated pixels make every spot look round.</p>
+<p><b>The whole beam.</b> The faint outer light does most of the damage, so the test lens and filters must not clip it.</p></div></div></section>
+
+<section><h2>What a wavefront sensor adds</h2>
+<p>A profiler tells you that the beam is astigmatic. A wavefront sensor tells you how much, along which direction and with which sign, in one reading and without a rail. That makes it a much better guide while you turn a knob.</p>
+<table><thead><tr><th></th><th>Beam profiler at a focus</th><th>Wavefront sensor</th></tr></thead><tbody>
+<tr><td><b>Likely alignment</b></td><td>About ±2–3′</td><td>About ±0.5–1′</td></tr>
+<tr><td><b>What it shows</b></td><td>Spot shape at one position at a time</td><td>Astigmatism, coma, defocus and spherical aberration, separately</td></tr>
+<tr><td><b>Feedback</b></td><td>Slow: move through focus after each change</td><td>Live, so you can watch the astigmatism fall</td></tr>
+<tr><td><b>Beam walking on the second scan mirror</b></td><td>Yes: place it where that mirror goes, without the lens</td><td>Not from the wavefront. Many also report the beam’s position: check yours does</td></tr>
+<tr><td><b>Best used for</b></td><td>Centring, collimation, the pivot, and fine alignment on a budget</td><td>The last few arcminutes, and balancing centre against edges</td></tr></tbody></table>
+<p style="margin-top:18px"><b>What it would read.</b> A 10′ turn of Parabola 1 leaves about 0.22 waves RMS of astigmatism over the full width of the light, so 1′ leaves about 0.02 waves, or 20 nm. Many sensors can follow a change that small, but check the datasheet for accuracy as well as repeatability, and take a reference reading of the input beam.</p>
+<p><b>Watch the astigmatism, not the total.</b> The perfect 4 kHz design already has 0.035 waves RMS at the centre (weighted by brightness), from spherical aberration and a little astigmatism. A 1′ error raises that total only to about 0.04, which is easy to miss. Compare the astigmatism term with the design’s own value instead.</p>
+<p><b>If you have both,</b> set the pivot, centring and collimation with the profiler, then finish with the wavefront sensor at the centre and at the four edges of the scan.</p>
+<p class="note">The ± figures for both instruments are estimates from the simulated astigmatism. The alignment procedure itself has not been simulated or tried on a bench.</p></section>
+
+<section><h2>Follow-up: “Does that mean from it you can deduce what to turn?”</h2>
+<p><b>It tells you which knob to turn and how far, but not which parabola is at fault.</b> For the centre of the field that doesn’t matter, because either parabola can cancel the other’s error. For the edges it does, and one reading isn’t enough.</p>
+<p>Each angle was moved by a few arcminutes in the simulation to see what the sensor would read at the centre of the field:</p>
+<table><thead><tr><th>What the sensor shows</th><th>What could cause it</th><th class="v">Change per arcminute</th><th>What to turn</th></tr></thead><tbody>
+<tr><td><b>Astigmatism along the axes</b> (0° / 90°)</td><td>Tilt x of Parabola 1 <em>or</em> Parabola 2: identical</td><td class="v">0.022 waves RMS</td><td>Tilt x of Parabola 2</td></tr>
+<tr><td><b>Diagonal astigmatism</b> (±45°)</td><td>Rotation of Parabola 1 <em>or</em> tilt y of Parabola 2: identical</td><td class="v">0.022 waves RMS</td><td>Tilt y of Parabola 2</td></tr>
+<tr><td><b>No astigmatism, but the focus differs across the field</b></td><td>Tip of the fast scan mirror, or the parabolas sharing the error wrongly</td><td class="v">Not in the centre reading</td><td>Rotation of Parabola 1 and the scan mirror’s tip</td></tr></tbody></table>
+<p style="margin-top:18px"><b>So at the centre it is almost a recipe.</b> The two kinds of astigmatism are independent, and each has its own knob on Parabola 2. If the sensor reads 0.11 waves of diagonal astigmatism, turn tilt y by about 5′. The sign says which way, once you have turned the knob a little and seen which way the reading goes.</p>
+<p><b>At the edges the clue is focus, not astigmatism.</b> Astigmatism is nearly the same all over the field, so measuring it at the edges adds little. What separates the two parabolas is how the <em>defocus</em> changes from one edge of the scan to the other. Read the defocus at the centre and at the four edges, and take out the differences with Parabola 1’s rotation and the scan mirror’s tip, correcting Parabola 2 each time.</p>
+<p><b>Some combinations stay hidden</b> even with all five readings. They hardly change the image either, so they can be left alone.</p>
+<p><b>On the bench, calibrate first.</b> Turn each knob by a known amount, write down what the sensor reads at the five field points, and use that table to work out the corrections. The axes above are RayCrafter’s; your sensor’s 0° may be rotated or mirrored.</p>
+<p class="note">From the 4 kHz design, each angle moved ±3′, astigmatism taken over the full width of the light. The scan mirror’s tip and Parabola 1’s tilt x also change the focus at the centre, but so do the parabola spacing and the input beam’s collimation, so that alone does not identify them.</p></section>
+<script>{
+const $=i=>document.getElementById(i),W='var(--wide)',N='var(--narrow)',K='currentColor';
+$('errs').innerHTML=[['Parabola 1 rotation','0.66','0.11','1.0′','4.0′'],['Parabola 2 tilt y','0.50','0.06','1.5′','5.6′'],['Parabola 2 tilt x','0.48','0.06','1.2′','5.6′'],['Parabola 1 tilt x','0.45','0.07','1.2′','5.4′'],['Fast scan mirror tilt x','0.26','0.02','2.5′','9.8′'],['Parabola 1 sideways','0.02','0.00','145 µm','607 µm'],['Parabola 1 focal length','0.00','0.00','1.5 %','3.8 %']].map(r=>'<tr>'+r.map((c,i)=>`<td${i?' class="v"':''}>${c}</td>`).join('')+'</tr>').join('');
+$('fix').innerHTML=[['As assembled','±10′, refocused, not aligned',.19,.34],['Iris at 7.75 mm','about 14 % of the power lost',.35,.64],['Mounts good to ±3′','machined: ±50 µm too',.71,.84],['Mounts good to ±2′','no adjustment',.79,.87],['Align Parabola 2 only','tip and tilt',.28,.73],['Align all four','Parabola 2 tip and tilt, Parabola 1 rotation, scan mirror tip',.93,.94]].map(([a,b,p,m])=>`<div class="bar"><div><b>${a}</b><small>${b}</small></div><div><div class="track"><i style="width:${p*100}%"></i><s></s><b style="left:${m*100}%"></b></div><small>9 in 10 reach ${p.toFixed(2)}, typical ${m.toFixed(2)}</small></div></div>`).join('');
+function plot(id,o){const s=$(id),w=Math.max(280,s.clientWidth),h=310,L=46,R=14,T=16,B=44,X=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(w-L-R),Y=v=>T+(o.y[1]-v)/(o.y[1]-o.y[0])*(h-T-B);
+s.setAttribute('viewBox',`0 0 ${w} ${h}`);let g='';
+for(const b of o.bands||[])g+=`<rect x="${L}" width="${w-L-R}" y="${Y(b[0])}" height="${Y(-b[0])-Y(b[0])}" fill="${b[1]}" opacity=".17"/>`;
+for(const t of o.yt)g+=`<path d="M${L} ${Y(t)}H${w-R}" stroke="var(--line)"/><text x="${L-7}" y="${Y(t)+4}" text-anchor="end">${t}</text>`;
+for(const t of o.xt)g+=`<text x="${X(t)}" y="${h-B+19}" text-anchor="middle">${t}</text>`;
+if(o.mark)g+=`<path d="M${L} ${Y(o.mark)}H${w-R}" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 5"/>`;
+for(const l of o.lines)g+=`<polyline points="${l.d.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${l.c}" stroke-width="3" ${l.dash?'stroke-dasharray="7 5"':''}/>`;
+for(const t of o.labels)g+=`<text x="${X(t[0])}" y="${Y(t[1])}" text-anchor="${t[4]||'start'}" style="fill:${t[3]}">${t[2]}</text>`;
+s.innerHTML=g+`<text x="${(L+w-R)/2}" y="${h-5}" text-anchor="middle">${o.xl}</text>`}
+const draw=()=>{
+plot('turn',{x:[0,10],y:[0,1.05],yt:[0,.2,.4,.6,.8,1],xt:[0,2,4,6,8,10],mark:.8,xl:'Rotation of Parabola 1 (arcminutes)',lines:[{c:W,d:[[0,.947],[1,.935],[2,.889],[3,.816],[4,.723],[6,.522],[8,.364],[10,.302]]},{c:N,d:[[0,1],[1,.999],[2,.995],[3,.99],[4,.982],[6,.959],[8,.928],[10,.891]]},{c:K,dash:1,d:[[0,1],[1,.998],[2,.994],[3,.986],[4,.976],[6,.947],[8,.909],[10,.862]]}],labels:[[4.9,.42,'4 kHz design',W,'end'],[9.9,.95,'8 kHz design',N,'end'],[9.9,.72,'4 kHz bench, 8 kHz beam',K,'end']]});
+plot('diam',{x:[2,9],y:[0,1.05],yt:[0,.2,.4,.6,.8,1],xt:[2,3,4,5,6,7,8,9],mark:.8,xl:'Beam width, 1/e² (mm)',lines:[{c:K,d:[[2,1],[3,1],[3.96,1],[5,.998],[6,.991],[7,.972],[7.747,.947],[9,.919]]},{c:W,d:[[2,.99],[3,.952],[3.96,.862],[5,.695],[6,.499],[7,.357],[7.747,.302],[9,.261]]}],labels:[[8.9,.85,'perfectly built',K,'end'],[5.4,.4,'Parabola 1 turned 10′',W,'end']]});
+plot('tilt',{x:[-18,18],y:[-650,650],yt:[-600,-300,0,300,600],xt:[-15,0,15],xl:'Position in the field (mm)',bands:[[553,N],[153,W]],lines:[{c:K,d:[[-17.6,-430],[17.6,430]]}],labels:[[-17,455,'8 kHz: still in focus',N],[-17,80,'4 kHz: in focus',W],[16,-260,'black: where the focus is (µm)',K,'end']]})};
+{const s=$('spots'),zs=[-10,-5,0,5,10],rows=[['Perfectly built',1.5,K],['Parabola 1 turned 3′',4.5,N],['Parabola 1 turned 10′',14.4,W]],r=(z,c)=>11*Math.hypot(1,(z-c)/4.77);
+s.setAttribute('viewBox','0 0 500 400');s.innerHTML=rows.map(([n,g,c],i)=>`<text x="6" y="${20+i*122}" style="fill:${c}">${n}</text>`+zs.map((z,j)=>`<ellipse cx="${50+j*100}" cy="${72+i*122}" rx="${r(z,g/2)}" ry="${r(z,-g/2)}" fill="${c}" opacity=".6"/>`).join('')).join('')+zs.map((z,j)=>`<text x="${50+j*100}" y="388" text-anchor="middle">${z>0?'+':z<0?'−':''}${Math.abs(z)} mm</text>`).join('')}
+const ro=new ResizeObserver(draw);ro.observe($('turn'));draw()}
+</script></body></html>

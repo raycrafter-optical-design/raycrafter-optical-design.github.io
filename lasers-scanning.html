@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lasers and scanning · RayCrafter docs</title>
+<meta name="description" content="Laser scanning in RayCrafter: Gaussian beams, galvo and resonant scanners, scan relays, the beam on the back aperture, two-photon spots and pulse dispersion.">
+<meta property="og:title" content="Lasers and scanning">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Laser scanning in RayCrafter: Gaussian beams, galvo and resonant scanners, scan relays, the beam on the back aperture, two-photon spots and pulse dispersion.">
+<meta property="og:url" content="https://raycrafter.org/lasers-scanning.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <a href="guide.html">Contents</a>
+  <details open>
+  <summary>Start here</summary>
+  <a href="first-design.html">Your first design</a>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  <a href="example-better-lens.html">A better lens</a>
+  </details>
+  <details open>
+  <summary>Usage examples</summary>
+  <a href="usage-parabolic-relay.html">Parabolic scan relays</a>
+  </details>
+  <details open>
+  <summary>Reference</summary>
+  <a href="window.html">The window</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="objective.html">Objective from a datasheet</a>
+  <a href="lenses.html">Catalogue lenses</a>
+  <a href="black-boxes.html">Black boxes</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="lasers-scanning.html" class="here">Lasers and scanning</a>
+  <a href="double-pass.html">Sending the light back</a>
+  <a href="polarisation.html">Polarisation and beam splitter cubes</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="optimisers.html">Optimisers</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
+  <a href="published-designs.html">Published designs</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+  </details>
+</nav>
+<script src="sidenav.js"></script>
+<main>
+<h1>Lasers and scanning</h1>
+
+<p class="lead">
+  RayCrafter can model the laser path of a confocal or two-photon microscope, from the beam that
+  enters to the scanned focus. This page shows what there is and where to find it.
+</p>
+
+<p>
+  Contents: <a href="#laser">The laser beam</a> &middot; <a href="#scan">Scan it</a> &middot;
+  <a href="#back-aperture">Keep it on the back aperture</a> &middot; <a href="#focus">The scanned focus</a> &middot;
+  <a href="#pulses">Short pulses and power</a> &middot; <a href="#designs">Designs to start from</a>
+</p>
+
+<h2 id="laser">The laser beam</h2>
+
+<ul class="spaced-list">
+  <li>
+    <b>Width, wavelength and profile.</b> Open the <a href="light.html#fields">light editor</a> (<kbd>R</kbd>), choose
+    <b>Gaussian</b> and type the beam&rsquo;s width, measured at 1/e&sup2;. To see several laser lines
+    at once, use the <b>&lambda;</b> button.
+  </li>
+  <li>
+    <b>Make it wider.</b> Place a <a href="lenses.html#beam-expanders">Thorlabs beam expander</a> as one part,
+    build one <a href="first-design.html">from two lenses</a>, or let the <a href="optimisers.html">optimiser</a> find one.
+  </li>
+  <li>
+    <b>Check that it is parallel.</b> When the light leaves collimated, the status bar gives its
+    <a href="results.html#collimated">divergence, diameter and angular magnification</a>.
+  </li>
+  <li>
+    <b>Dim it.</b> A half-wave plate and a polarising cube
+    <a href="polarisation.html#on-detector">set the power</a>.
+  </li>
+</ul>
+
+<h2 id="scan">Scan it</h2>
+
+<p>
+  Choose <b>Scanner</b> for one of 34 real <a href="mirrors-scanners.html#scanners">galvo and resonant scanners</a>, with
+  their true mirror outlines and pivots, or tick <b>Scan&nbsp;&plusmn;</b> on a flat
+  <a href="mirrors-scanners.html#mirrors">mirror</a>. Then check two things in the context bar:
+</p>
+
+<ul class="spaced-list">
+  <li>
+    <b>Scan&nbsp;&plusmn;</b> is the <em>optical</em> angle, which is twice the angle the mirror turns.
+    Data sheets may quote either.
+  </li>
+  <li>
+    <b>Fill</b> is the beam&rsquo;s width as a share of the mirror&rsquo;s. A Gaussian beam is wider than its
+    1/e&sup2; width: if that width just fills a round mirror, about 14% of the power misses it.
+  </li>
+</ul>
+
+<figure>
+  <a href="img/scanner-drawer.png" title="Open full size"><img src="img/scanner-drawer.png" alt="The scanner drawer: a list of parts, the two mirrors of a GVS002 drawn to scale, and its specifications" loading="lazy" width="2560" height="1680"></a>
+  <figcaption>Choosing a scanner. This one is a close-coupled pair of galvos.</figcaption>
+</figure>
+
+<h2 id="back-aperture">Keep it on the back aperture</h2>
+
+<p>
+  The beam should turn about the centre of the objective&rsquo;s back aperture without moving across it. For that, the
+  scan mirror must be imaged onto the aperture. With two mirrors side by side, neither is imaged there exactly, so both beams move a
+  little. A <b>relay</b> between the mirrors avoids this.
+</p>
+
+<figure>
+  <img src="img/scan-close-coupled.svg" alt="Two scan mirrors side by side, a scan lens, a tube lens and a back aperture. The beams from the two mirrors land off-centre on the aperture" width="1000" height="330">
+  <figcaption>Two mirrors side by side (close-coupled). Distances are exaggerated.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/scan-relayed.svg" alt="Scan mirror 1, two relay lenses, scan mirror 2, a scan lens, a tube lens and a back aperture. All the beams land on the centre of the aperture" width="1000" height="330">
+  <figcaption>The same with a relay between the mirrors.</figcaption>
+</figure>
+
+<ol>
+  <li>Mark the objective, or an aperture in its place, as the <a href="light.html#back-aperture">back aperture</a>.</li>
+  <li>
+    Look at the <a href="analyses.html#back-aperture">Back aperture</a> plot. <b>Beam centre</b> shows how far the
+    beam moves, and <b>Power</b> how much light gets through at each angle.
+  </li>
+  <li>
+    To find better lenses, choose <b>Optimise &rarr; <a href="optimisers.html">A new design&hellip;</a></b>. It can search for a scan lens, a tube
+    lens, or a relay from one scan mirror onto the next.
+  </li>
+</ol>
+
+<p><b><a href="example-scan.html">A scan path</a></b> goes through this step by step.</p>
+
+<figure>
+  <a href="img/scan-system.png" title="Open full size"><img src="img/scan-system.png" alt="A 4f scan system with the scanned beams on the back aperture" loading="lazy" width="2560" height="1680"></a>
+  <figcaption>A 4f scan system. The scanned beams coincide on the back aperture (bottom right).</figcaption>
+</figure>
+
+<h2 id="focus">The scanned focus</h2>
+
+<ul class="spaced-list">
+  <li>
+    <b>Is it sharp everywhere?</b> In <a href="analyses.html#field">Field mode</a>, <b>Quality</b> plots the
+    <a href="analyses.html#strehl">Strehl ratio</a> against scan angle and <b>Field curvature</b> shows how far the
+    focus bends. 0.8 or more counts as diffraction-limited.
+  </li>
+  <li>
+    <b>Where does it land?</b> <b>Footprints</b> and <b>Card</b> show every scan point, and
+    <a href="analyses.html#distortion">Distortion</a> how far the scan is from an even grid.
+  </li>
+  <li>
+    <b>How big is the two-photon spot?</b> Choose <b>Two-photon</b> in the menu of the PSF plot (Wavefront mode) for
+    its width in x, y and z, and how its size and signal change across the scan. It needs a wavelength above
+    700&nbsp;nm.
+  </li>
+  <li>
+    <b>Two lasers at once?</b> The optimiser can rank scan lenses and relays for
+    <a href="optimisers.html#wavelengths">several wavelengths in one focus</a>.
+  </li>
+  <li>
+    <b>Will it survive being built?</b> <a href="results.html#tolerancing">Tolerance analysis</a> simulates builds with every
+    part a little out of place.
+  </li>
+</ul>
+
+<h2 id="pulses">Short pulses and power</h2>
+
+<p>
+  Glass stretches a femtosecond pulse, which weakens two-photon excitation. Click
+  <b>Glass/coatings</b> in the status bar for each lens&rsquo;s
+  <a href="results.html#glass">transmission and group delay dispersion</a>, and the length of your pulse after them all.
+  Mirrors add no glass: see the <a href="usage-parabolic-relay.html">parabolic relay</a>.
+</p>
+
+<figure class="small">
+  <a href="img/glass.png" title="Open full size"><img src="img/glass.png" alt="A table of transmission and GDD for two lenses at 920 nm, and the output duration of a 100 fs pulse" loading="lazy" width="1440" height="840"></a>
+  <figcaption>A 100&nbsp;fs pulse at 920&nbsp;nm through two near-infrared achromats.</figcaption>
+</figure>
+
+<p>
+  For the light coming back, see <a href="results.html#light-delivered">Light delivered</a> and the
+  <a href="tissue-phantom.html">scattering tissue phantom</a>.
+</p>
+
+<h2 id="designs">Designs to start from</h2>
+
+<div class="tiles wide">
+  <a class="tile" href="example-scan.html"><img src="img/example-scan.png" alt="A galvo pair, scan lens and tube lens, with the scanned beams on a back aperture" loading="lazy" width="2560" height="1680">
+    <b>A scan path</b>
+    <span>Guided: galvos, scan lens and tube lens. The finished design is in <b style="font-size:inherit">Help &rarr; Examples: scanning</b>.</span>
+  </a>
+  <a class="tile" href="published-designs.html"><img class="contain" src="img/published-twinkle.png" alt="The TWINKLE two-photon microscope in 3D" loading="lazy" width="1781" height="1107">
+    <b>Published microscopes</b>
+    <span>The Diesel2p, TWINKLE, remote focusing and a parabolic scan engine, ready to open and take apart.</span>
+  </a>
+  <a class="tile" href="usage-parabolic-relay.html"><img class="contain" src="img/parabolic-relay-3d.png" alt="Two scan mirrors with two off-axis parabolas between them, in 3D" loading="lazy" width="1476" height="630">
+    <b>Parabolic scan relays</b>
+    <span>Usage example: can a relay of two parabolic mirrors be built with an 8 kHz or a 4 kHz resonant scanner?</span>
+  </a>
+</div>
+<nav class="pager">
+  <a href="mirrors-scanners.html" rel="prev">← Mirrors, scanners and other parts</a>
+  <a href="double-pass.html" rel="next">Sending the light back →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>

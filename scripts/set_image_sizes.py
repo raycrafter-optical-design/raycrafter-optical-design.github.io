@@ -25,6 +25,8 @@ SIZE = re.compile(r'\s(?:width|height)="\d+"')
 def with_size(match: re.Match) -> str:
     """The tag with the width and height of its file, or unchanged if the file is missing."""
     tag, file = match.group(0), DOCS / match.group(1)
+    if file.suffix == ".svg":  # its size is set by hand: Pillow cannot read it
+        return tag
     if not file.exists():
         print("missing", match.group(1))
         return tag

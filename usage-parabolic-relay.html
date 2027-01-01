@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parabolic scan relays · RayCrafter docs</title>
+<meta name="description" content="A case study: how good are scan relays made of two off-axis parabolic mirrors, how hard are they to build, and why is a wider beam so much fussier?">
+<meta property="og:title" content="Parabolic scan relays">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="A case study: how good are scan relays made of two off-axis parabolic mirrors, how hard are they to build, and why is a wider beam so much fussier?">
+<meta property="og:url" content="https://raycrafter.org/usage-parabolic-relay.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <a href="guide.html">Contents</a>
+  <details open>
+  <summary>Start here</summary>
+  <a href="first-design.html">Your first design</a>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  <a href="example-better-lens.html">A better lens</a>
+  </details>
+  <details open>
+  <summary>Usage examples</summary>
+  <a href="usage-parabolic-relay.html" class="here">Parabolic scan relays</a>
+  </details>
+  <details open>
+  <summary>Reference</summary>
+  <a href="window.html">The window</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="objective.html">Objective from a datasheet</a>
+  <a href="lenses.html">Catalogue lenses</a>
+  <a href="black-boxes.html">Black boxes</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="lasers-scanning.html">Lasers and scanning</a>
+  <a href="double-pass.html">Sending the light back</a>
+  <a href="polarisation.html">Polarisation and beam splitter cubes</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="optimisers.html">Optimisers</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
+  <a href="published-designs.html">Published designs</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+  </details>
+</nav>
+<script src="sidenav.js"></script>
+<main>
+<h1>Case study: the properties and feasibility of parabolic scan relays</h1>
+
+<p class="lead">
+  Two parabolic mirrors can relay one scan mirror onto another almost perfectly. But can you build it? We
+  compare a relay for an 8&nbsp;kHz resonant scanner with one for a 4&nbsp;kHz scanner.
+</p>
+
+<div class="note">
+  <p>
+    <b>Follow along.</b> <a href="usage-examples/parabolic-relay/parabolic_relay_4kHz_8kHz.raycrafter" download>Download the project</a> (<code>.raycrafter</code>),
+    which has both designs. All the reports are <a href="#files">listed at the end</a>.
+  </p>
+</div>
+
+<h2 id="why">Why relay the scan mirrors?</h2>
+
+<p>
+  Multi-photon and confocal microscopes use two mirrors to scan a point in 2D over the sample. The
+  mirrors need to be conjugate with (imaged onto) the rear focal plane of the objective. This can be approximated by
+  placing the mirrors next to each other (close-coupled) and relaying a point between the two onto the
+  rear focal plane with a &ldquo;scan&rdquo; lens and a &ldquo;tube&rdquo; lens. However, neither mirror is then
+  perfectly relayed, so the beam moves a little at the rear focal plane as it scans.
+</p>
+
+<figure>
+  <img src="img/scan-close-coupled.svg" alt="Two scan mirrors side by side, a scan lens, a tube lens and a back aperture. The beams from the two mirrors land off-centre on the aperture" width="1000" height="330">
+  <figcaption>Close-coupled mirrors. Blue: the beam as mirror 1 turns. Orange: as mirror 2 turns. The distances are exaggerated, and both scans are drawn in one plane; really they are at right angles, as the end-on view shows.</figcaption>
+</figure>
+
+<p>
+  The situation can be improved by optically relaying the first mirror onto the second, using two more
+  sets of lenses. In other words, an image of the first scan mirror is superimposed on the second, and the two together can be
+  relayed onto the rear focal plane of the objective.
+</p>
+
+<figure>
+  <img src="img/scan-relayed.svg" alt="Scan mirror 1, two relay lenses, scan mirror 2, a scan lens, a tube lens and a back aperture. All the beams land on the centre of the aperture" width="1000" height="330">
+  <figcaption>With a relay between the mirrors, both beams stay still on the back aperture.</figcaption>
+</figure>
+
+<p>
+  These relays are typically built with lenses, but an alternative is to use two off-axis parabolic
+  mirrors (<a href="https://doi.org/10.1117/12.903430">Holdsworth et al., 2011</a>). Mirrors do not create chromatic aberration
+  and do not stretch two-photon laser pulses (they add almost no group delay dispersion, GDD), so such an arrangement could be
+  interesting.
+</p>
+
+<p>
+  Let&rsquo;s build two off-axis parabola (OAP) relays and compare them: one with an
+  8&nbsp;kHz resonant scanner and one with a 4&nbsp;kHz resonant scanner. The latter has a larger mirror. This is
+  interesting because its wider beam needs less magnification to fill a large back aperture. Magnifying a beam shrinks its scan
+  angle, so less magnification could mean a larger field of view.
+</p>
+
+<div class="table">
+<table>
+  <tr><th></th><th>8 kHz design</th><th>4 kHz design</th></tr>
+  <tr><td>Resonant scanner</td><td>CRS 8 kHz</td><td>CRS 4 kHz</td></tr>
+  <tr><td>Galvo</td><td>Saturn 5B, 5 mm</td><td>Saturn 9B, 10 mm</td></tr>
+  <tr><td>Beam width (1/e&sup2;)</td><td>3.96 mm</td><td>7.75 mm</td></tr>
+  <tr><td>Parabolas</td><td colspan="2">Two Thorlabs MPD249-P01: 90&deg;, 101.6 mm reflected focal length</td></tr>
+  <tr><td>Light and scan</td><td colspan="2">900 nm, &plusmn;10&deg; (optical) on both axes</td></tr>
+</table>
+</div>
+
+<h2 id="in-raycrafter">OAPs in RayCrafter</h2>
+
+<p>
+  OAP systems can be <a href="mirrors-scanners.html#oap">built by hand</a> in RayCrafter, or loaded from the
+  <b>Instruments</b> menu (<a href="published-designs.html#parabolic">Parabolic scan engine</a>), then dismantled and modified. The
+  following screenshot shows such a relay.
+</p>
+
+<figure>
+  <a href="img/parabolic-relay-bench.png" title="Open full size"><img src="img/parabolic-relay-bench.png" alt="The relay on the bench: a scan mirror, two parabolas, a galvo and an ideal lens, above plots of the scanned spots, field curvature and Strehl ratio" loading="lazy" width="2330" height="1302"></a>
+  <figcaption>An OAP relay on the bench, with a 790&nbsp;nm beam. Below: the scanned spots, the field curvature and the Strehl ratio.</figcaption>
+</figure>
+
+<ul class="spaced-list">
+  <li>
+    The <b>oval</b> on the left is the first scan mirror, where the resonant scanner goes. It scans the beam in and out of the page, so no
+    scan is seen in this view.
+  </li>
+  <li>The first <b>angled line</b> is the first parabolic mirror, which focuses the beam.</li>
+  <li>
+    The <b>second parabola</b> collimates it again. The galvo is one focal length further on, and scans the beam in the
+    orthogonal direction, which is visible in this 2D view.
+  </li>
+  <li>Last is a <b>paraxial (ideal) lens</b>, which stands in for the scan lens and focuses the scan pattern.</li>
+</ul>
+
+<p>The arrangement is clearer in 3D:</p>
+
+<figure>
+  <a href="img/parabolic-relay-3d.png" title="Open full size"><img src="img/parabolic-relay-3d.png" alt="The relay in 3D: the beam goes from a scan mirror down to a parabola, across to the second parabola, up to the galvo and through a lens" loading="lazy" width="1476" height="630"></a>
+  <figcaption>The same relay in 3D. Light enters at the top left.</figcaption>
+</figure>
+
+<div class="note warn">
+  <p>
+    <b>The direction of the first scan is critical.</b> It must sweep the beam across the short axis of the parabolic
+    mirrors, at right angles to the plane in which they fold the light. Scanned the other way, the system behaves very
+    poorly: in these designs, the focus behind the scan lens moves by 57 to 81&nbsp;mm at &plusmn;10&deg;. The galvo comes
+    after the parabolas, so its scan never crosses them.
+  </p>
+</div>
+
+<h2 id="quality">The OAP relay generates a high-quality output</h2>
+
+<p>
+  The second parabola cancels nearly all the aberrations introduced by the first, and the relay adds
+  almost no field curvature. The <a href="analyses.html#strehl">Strehl ratio</a>, where 1 is perfect, is therefore high across the whole scan: at worst
+  1.00 for the 8&nbsp;kHz design and 0.95 for the 4&nbsp;kHz one, whose wider beam has a little spherical aberration
+  (<a href="usage-examples/parabolic-relay/comparison.html">side-by-side comparison</a>).
+</p>
+
+<p>
+  This sounds great, but for the aberrations to cancel, it would seem intuitive that the two
+  parabolas need to be very well aligned. How easy is that to achieve?
+</p>
+
+<h2 id="tolerances">Tolerancing the designs</h2>
+
+<p>
+  We use RayCrafter&rsquo;s <a href="results.html#tolerancing">tolerance analysis</a> to simulate build errors. It
+  generates many simulated builds and assesses the Strehl ratio across them. This is the summary for the
+  8&nbsp;kHz scanner:
+</p>
+
+<figure>
+  <a href="img/parabolic-relay-tolerance-8khz.png" title="Open full size"><img src="img/parabolic-relay-tolerance-8khz.png" alt="Tolerance summary for 8 kHz: 9 builds in 10 reach a Strehl ratio of 0.80; 1.000 as designed; 0.91 typical" loading="lazy" width="2396" height="970"></a>
+  <figcaption>The 8&nbsp;kHz design. <a href="usage-examples/parabolic-relay/tolerance_8kHz.html" style="display:inline">Full tolerance report</a>.</figcaption>
+</figure>
+
+<p>
+  The perfect design (no alignment errors and perfect optics) has a Strehl ratio of 1, which is
+  amazing. Build errors introduce aberrations, but 9 out of 10 builds still achieve at least
+  0.8 everywhere in the field. This is the widely accepted standard for &ldquo;close enough&rdquo; to diffraction-limited. How about the
+  4&nbsp;kHz resonant scanner?
+</p>
+
+<figure>
+  <a href="img/parabolic-relay-tolerance-4khz.png" title="Open full size"><img src="img/parabolic-relay-tolerance-4khz.png" alt="Tolerance summary for 4 kHz: 9 builds in 10 reach a Strehl ratio of only 0.19; 0.951 as designed; 0.34 typical" loading="lazy" width="2400" height="970"></a>
+  <figcaption>The 4&nbsp;kHz design. <a href="usage-examples/parabolic-relay/tolerance_4kHz.html" style="display:inline">Full tolerance report</a>.</figcaption>
+</figure>
+
+<p>
+  Whilst in theory this design achieves a Strehl ratio of 0.95, most builds are far, far worse: the
+  typical one reaches 0.34, and only 4% reach 0.8. It is likely the wider beam, but what exactly is going on? Let&rsquo;s connect Claude to RayCrafter
+  <a href="agents.html">through the MCP server</a> and get it to analyse the designs.
+</p>
+
+<h2 id="ai">Using AI to explain the difference</h2>
+
+<h3 id="question">Q.</h3>
+
+<blockquote class="chat">
+  <p>
+    In the currently open RayCrafter window is a parabolic scan mirror bench with two designs: an 8 kHz
+    reso scanner design and a 4 kHz reso scanner design. The latter has a large mirror and so a larger
+    beam. They both are theoretically &gt;0.9 Strehl, although the 4 kHz does have more spherical
+    aberration (e.g. see the open web comparison report). However, the really shocking thing is the
+    tolerance report. The 8 kHz scanner achieves Strehl 0.8 in 9/10 builds, but the 4 kHz scanner is
+    only <em>Strehl 0.19</em>. Presumably this is purely due to the larger beam, but why? Explain. In general,
+    what are the things to watch out for when building these?
+  </p>
+  <p>If it helps, give your reply as a web page with diagrams to illustrate your points.</p>
+</blockquote>
+
+<h3 id="answer">A.</h3>
+
+<blockquote class="chat answer">
+  <p>
+    Yes, it is the beam. Tilting a parabola leaves astigmatism, which grows with the square of the beam
+    width. The 4 kHz beam is 1.96 times wider, so the error is 3.8 times larger and, while small, costs
+    about 15 times more Strehl. The wide beam also has about a quarter of the depth of focus, so it
+    cannot hide the tilted focal plane that both designs get.
+  </p>
+  <p>
+    The 0.19 is for mirrors bolted in to &plusmn;10&prime; and never aligned. With four angular adjustments, every
+    simulated build recovered to at least 0.93.
+  </p>
+</blockquote>
+
+<p>Two take-home messages:</p>
+
+<ol class="steps">
+  <li>
+    <b>A wider beam is far harder to align than you might expect.</b> The wavefront error grows with the square of
+    the beam&rsquo;s width, and the lost Strehl with the square of that error.
+  </li>
+  <li>
+    <b>The tolerance analysis might be misleading,</b> as its errors may be unreasonably large. It assumed
+    that each mirror&rsquo;s angles are off by up to 10&prime; (arc-minutes; 60&prime; is 1&deg;), which is somewhat high if the mirrors are aligned
+    after mounting.
+  </li>
+</ol>
+
+<p>
+  If fine alignment brings the angular errors down to 3&prime;, 9 out of 10 builds reach a Strehl ratio of
+  at least about <b>0.71</b>, and the typical build reaches <b>0.84</b>. Claude also
+  produced a report that describes these issues in more detail, and how to do the alignment:
+</p>
+
+<figure>
+  <a href="usage-examples/parabolic-relay/why_4kHz_is_fussier.html" title="Read the report"><img src="img/parabolic-relay-ai-report.png" alt="The top of Claude&rsquo;s report: The 4 kHz relay isn&rsquo;t a worse design. It needs aligning, and the 8 kHz one mostly doesn&rsquo;t" loading="lazy" width="2350" height="872"></a>
+  <figcaption><a href="usage-examples/parabolic-relay/why_4kHz_is_fussier.html" style="display:inline">Read the full report</a>, written by Claude.</figcaption>
+</figure>
+
+<div class="note">
+  <p>
+    <b>What this leaves out.</b> The scan lens is ideal, the mirrors&rsquo; surfaces are perfect, and the alignment errors are
+    RayCrafter&rsquo;s assumptions. The tolerance results have not been checked against Zemax.
+  </p>
+</div>
+
+<h2 id="finally">Finally</h2>
+
+<p>
+  This analysis led to improvements in RayCrafter. The tolerance report now gives results
+  for both coarse and fine alignment of mirrors, says which adjustments are worth having, and no longer suggests a compensator (a gap to shim) that
+  does not help. See the <a href="usage-examples/parabolic-relay/tolerance_4kHz_fine_alignment.html">new report for the 4&nbsp;kHz design</a>. Its figures for
+  fine alignment, 0.70 and 0.83, differ slightly from those above because it simulates more builds.
+</p>
+
+<p>
+  The changes are in the development version from commit <a href="https://github.com/raycrafter-optical-design/raycrafter/commit/3e91a9092d1465b62fffb7be30e1abad36cdb43e"><code>3e91a909</code></a> and will be in RayCrafter v0.1.12
+  onwards.
+</p>
+
+<h2 id="files">Files and reports</h2>
+
+<ul class="pages">
+  <li><a href="usage-examples/parabolic-relay/parabolic_relay_4kHz_8kHz.raycrafter" download>RayCrafter project</a><span>Both designs, to open in RayCrafter.</span></li>
+  <li><a href="usage-examples/parabolic-relay/comparison.html">Design comparison</a><span>The two designs side by side, perfectly built.</span></li>
+  <li><a href="usage-examples/parabolic-relay/report_8kHz.html">Web report, 8 kHz</a><span>Every plot of the 8 kHz design, with a 3D view.</span></li>
+  <li><a href="usage-examples/parabolic-relay/report_4kHz.html">Web report, 4 kHz</a><span>Every plot of the 4 kHz design, with a 3D view.</span></li>
+  <li><a href="usage-examples/parabolic-relay/tolerance_8kHz.html">Tolerance report, 8 kHz</a><span>250 simulated builds, coarse alignment.</span></li>
+  <li><a href="usage-examples/parabolic-relay/tolerance_4kHz.html">Tolerance report, 4 kHz</a><span>250 simulated builds, coarse alignment.</span></li>
+  <li><a href="usage-examples/parabolic-relay/tolerance_4kHz_fine_alignment.html">New tolerance report, 4 kHz</a><span>From the improved version: coarse and fine alignment.</span></li>
+  <li><a href="usage-examples/parabolic-relay/why_4kHz_is_fussier.html">Claude&rsquo;s report</a><span>Why the 4 kHz relay is fussier, and how to align it.</span></li>
+</ul>
+<nav class="pager">
+  <a href="example-better-lens.html" rel="prev">← A better lens</a>
+  <a href="window.html" rel="next">The window →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>
