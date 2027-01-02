@@ -109,7 +109,7 @@
 <table>
   <tr><td><b>Scan mirrors</b></td><td>ScannerMAX Saturn 5B, 5 mm</td></tr>
   <tr><td><b>Scan</b></td><td>&plusmn;10&deg; (optical) on both axes</td></tr>
-  <tr><td><b>Beam</b></td><td>2.9 mm (1/e&sup2;), 555 nm</td></tr>
+  <tr><td><b>Beam</b></td><td>2.9 mm (1/e&sup2;), 920 nm, as for two-photon imaging of GFP</td></tr>
   <tr><td><b>Scan lens</b></td><td>f = 50 mm</td></tr>
   <tr><td><b>Tube lens</b></td><td>f = 150 mm, so the beam is made 3 times wider, to 8.7 mm</td></tr>
   <tr><td><b>Relay (relayed design only)</b></td><td>Two f = 50 mm lenses</td></tr>
@@ -194,34 +194,41 @@
 
 <p>
   Each 50&nbsp;mm ideal lens becomes a pair of Thorlabs AC508-100-A achromats, and the 150&nbsp;mm tube
-  lens a pair of AC508-300-AB achromats.
+  lens a pair of AC508-300-AB achromats. The gaps are set for the lenses&rsquo; focal lengths at 920&nbsp;nm.
 </p>
+
+<div class="note">
+  <p>
+    <b>Coatings.</b> The AC508-100-A has a coating for visible light. At 920&nbsp;nm, RayCrafter works out that the relayed
+    design passes only 42% of the light. To build this, use the AC508-100-B, with a near-infrared coating: it passes 87%, with the
+    same beam walk and somewhat lower Strehl ratios at the edges of the scan.
+  </p>
+</div>
 
 <h3 id="real-close-coupled">The close-coupled design with real lenses</h3>
 
 <figure>
-  <a href="img/scan-relay-plossl-close-coupled.png" title="Open full size"><img src="img/scan-relay-plossl-close-coupled.png" alt="The close-coupled design with two Pl&ouml;ssl pairs, above plots of its footprints, distortion and Strehl ratio over the scan" loading="lazy" width="2772" height="1324"></a>
-  <figcaption>Close-coupled mirrors with Pl&ouml;ssl pairs. Below: the footprints, the distortion and the Strehl ratio at each pair of scan angles, with field curvature ignored.</figcaption>
+  <a href="img/scan-relay-plossl-close-coupled.png" title="Open full size"><img src="img/scan-relay-plossl-close-coupled.png" alt="The close-coupled design with two Pl&ouml;ssl pairs, above plots of its footprints, distortion and Strehl ratio over the scan" loading="lazy" width="2876" height="1326"></a>
+  <figcaption>Close-coupled mirrors with Pl&ouml;ssl pairs. The image plane is where the beams move least. Below: the footprints, the distortion and the Strehl ratio at each pair of scan angles.</figcaption>
 </figure>
 
 <p>
   Real lenses have aberrations, especially off-axis. The footprints again show beam walk. The map
   of the <a href="analyses.html#strehl">Strehl ratio</a> (1 is perfect) against scan angle drops steeply
-  towards the edges. There is also field curvature: the focal plane is not flat but bowl-shaped. This map ignores it,
-  so something else is wrong too. We come back to this <a href="#quality">below</a>, but first: does relaying
+  towards the edges. We come back to this <a href="#quality">below</a>, but first: does relaying
   the mirrors work as well as it did with ideal lenses?
 </p>
 
 <h3 id="real-relayed">With the Pl&ouml;ssl relay, the beams cross too early</h3>
 
 <figure>
-  <a href="img/scan-relay-plossl-relayed.png" title="Open full size"><img src="img/scan-relay-plossl-relayed.png" alt="The relayed design with four Pl&ouml;ssl pairs, above plots of its footprints, distortion and Strehl ratio over the scan. The footprints nearly overlap" loading="lazy" width="2778" height="1334"></a>
+  <a href="img/scan-relay-plossl-relayed.png" title="Open full size"><img src="img/scan-relay-plossl-relayed.png" alt="The relayed design with four Pl&ouml;ssl pairs, above plots of its footprints, distortion and Strehl ratio over the scan. The footprints nearly overlap" loading="lazy" width="2876" height="1326"></a>
   <figcaption>Relayed mirrors with Pl&ouml;ssl pairs. The image plane has been moved closer to the tube lens, to where the beams move least.</figcaption>
 </figure>
 
 <p>
   In the relayed design, the beams from both mirrors should cross 1f behind the tube lens, which is 141&nbsp;mm from its
-  last surface. In fact both cross too early at &plusmn;10&deg;: at 119&nbsp;mm for the first mirror and 133&nbsp;mm for the
+  last surface. In fact both cross too early at &plusmn;10&deg;: at 119&nbsp;mm for the first mirror and 134&nbsp;mm for the
   second. (In the close-coupled design they never cross at one place: the beams from the first mirror cross at 96&nbsp;mm and
   those from the second at 171&nbsp;mm, either side of 1f.) The components are correctly laid out, so what is going on? It
   turns out that the 1f rule is exact only for small angles:
@@ -230,9 +237,9 @@
 <div class="table">
 <table>
   <tr><th>Scan angle (optical)</th><th>First mirror: beam crosses</th><th>Second mirror: beam crosses</th></tr>
-  <tr><td>&plusmn;1&deg;</td><td>0.2 mm before 1f</td><td>0.05 mm before 1f</td></tr>
-  <tr><td>&plusmn;5&deg;</td><td>5.3 mm before</td><td>1.8 mm before</td></tr>
-  <tr><td>&plusmn;10&deg;</td><td>21.6 mm before</td><td>7.3 mm before</td></tr>
+  <tr><td>&plusmn;1&deg;</td><td>0.2 mm before 1f</td><td>0.07 mm before 1f</td></tr>
+  <tr><td>&plusmn;5&deg;</td><td>5.6 mm before</td><td>1.9 mm before</td></tr>
+  <tr><td>&plusmn;10&deg;</td><td>22.5 mm before</td><td>7.6 mm before</td></tr>
 </table>
 </div>
 
@@ -252,18 +259,18 @@
 <div class="table">
 <table>
   <tr><th>Back aperture at</th><th>Largest beam movement, relayed</th></tr>
-  <tr><td>1f behind the tube lens</td><td>1.95 mm</td></tr>
-  <tr><td>About 18 mm closer</td><td>0.69 mm</td></tr>
+  <tr><td>1f behind the tube lens</td><td>2.0 mm</td></tr>
+  <tr><td>About 19 mm closer</td><td>0.7 mm</td></tr>
 </table>
 </div>
 
 <figure class="small">
-  <a href="img/scan-relay-plossl-footprints-1f.png" title="Open full size"><img src="img/scan-relay-plossl-footprints-1f.png" alt="Footprints of the relayed Pl&ouml;ssl design 1f behind the tube lens: nine rings, clearly apart" loading="lazy" width="882" height="678"></a>
-  <figcaption>The relayed design 1f behind the tube lens. Compare the footprints in the screenshot above, about 18&nbsp;mm closer.</figcaption>
+  <a href="img/scan-relay-plossl-footprints-1f.png" title="Open full size"><img src="img/scan-relay-plossl-footprints-1f.png" alt="Footprints of the relayed Pl&ouml;ssl design 1f behind the tube lens: nine rings, clearly apart" loading="lazy" width="882" height="714"></a>
+  <figcaption>The relayed design 1f behind the tube lens. Compare the footprints in the screenshot above, about 19&nbsp;mm closer.</figcaption>
 </figure>
 
 <p>
-  The close-coupled design with Pl&ouml;ssls still has a lot more beam walk than that (3.4&nbsp;mm at 1f, and 3.2&nbsp;mm at
+  The close-coupled design with Pl&ouml;ssls still has a lot more beam walk than that (3.4&nbsp;mm at 1f, and 3.1&nbsp;mm at
   best), so relaying still wins clearly, as long as you look for the best place.
 </p>
 
@@ -271,82 +278,68 @@
 
 <p>
   Pupil aberration moves the beam on the back aperture, but it doesn&rsquo;t blur the image. Something else does, because
-  away from the centre the Strehl ratio is terrible. These values are for a flat focal plane, so field curvature
-  counts against them:
+  the Strehl ratio falls a long way at the edges of the scan:
 </p>
 
 <div class="table">
 <table>
   <tr><th>Scan position (first mirror, second mirror)</th><th>Close-coupled</th><th>Relayed</th></tr>
-  <tr><td>Centre</td><td>0.59</td><td>0.86</td></tr>
-  <tr><td>Second mirror at 10&deg; (0&deg;, 10&deg;)</td><td>0.33</td><td>0.25</td></tr>
-  <tr><td>First mirror at 10&deg; (10&deg;, 0&deg;)</td><td>0.30</td><td>0.06</td></tr>
-  <tr><td>Corner (10&deg;, 10&deg;)</td><td>0.06</td><td>0.07</td></tr>
+  <tr><td>Centre</td><td>1.00</td><td>1.00</td></tr>
+  <tr><td>Second mirror at 10&deg; (0&deg;, 10&deg;)</td><td>0.68</td><td>0.63</td></tr>
+  <tr><td>First mirror at 10&deg; (10&deg;, 0&deg;)</td><td>0.65</td><td>0.22</td></tr>
+  <tr><td>Corner (10&deg;, 10&deg;)</td><td>0.26</td><td>0.22</td></tr>
 </table>
 </div>
+
+<p>
+  <b>Field curvature is not the reason.</b> These lenses do have a curved focal plane, but in a scanning
+  microscope this only makes the imaging plane bowl-shaped: each point can be sharp, at a slightly different depth. In thick tissue
+  this may well go unnoticed. So all the Strehl ratios on this page ignore field curvature, and any tilt of the focal plane,
+  by giving each scan point its own focus.
+</p>
 
 <p>The Zernike panel, which splits the wavefront error into its kinds, gives the answer: <b>astigmatism</b>.</p>
 
 <figure class="small">
-  <a href="img/scan-relay-plossl-zernike.png" title="Open full size"><img src="img/scan-relay-plossl-zernike.png" alt="Bar chart of Zernike coefficients: bars 5 and 6, astigmatism, are by far the largest of the blue bars" loading="lazy" width="882" height="678"></a>
+  <a href="img/scan-relay-plossl-zernike.png" title="Open full size"><img src="img/scan-relay-plossl-zernike.png" alt="Bar chart of Zernike coefficients: bars 5 and 6, astigmatism, are by far the largest of the blue bars" loading="lazy" width="882" height="714"></a>
   <figcaption>The relayed design at a corner of the scan. Bars 5 and 6 are astigmatism, and bar 4 is defocus. Bars 7 and 8 (coma) and 11 (spherical aberration) are tiny.</figcaption>
 </figure>
 
 <p>
-  At the corner of the relayed scan, astigmatism is 0.76 waves RMS. For comparison, a system is usually called
-  diffraction-limited below about 0.07. Coma and spherical aberration are only 0.01 and 0.02 waves. The astigmatism comes
-  mostly from the 50&nbsp;mm Pl&ouml;ssls. Each adds about 0.23 waves at 10&deg;, and it all adds up:
+  At the corner of the relayed scan, astigmatism is 0.41 waves RMS. For comparison, a system is usually called
+  diffraction-limited below about 0.07. Coma and spherical aberration are only about 0.01 waves each. The astigmatism comes
+  mostly from the 50&nbsp;mm Pl&ouml;ssls. Each adds about 0.12 waves at 10&deg;, and it all adds up:
 </p>
 
 <div class="table">
 <table>
   <tr><th>Part</th><th>Astigmatism at 10&deg;</th></tr>
-  <tr><td>The two relay lenses (first mirror only)</td><td>0.46 waves</td></tr>
-  <tr><td>Scan lens</td><td>about 0.23 waves</td></tr>
-  <tr><td>Tube lens</td><td>about 0.05 waves</td></tr>
+  <tr><td>The two relay lenses (first mirror only)</td><td>0.25 waves</td></tr>
+  <tr><td>Scan lens</td><td>about 0.12 waves</td></tr>
+  <tr><td>Tube lens</td><td>about 0.03 waves</td></tr>
 </table>
 </div>
 
 <p>
   This is the price of the relay. It keeps the beam still, but adds two more lenses to the first mirror&rsquo;s path, and
-  the Strehl ratio there drops from 0.30 to 0.06.
+  the Strehl ratio there drops from 0.65 to 0.22.
 </p>
 
-<h2 id="field-curvature">Does field curvature matter?</h2>
-
 <p>
-  On a flat camera, field curvature defocuses the edges of the image, and the Strehl ratio is right to count this as blur. In
-  a scanning microscope, it only makes the imaging plane bowl-shaped: each point can be sharp, but at a slightly different depth.
-  In thick tissue this may well go unnoticed. RayCrafter can therefore ignore field curvature, and any tilt of the focal plane,
-  by giving each scan point its own focus. For two-photon imaging in thick tissue, this is the fairer comparison:
-</p>
-
-<div class="table">
-<table>
-  <tr><th rowspan="2">Scan position</th><th colspan="2">Close-coupled</th><th colspan="2">Relayed</th></tr>
-  <tr><th>Flat plane</th><th>Own focus</th><th>Flat plane</th><th>Own focus</th></tr>
-  <tr><td>Centre</td><td>0.59</td><td>0.99</td><td>0.86</td><td>0.99</td></tr>
-  <tr><td>Second mirror at 10&deg;</td><td>0.33</td><td>0.34</td><td>0.25</td><td>0.33</td></tr>
-  <tr><td>First mirror at 10&deg;</td><td>0.30</td><td>0.33</td><td>0.06</td><td>0.11</td></tr>
-  <tr><td>Corner</td><td>0.06</td><td>0.14</td><td>0.07</td><td>0.12</td></tr>
-</table>
-</div>
-
-<p>
-  The centre becomes almost perfect in both cases, as its main problem was a small focus error. The other positions do not
-  improve by much, because <b>astigmatism can&rsquo;t be focused away</b>. Rays in two perpendicular directions across
+  Unlike field curvature, <b>astigmatism can&rsquo;t be focused away</b>. Rays in two perpendicular directions across
   the beam come to a focus at different depths, so no depth gives a sharp spot. The field curvature plots show those two
-  depths as separate curves, T (tangential) and S (sagittal):
+  depths as separate curves, T (tangential) and S (sagittal), as the first mirror scans. The gap between them is the
+  astigmatism:
 </p>
 
 <div class="pair">
 <figure>
-  <a href="img/scan-relay-plossl-close-coupled-curvature.png" title="Open full size"><img src="img/scan-relay-plossl-close-coupled-curvature.png" alt="Field curvature of the close-coupled design: the T and S curves are up to about 630 micrometres apart" loading="lazy" width="906" height="712"></a>
-  <figcaption>Close-coupled.</figcaption>
+  <a href="img/scan-relay-plossl-close-coupled-curvature.png" title="Open full size"><img src="img/scan-relay-plossl-close-coupled-curvature.png" alt="Field curvature of the close-coupled design: the T and S curves spread to about 0.6 millimetres apart at 10 degrees" loading="lazy" width="936" height="714"></a>
+  <figcaption>Close-coupled: 0.6&nbsp;mm apart at 10&deg;. The light leaves the tube lens collimated, so both plots are taken with the evaluation plane at the focus between the scan and tube lenses.</figcaption>
 </figure>
 <figure>
-  <a href="img/scan-relay-plossl-relayed-curvature.png" title="Open full size"><img src="img/scan-relay-plossl-relayed-curvature.png" alt="Field curvature of the relayed design: the T and S curves are up to about 1.4 millimetres apart" loading="lazy" width="908" height="696"></a>
-  <figcaption>Relayed. Note the larger scale: millimetres, not micrometres.</figcaption>
+  <a href="img/scan-relay-plossl-relayed-curvature.png" title="Open full size"><img src="img/scan-relay-plossl-relayed-curvature.png" alt="Field curvature of the relayed design: the T and S curves spread to about 1.8 millimetres apart at 10 degrees" loading="lazy" width="936" height="714"></a>
+  <figcaption>Relayed: 1.8&nbsp;mm apart at 10&deg;. Note the larger scale: millimetres, not micrometres.</figcaption>
 </figure>
 </div>
 
@@ -362,7 +355,7 @@
 
 <ol class="steps">
   <li>
-    <b>Relaying the mirrors works.</b> With ideal lenses the beam stays still. With real ones it moves, but still about 5
+    <b>Relaying the mirrors works.</b> With ideal lenses the beam stays still. With real ones it moves, but still more than 4
     times less than with close-coupled mirrors.
   </li>
   <li>
@@ -374,7 +367,7 @@
   </li>
   <li>
     <b>Simple 50&nbsp;mm Pl&ouml;ssls are not good enough at &plusmn;10&deg;.</b> You can scan less, as both problems shrink with
-    the square of the angle: at 5&deg; on the first mirror, the relayed design has a Strehl ratio of 0.54 (own focus). Or use a
+    the square of the angle: within &plusmn;5&deg; on both mirrors, the relayed design keeps a Strehl ratio of at least 0.83. Or use a
     narrower beam, longer focal lengths or better-corrected scan lenses.
   </li>
   <li>

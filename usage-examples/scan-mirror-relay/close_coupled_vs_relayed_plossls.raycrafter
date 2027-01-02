@@ -77,7 +77,7 @@
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
-      "front_z_mm": 74.09552142603904,
+      "front_z_mm": 74.36290543743638,
       "flipped": true,
       "surfaces": [
         {
@@ -131,7 +131,7 @@
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
-      "front_z_mm": 95.09552142603908,
+      "front_z_mm": 95.36290543743642,
       "flipped": false,
       "surfaces": [
         {
@@ -185,7 +185,7 @@
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
-      "front_z_mm": 191.47448374120444,
+      "front_z_mm": 192.27663577539647,
       "flipped": true,
       "surfaces": [
         {
@@ -239,7 +239,7 @@
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
-      "front_z_mm": 212.47448374120444,
+      "front_z_mm": 213.27663577539647,
       "flipped": false,
       "surfaces": [
         {
@@ -287,7 +287,7 @@
     },
     {
       "type": "fold_mirror",
-      "front_z_mm": 270.6639648987871,
+      "front_z_mm": 271.7335009443765,
       "incidence_deg": 45.0,
       "turn_deg": 270.0,
       "shape": "polygon",
@@ -359,7 +359,7 @@
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
-      "front_z_mm": 308.8534460563698,
+      "front_z_mm": 310.1903661133565,
       "flipped": true,
       "surfaces": [
         {
@@ -413,7 +413,7 @@
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
-      "front_z_mm": 329.8534460563698,
+      "front_z_mm": 331.1903661133565,
       "flipped": false,
       "surfaces": [
         {
@@ -467,7 +467,7 @@
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
-      "front_z_mm": 528.7324379410244,
+      "front_z_mm": 530.9032554859558,
       "flipped": true,
       "surfaces": [
         {
@@ -521,7 +521,7 @@
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
-      "front_z_mm": 542.7324379410244,
+      "front_z_mm": 544.9032554859558,
       "flipped": false,
       "surfaces": [
         {
@@ -594,7 +594,7 @@
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
-      "wavelength_nm": 555.0,
+      "wavelength_nm": 920.0,
       "colour": null,
       "round_across_beam": false,
       "angle_x_deg": 0.0,
@@ -618,7 +618,7 @@
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
-      "wavelength_nm": 555.0,
+      "wavelength_nm": 920.0,
       "colour": null,
       "round_across_beam": false,
       "angle_x_deg": 0.0,
@@ -642,7 +642,7 @@
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
-      "wavelength_nm": 555.0,
+      "wavelength_nm": 920.0,
       "colour": null,
       "round_across_beam": false,
       "angle_x_deg": 0.0,
@@ -666,7 +666,7 @@
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
-      "wavelength_nm": 555.0,
+      "wavelength_nm": 920.0,
       "colour": null,
       "round_across_beam": false,
       "angle_x_deg": 0.0,
@@ -690,7 +690,7 @@
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
-      "wavelength_nm": 555.0,
+      "wavelength_nm": 920.0,
       "colour": null,
       "round_across_beam": false,
       "angle_x_deg": 0.0,
@@ -714,7 +714,7 @@
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
-      "wavelength_nm": 555.0,
+      "wavelength_nm": 920.0,
       "colour": null,
       "round_across_beam": false,
       "angle_x_deg": 0.0,
@@ -738,7 +738,7 @@
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
-      "wavelength_nm": 555.0,
+      "wavelength_nm": 920.0,
       "colour": null,
       "round_across_beam": false,
       "angle_x_deg": 0.0,
@@ -762,7 +762,7 @@
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
-      "wavelength_nm": 555.0,
+      "wavelength_nm": 920.0,
       "colour": null,
       "round_across_beam": false,
       "angle_x_deg": 0.0,
@@ -786,7 +786,7 @@
       "angle_deg": 0.0,
       "vergence_dioptres": 0.0,
       "offset_mm": 0.0,
-      "wavelength_nm": 555.0,
+      "wavelength_nm": 920.0,
       "colour": null,
       "round_across_beam": false,
       "angle_x_deg": 0.0,
@@ -806,7 +806,7 @@
     }
   ],
   "selected_field": 0,
-  "image_z_mm": 677.7,
+  "image_z_mm": 679.7592796895751,
   "image_tangential_radius_mm": null,
   "image_sagittal_radius_mm": null,
   "image_conic": 0.0,
@@ -1006,7 +1006,7 @@
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 74.09552142603907,
+            "front_z_mm": 74.36290543743638,
             "flipped": true,
             "surfaces": [
               {
@@ -1060,7 +1060,7 @@
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 95.09552142603908,
+            "front_z_mm": 95.3629054374364,
             "flipped": false,
             "surfaces": [
               {
@@ -1114,7 +1114,7 @@
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 294.1505003490255,
+            "front_z_mm": 295.07579481003575,
             "flipped": true,
             "surfaces": [
               {
@@ -1168,7 +1168,7 @@
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 308.1505003490255,
+            "front_z_mm": 309.07579481003575,
             "flipped": false,
             "surfaces": [
               {
@@ -1237,7 +1237,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -1261,7 +1261,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -1285,7 +1285,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -1309,7 +1309,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -1333,7 +1333,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -1357,7 +1357,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -1381,7 +1381,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -1405,7 +1405,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -1429,7 +1429,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -1449,7 +1449,7 @@
           }
         ],
         "selected_field": 0,
-        "image_z_mm": 466.4,
+        "image_z_mm": 447.83181901365504,
         "image_tangential_radius_mm": null,
         "image_sagittal_radius_mm": null,
         "image_conic": 0.0,
@@ -1583,7 +1583,7 @@
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 74.09552142603904,
+            "front_z_mm": 74.36290543743638,
             "flipped": true,
             "surfaces": [
               {
@@ -1637,7 +1637,7 @@
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 95.09552142603908,
+            "front_z_mm": 95.36290543743642,
             "flipped": false,
             "surfaces": [
               {
@@ -1691,7 +1691,7 @@
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 191.47448374120444,
+            "front_z_mm": 192.27663577539647,
             "flipped": true,
             "surfaces": [
               {
@@ -1745,7 +1745,7 @@
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 212.47448374120444,
+            "front_z_mm": 213.27663577539647,
             "flipped": false,
             "surfaces": [
               {
@@ -1793,7 +1793,7 @@
           },
           {
             "type": "fold_mirror",
-            "front_z_mm": 270.6639648987871,
+            "front_z_mm": 271.7335009443765,
             "incidence_deg": 45.0,
             "turn_deg": 270.0,
             "shape": "polygon",
@@ -1865,7 +1865,7 @@
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 308.8534460563698,
+            "front_z_mm": 310.1903661133565,
             "flipped": true,
             "surfaces": [
               {
@@ -1919,7 +1919,7 @@
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 329.8534460563698,
+            "front_z_mm": 331.1903661133565,
             "flipped": false,
             "surfaces": [
               {
@@ -1973,7 +1973,7 @@
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 528.7324379410244,
+            "front_z_mm": 530.9032554859558,
             "flipped": true,
             "surfaces": [
               {
@@ -2027,7 +2027,7 @@
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 542.7324379410244,
+            "front_z_mm": 544.9032554859558,
             "flipped": false,
             "surfaces": [
               {
@@ -2100,7 +2100,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -2124,7 +2124,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -2148,7 +2148,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -2172,7 +2172,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -2196,7 +2196,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -2220,7 +2220,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -2244,7 +2244,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -2268,7 +2268,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -2292,7 +2292,7 @@
             "angle_deg": 0.0,
             "vergence_dioptres": 0.0,
             "offset_mm": 0.0,
-            "wavelength_nm": 555.0,
+            "wavelength_nm": 920.0,
             "colour": null,
             "round_across_beam": false,
             "angle_x_deg": 0.0,
@@ -2312,7 +2312,7 @@
           }
         ],
         "selected_field": 0,
-        "image_z_mm": 677.7,
+        "image_z_mm": 679.7592796895751,
         "image_tangential_radius_mm": null,
         "image_sagittal_radius_mm": null,
         "image_conic": 0.0,
