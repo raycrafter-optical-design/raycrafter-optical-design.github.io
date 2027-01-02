@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A full scan engine · RayCrafter docs</title>
+<meta name="description" content="A case study: designing the scan lens and tube lens that follow a parabolic scan relay, for the flattest field from 750 to 1050 nm. A Plössl, a Thorlabs scan lens and the optimiser compared.">
+<meta property="og:title" content="A full scan engine">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="A case study: designing the scan lens and tube lens that follow a parabolic scan relay, for the flattest field from 750 to 1050 nm. A Plössl, a Thorlabs scan lens and the optimiser compared.">
+<meta property="og:url" content="https://raycrafter.org/usage-oap-scan-engine.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <a href="guide.html">Contents</a>
+  <details open>
+  <summary>Start here</summary>
+  <a href="first-design.html">Your first design</a>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  <a href="example-better-lens.html">A better lens</a>
+  </details>
+  <details open>
+  <summary>Usage examples</summary>
+  <a href="usage-scan-mirror-relay.html">Close-coupled or relayed mirrors</a>
+  <a href="usage-parabolic-relay.html">Parabolic scan relays</a>
+  <a href="usage-lens-relay.html">Lenses or parabolas?</a>
+  <a href="usage-oap-scan-engine.html" class="here">A full scan engine</a>
+  </details>
+  <details open>
+  <summary>Reference</summary>
+  <a href="window.html">The window</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="objective.html">Objective from a datasheet</a>
+  <a href="lenses.html">Catalogue lenses</a>
+  <a href="black-boxes.html">Black boxes</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="lasers-scanning.html">Lasers and scanning</a>
+  <a href="double-pass.html">Sending the light back</a>
+  <a href="polarisation.html">Polarisation and beam splitter cubes</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="optimisers.html">Optimisers</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
+  <a href="published-designs.html">Published designs</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+  </details>
+</nav>
+<script src="sidenav.js"></script>
+<main>
+<h1>Case study: a full scan engine behind a parabolic relay</h1>
+
+<p class="lead">
+  A <a href="usage-parabolic-relay.html">parabolic relay</a> passes a resonant scan on almost perfectly, and it is the one to choose <a href="usage-lens-relay.html">if the field must be flat</a>. After it, the scan lens and tube lens decide how good the image is.
+  Here Claude designs that pair three ways, from a Pl&ouml;ssl, from a Thorlabs scan lens and with RayCrafter&rsquo;s optimiser, and looks for the flattest field at the sample.
+</p>
+
+<div class="note">
+  <p><b>Follow along.</b> All six designs are in <a href="usage-examples/oap-scan-engine/oap_scan_engine.raycrafter" download>one RayCrafter project</a>. Choose between them in the design bar.</p>
+</div>
+
+<ul class="figures">
+  <li><b>0.91</b><span>Strehl ratio of a typical build of the best design, at the worst angle and wavelength</span></li>
+  <li><b>0.9&nbsp;&micro;m</b><span>most that its focal plane bows, over a field 1.36&nbsp;mm wide</span></li>
+  <li><b>6</b><span>catalogue lenses, none of them custom</span></li>
+</ul>
+
+<h2 id="question">The question</h2>
+
+<p>This is what Claude was asked. It did all the work on this page, including the writing.</p>
+
+<blockquote class="chat">
+  <p>
+    Design a scan lens and tube lens combination that retains a field that is as flat as possible at the sample after the 4&nbsp;kHz OAP relay from the previous case study pages.
+    Use a datasheet objective with a 12.5&nbsp;mm focal length. You should explore and discuss at least three cases. One with a suitable ThorLabs scan lens, one with a Plossl scan lens,
+    and the best you can find with the optimiser search. We want to image between 750&nbsp;nm and 1050&nbsp;nm. We are unlikely to want to image with multiple excitation wavelengths at once.
+  </p>
+</blockquote>
+
+<h2 id="answer">The short answer</h2>
+
+<ul class="spaced-list">
+  <li><b>Build the optimiser&rsquo;s six-lens design.</b> It is sharp over the whole field at every wavelength, and all its simulated builds stay sharp. Three of the other designs bow slightly less, but all three are less sharp once built.</li>
+  <li><b>The Thorlabs LSM54-850 is a good second choice, with a tube lens made for it.</b> It is the shortest design and nearly as sharp on paper, but it is much more sensitive to alignment.</li>
+  <li><b>Pl&ouml;ssls are only good in the middle.</b> They are sharp to about 0.45&ndash;0.55&nbsp;mm from the centre. Astigmatism, not field curvature, spoils the rest.</li>
+</ul>
+
+<h2 id="specification">What the lenses must do</h2>
+
+<figure>
+  <a href="img/oap-engine-layout.svg" title="Open full size"><img src="img/oap-engine-layout.svg" alt="Two scan mirrors with two parabolas between them, then a scan lens, a tube lens and an objective" loading="lazy" width="1000" height="330"></a>
+  <figcaption>The light path, straightened out and not to scale. Blue: the beam moved by the resonant scanner. Orange: by the galvo.</figcaption>
+</figure>
+
+<div class="table"><table>
+  <tr><th>Part</th><th>Value</th><th>Why</th></tr>
+  <tr><td>Beam on the scanners</td><td>7.7&nbsp;mm (1/e&sup2;)</td><td>As in the 4&nbsp;kHz relay</td></tr>
+  <tr><td>Objective</td><td>16&times;, NA&nbsp;0.8, water; focal length 12.5&nbsp;mm</td><td>An <a href="objective.html">objective from a datasheet</a>, like a Nikon 16&times;</td></tr>
+  <tr><td>Back aperture</td><td>20&nbsp;mm</td><td>2 &times; 12.5&nbsp;mm &times; 0.8</td></tr>
+  <tr><td>Magnification</td><td>2.6&times;</td><td>20&nbsp;mm &divide; 7.7&nbsp;mm</td></tr>
+  <tr><td>Field</td><td>1.375&nbsp;mm in diameter</td><td>A field number of 22, divided by 16</td></tr>
+  <tr><td>Scan angle</td><td>&plusmn;8.1&deg;</td><td>What covers that field at 2.6&times;. The scanner can do &plusmn;10&deg;, but the objective cannot use it</td></tr>
+  <tr><td>Wavelength</td><td>750&ndash;1050&nbsp;nm, one at a time</td><td>So each may be refocused</td></tr>
+</table></div>
+
+<h3>What counts as flat?</h3>
+
+<p>
+  A curved focal plane means that the edge of the image comes from a different depth than the middle. What matters is how that compares with the depth that two-photon excitation reaches anyway.
+  At NA&nbsp;0.8 the two-photon spot is 1.9&nbsp;&micro;m long at 750&nbsp;nm and 2.6&nbsp;&micro;m at 1050&nbsp;nm (full width at half maximum). A bow well below that is hard to see in an image.
+</p>
+
+<h3>Can the relay be left out?</h3>
+
+<p>
+  Yes, for choosing the lenses. Only the resonant scan goes through the parabolas, so any harm they did would show as a difference between the two scan directions.
+  In all six designs the two directions agree to within 0.005 in Strehl ratio and 0.02&nbsp;&micro;m in focus. The lenses were therefore searched for on their own, then put behind the relay for every result below except the simulated builds.
+  This holds for well-aligned parabolas: see <a href="usage-parabolic-relay.html">how to get them there</a>.
+</p>
+
+<h2 id="plossl">Case 1: a Pl&ouml;ssl scan lens</h2>
+
+<p>
+  A Pl&ouml;ssl is two identical achromats, face to face. Two AC508-150-B make a 77&nbsp;mm scan lens, which gives exactly 2.6&times; with the Thorlabs TL200-2P2 tube lens.
+</p>
+
+<figure>
+  <a href="img/oap-engine-plossl-bench.png" title="Open full size"><img src="img/oap-engine-plossl-bench.png" alt="The Plössl design in RayCrafter, with its field of view, field curvature and a map of the Strehl ratio" loading="lazy" width="2798" height="1528"></a>
+  <figcaption>The Pl&ouml;ssl and TL200-2P2 at 900&nbsp;nm. In the middle plot the T and S foci part company towards the edge: that is astigmatism. In the map, squares with an outline are sharp (0.8 or more). Rays are drawn to the beam&rsquo;s 1/e&sup2; width. The analysis below uses the full Gaussian beam.</figcaption>
+</figure>
+
+<p>
+  The middle is excellent, but at the edge the Strehl ratio falls to 0.55 at 900&nbsp;nm, even when refocused there. The focal plane bows by 1.2&ndash;1.4&nbsp;&micro;m.
+  A better tube lens does not help: with an ideal one the edge is no sharper. The Pl&ouml;ssl itself is the limit.
+</p>
+<p>
+  <b>A flatter variant.</b> Two Pl&ouml;ssls with longer focal lengths, a pair of AC508-180-AB and a pair of AC508-500-B, bow by only 0.4&ndash;0.5&nbsp;&micro;m. That makes this one of the flattest designs here.
+  It is no sharper at the edge, though, which shows that <b>a flat field is not the same as a sharp one</b>. Its T and S foci err in opposite directions, so their average stays flat while the spot blurs.
+</p>
+
+<h2 id="thorlabs">Case 2: a Thorlabs scan lens</h2>
+
+<p>
+  RayCrafter has five Thorlabs scan lenses as <a href="black-boxes.html">black boxes</a>. These were the candidates:
+</p>
+
+<div class="table"><table>
+  <tr><th>Scan lens</th><th>Focal length</th><th>Result with this beam</th></tr>
+  <tr><td><b>LSM54-850</b></td><td>54&nbsp;mm</td><td>The best: 0.89 at the edge at 900&nbsp;nm</td></tr>
+  <tr><td>LSM54-1050</td><td>54&nbsp;mm</td><td>The same in RayCrafter, but coated for longer wavelengths</td></tr>
+  <tr><td>SL50-2P2</td><td>50&nbsp;mm</td><td>0.54 at the edge: the 7.7&nbsp;mm beam is too wide for it</td></tr>
+  <tr><td>LSM04-BB</td><td>54&nbsp;mm</td><td>0.48 at the edge</td></tr>
+  <tr><td>FTH100-1064</td><td>100&nbsp;mm</td><td>Not tried: made for 1064&nbsp;nm only</td></tr>
+</table></div>
+<p>Each was tried with an ideal tube lens, so that only the scan lens counts, and refocused at the edge.</p>
+
+<h3>With a tube lens made for it</h3>
+
+<p>
+  A 54&nbsp;mm scan lens needs a tube lens of about 140&nbsp;mm, which is not sold ready-made. The <a href="optimisers.html">tube lens search</a> found several made of three catalogue lenses (<a href="usage-examples/oap-scan-engine/tube_lens_140mm_for_LSM54.raysearch" download>open the results</a>).
+  Three of its ten designs were tried behind this scan lens. The best there was only seventh in the search&rsquo;s own list, so it pays to try more than the first. It is an LC1611-B, an AC508-150-B and an Edmund 47319.
+</p>
+
+<figure>
+  <a href="img/oap-engine-lsm54-bench.png" title="Open full size"><img src="img/oap-engine-lsm54-bench.png" alt="The LSM54-850 with three lenses as a tube lens, in RayCrafter" loading="lazy" width="2798" height="1528"></a>
+  <figcaption>The LSM54-850 with its three-lens tube lens at 900&nbsp;nm. T and S now stay together, so what is left at the edge is mostly field curvature. The map is for one flat plane, in focus in the middle. Rays are drawn to the beam&rsquo;s 1/e&sup2; width. The analysis below uses the full Gaussian beam.</figcaption>
+</figure>
+
+<p>
+  Refocused at the edge, it reaches 0.86 at 750&nbsp;nm and 0.96 or more from 900&nbsp;nm up. It bows by 0.6&ndash;1.2&nbsp;&micro;m. The scanner has to stand only 18&nbsp;mm from the lens, so check that your mount fits.
+</p>
+
+<h3>With both lenses bought</h3>
+
+<p>
+  The LSM54-850 with the TL200-2P2 needs no assembly and bows by 0.8&nbsp;&micro;m at most. But it magnifies 3.7&times;, which makes the beam too wide for the objective.
+  Only 63&nbsp;% of the light gets through the back aperture, against 83&ndash;86&nbsp;% for the others, and even at &plusmn;10&deg; the field is 1.18&nbsp;mm wide. It suits a smaller beam better.
+</p>
+
+<h2 id="optimiser">Case 3: the optimiser</h2>
+
+<p>
+  The <b>Scan and tube lens together</b> search was given the values in the table above, up to six lenses, a length of up to 750&nbsp;mm and <b>a flat focal plane</b>.
+  It was limited to scan lenses of 60&ndash;90&nbsp;mm. Longer focal lengths make a flatter field, and beyond about 85&nbsp;mm the scan no longer fits well through two-inch lenses.
+  The search took half an hour on a laptop. To see everything it found, <a href="usage-examples/oap-scan-engine/scan_and_tube_flat_field.raysearch" download>download the results</a> and choose <b>Open results&hellip;</b> in the optimiser window.
+</p>
+
+<figure>
+  <a href="img/oap-engine-optimiser-window.png" title="Open full size"><img src="img/oap-engine-optimiser-window.png" alt="The optimiser window with its list of designs and the details of the best" loading="lazy" width="2560" height="2000"></a>
+  <figcaption>The result. The small histograms are simulated builds. <b>Each chosen alone</b> is the best scan lens with the best tube lens, each searched for separately.</figcaption>
+</figure>
+
+<p>
+  Three designs are equally good. The one used here is the first. Designing the two lenses together matters: the best separate choices reach 0.67 in practice, this pair 0.91.
+</p>
+
+<figure>
+  <a href="img/oap-engine-optimiser-bench-1e2-rays.png" title="Open full size"><img src="img/oap-engine-optimiser-bench-1e2-rays.png" alt="The optimiser's best design behind the parabolic relay, in RayCrafter" loading="lazy" width="2792" height="1564"></a>
+  <figcaption>The winner behind the relay at 900&nbsp;nm. T and S stay within 0.3&nbsp;&micro;m of each other. The corners without light lie outside the objective&rsquo;s field. Rays are drawn to the beam&rsquo;s 1/e&sup2; width, which just fills the 20&nbsp;mm back aperture. The analysis below uses the full Gaussian beam.</figcaption>
+</figure>
+
+<p>
+  The small negative lens near the focus between the two groups is the trick. The beam is narrow there, so this lens hardly changes the magnification, but it bends the focal plane back towards flat.
+</p>
+
+<h3>The parts</h3>
+
+<div class="table"><table>
+  <tr><th>Part</th><th>Way round</th><th>Distance to it</th></tr>
+  <tr><td>Thorlabs AC508-300-AB</td><td>turned round</td><td>120.4&nbsp;mm from the galvo</td></tr>
+  <tr><td>Edmund 47319</td><td>as in the catalogue</td><td>14.1&nbsp;mm</td></tr>
+  <tr><td>Thorlabs LE1613-B</td><td>as in the catalogue</td><td>5.5&nbsp;mm</td></tr>
+  <tr><td>Thorlabs LC4513-B</td><td>as in the catalogue</td><td>98.4&nbsp;mm</td></tr>
+  <tr><td>Thorlabs ACT508-200-B</td><td>turned round</td><td>89.2&nbsp;mm</td></tr>
+  <tr><td>Thorlabs LA1725-AB</td><td>turned round</td><td>102.2&nbsp;mm</td></tr>
+  <tr><td>Objective, back aperture</td><td></td><td>175.7&nbsp;mm</td></tr>
+</table></div>
+
+<figure>
+  <a href="img/oap-engine-3d.png" title="Open full size"><img src="img/oap-engine-3d.png" alt="The whole scan engine in 3D" loading="lazy" width="2032" height="1007"></a>
+  <figcaption>The whole engine in the 3D view: the resonant scanner at the bottom right, the two parabolas, the galvo, then the six lenses and the objective.</figcaption>
+</figure>
+
+<h3>Sharper on paper</h3>
+
+<p>
+  The fourth design in the list is better still if perfectly built: 0.97 or more everywhere, with a bow of 0.3&ndash;0.8&nbsp;&micro;m, and it stretches pulses least.
+  But small alignment errors cost it more. A typical build reaches 0.84, and one in ten falls below 0.73. Choose it only if you can centre each lens carefully.
+</p>
+
+<h2 id="compare">Side by side</h2>
+
+<figure>
+  <a href="img/oap-engine-strehl-field.png" title="Open full size"><img src="img/oap-engine-strehl-field.png" alt="Strehl ratio against distance from the centre at three wavelengths" loading="lazy" width="2295" height="781"></a>
+  <figcaption>Sharpness across the field, refocused at each point. Above the dotted line (0.8) the image is sharp. The grey line is the edge of a 1&nbsp;mm wide scan.</figcaption>
+</figure>
+
+<figure>
+  <a href="img/oap-engine-bow.png" title="Open full size"><img src="img/oap-engine-bow.png" alt="Focus shift against distance from the centre at three wavelengths" loading="lazy" width="2295" height="781"></a>
+  <figcaption>How far the focus moves from the middle to the edge. The two-photon spot is 1.9&ndash;2.6&nbsp;&micro;m long.</figcaption>
+</figure>
+
+<figure>
+  <a href="img/oap-engine-maps.png" title="Open full size"><img src="img/oap-engine-maps.png" alt="Maps of the Strehl ratio over the field for five designs" loading="lazy" width="2550" height="663"></a>
+  <figcaption>The Strehl ratio on one flat plane at 750&nbsp;nm, the hardest wavelength, with the plane at the best average focus. Black line: 0.8. White circle: the objective&rsquo;s field. Dashed: a 1&nbsp;mm square.</figcaption>
+</figure>
+
+<figure>
+  <a href="img/oap-engine-practice.png" title="Open full size"><img src="img/oap-engine-practice.png" alt="Strehl ratio in practice for six designs" loading="lazy" width="1700" height="696"></a>
+  <figcaption>Simulated builds, with the usual errors of lens mounts. Dot: the typical build. Bar: down to what nine builds in ten reach.</figcaption>
+</figure>
+
+<div class="table"><table>
+  <tr><th>Design</th><th>Strehl at the edge, refocused<br>750 / 900 / 1050&nbsp;nm</th><th>Bow, &micro;m<br>750 / 900 / 1050&nbsp;nm</th><th>In practice, flat plane</th><th>Field width</th><th>Galvo to objective</th><th>GDD at 900&nbsp;nm</th></tr>
+  <tr><td><b>Optimiser</b></td><td>0.95&nbsp;/&nbsp;0.98&nbsp;/&nbsp;0.99</td><td>0.6&nbsp;/&nbsp;0.8&nbsp;/&nbsp;0.9</td><td><b>0.91</b></td><td>1.36&nbsp;mm</td><td>660&nbsp;mm</td><td>4,400&nbsp;fs&sup2;</td></tr>
+  <tr><td>Optimiser, sharpest on paper</td><td>0.97&nbsp;/&nbsp;0.99&nbsp;/&nbsp;1.00</td><td>0.3&nbsp;/&nbsp;0.6&nbsp;/&nbsp;0.8</td><td>0.84</td><td>1.35&nbsp;mm</td><td>710&nbsp;mm</td><td>3,100&nbsp;fs&sup2;</td></tr>
+  <tr><td>LSM54-850, own tube lens</td><td>0.86&nbsp;/&nbsp;0.96&nbsp;/&nbsp;0.98</td><td>0.6&nbsp;/&nbsp;1.0&nbsp;/&nbsp;1.2</td><td>0.67</td><td>1.29&nbsp;mm</td><td>503&nbsp;mm</td><td>6,000&nbsp;fs&sup2;</td></tr>
+  <tr><td>LSM54-850 and TL200</td><td>0.79&nbsp;/&nbsp;0.91&nbsp;/&nbsp;0.95</td><td>0.2&nbsp;/&nbsp;0.5&nbsp;/&nbsp;0.8</td><td>0.53</td><td>1.18&nbsp;mm</td><td>588&nbsp;mm</td><td>5,000&nbsp;fs&sup2;</td></tr>
+  <tr><td>Two Pl&ouml;ssls</td><td>0.46&nbsp;/&nbsp;0.59&nbsp;/&nbsp;0.69</td><td>0.4&nbsp;/&nbsp;0.4&nbsp;/&nbsp;0.5</td><td>0.37</td><td>1.29&nbsp;mm</td><td>642&nbsp;mm</td><td>3,800&nbsp;fs&sup2;</td></tr>
+  <tr><td>Pl&ouml;ssl and TL200</td><td>0.46&nbsp;/&nbsp;0.55&nbsp;/&nbsp;0.66</td><td>1.2&nbsp;/&nbsp;1.3&nbsp;/&nbsp;1.4</td><td>0.35</td><td>1.36&nbsp;mm</td><td>522&nbsp;mm</td><td>4,400&nbsp;fs&sup2;</td></tr>
+</table></div>
+<p>
+  All six builds were judged by the same rules. But the LSM54-850 with the TL200 is judged over only the middle 0.96&nbsp;mm, which flatters it. The GDD is that of the lenses, without the objective.
+</p>
+
+<h2 id="choose">Which to build?</h2>
+
+<ul class="spaced-list">
+  <li><b>For the best image:</b> the optimiser&rsquo;s first design. At 900&nbsp;nm its two-photon spot at the edge is as small as in the middle, and the excitation there is still 97&nbsp;% of a perfect spot&rsquo;s. With the Pl&ouml;ssl and TL200 it is 31&nbsp;%.</li>
+  <li><b>For a short or quickly built system:</b> the LSM54-850 with its own tube lens. Allow for careful alignment, or for a softer edge.</li>
+  <li><b>For a small field, up to about 0.9&nbsp;mm across:</b> a Pl&ouml;ssl is cheap and good enough.</li>
+  <li><b>Refocus when you change wavelength.</b> No design here holds 750 and 1050&nbsp;nm in one focus: the best one drops to a Strehl ratio of 0.07 if it must.</li>
+</ul>
+
+<div class="note warn">
+  <p>
+    <b>What this leaves out.</b> The objective is ideal apart from its aperture and field. A real one adds its own field curvature, which may be larger than that of these lenses.
+    The simulated builds are of the scan and tube lens alone: errors of the parabolas come on top, and so do those inside the Thorlabs lenses.
+    The lens coatings lose 11&ndash;12&nbsp;% up to 900&nbsp;nm in the recommended design, but 23&nbsp;% at 1050&nbsp;nm.
+    None of this has been checked against Zemax. Run a tolerance analysis of the whole bench before you buy.
+  </p>
+</div>
+
+<h2 id="files">Files</h2>
+
+<ul class="pages">
+  <li><a href="usage-examples/oap-scan-engine/oap_scan_engine.raycrafter" download>RayCrafter project</a><span>All six designs behind the relay, to open in RayCrafter.</span></li>
+  <li><a href="usage-examples/oap-scan-engine/comparison.html">Design comparison</a><span>The six designs side by side, perfectly built.</span></li>
+  <li><a href="usage-examples/oap-scan-engine/scan_and_tube_flat_field.raysearch" download>Scan and tube lens search</a><span>The optimiser&rsquo;s results, to open in its window.</span></li>
+  <li><a href="usage-examples/oap-scan-engine/tube_lens_140mm_for_LSM54.raysearch" download>Tube lens search</a><span>The 140&nbsp;mm tube lenses for the LSM54-850.</span></li>
+</ul>
+<nav class="pager">
+  <a href="usage-lens-relay.html" rel="prev">← Lenses or parabolas?</a>
+  <a href="window.html" rel="next">The window →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>

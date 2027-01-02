@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenses or parabolas? · RayCrafter docs</title>
+<meta name="description" content="A case study: can the optimiser find a lens relay between two scan mirrors that is as good as two off-axis parabolas, once both are built?">
+<meta property="og:title" content="Lenses or parabolas?">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="A case study: can the optimiser find a lens relay between two scan mirrors that is as good as two off-axis parabolas, once both are built?">
+<meta property="og:url" content="https://raycrafter.org/usage-lens-relay.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <a href="guide.html">Contents</a>
+  <details open>
+  <summary>Start here</summary>
+  <a href="first-design.html">Your first design</a>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  <a href="example-better-lens.html">A better lens</a>
+  </details>
+  <details open>
+  <summary>Usage examples</summary>
+  <a href="usage-scan-mirror-relay.html">Close-coupled or relayed mirrors</a>
+  <a href="usage-parabolic-relay.html">Parabolic scan relays</a>
+  <a href="usage-lens-relay.html" class="here">Lenses or parabolas?</a>
+  <a href="usage-oap-scan-engine.html">A full scan engine</a>
+  </details>
+  <details open>
+  <summary>Reference</summary>
+  <a href="window.html">The window</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="objective.html">Objective from a datasheet</a>
+  <a href="lenses.html">Catalogue lenses</a>
+  <a href="black-boxes.html">Black boxes</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="lasers-scanning.html">Lasers and scanning</a>
+  <a href="double-pass.html">Sending the light back</a>
+  <a href="polarisation.html">Polarisation and beam splitter cubes</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="optimisers.html">Optimisers</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
+  <a href="published-designs.html">Published designs</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+  </details>
+</nav>
+<script src="sidenav.js"></script>
+<main>
+<h1>Case study: designing a better lens-based relay with the optimiser</h1>
+
+<p class="lead">In the <a href="usage-parabolic-relay.html">previous case study</a> we saw that two off-axis parabolas relay one scan mirror onto the next with almost no aberrations, but that with a wide beam they are hard to align. Before investing in the approach, it is worth asking whether ordinary catalogue lenses could do the same job.</p>
+
+<p>The <a href="usage-scan-mirror-relay.html">case study before that</a> was not encouraging: with a relay made of simple Plössl pairs, the Strehl ratio at the edge of the scan fell to about 0.2, mostly because of astigmatism. But those lenses were chosen by hand. This time we let RayCrafter’s <strong>optimiser</strong> choose.</p>
+<div class="note">
+
+<p><strong>Follow along.</strong> The designs on this page are in <a href="usage-examples/lens-relay/parabolas_vs_lenses_4kHz_broad.raycrafter" download>one RayCrafter project</a>, and the searches are linked where we use them. To open a search, choose <strong>Open results…</strong> in the optimiser window. Everything is listed in the <a href="#files">table at the end</a>.</p>
+</div>
+<p>We use the 4 kHz resonant scanner, because it is the harder case: its beam is about twice as wide as that of the 8 kHz scanner.</p>
+<h2 id="asked">What we asked for</h2>
+<div class="table"><table>
+<tbody>
+<tr>
+<td>Search</td>
+<td>Relay one scan mirror onto the next</td>
+</tr>
+<tr>
+<td>First scanner</td>
+<td>CRS 4 kHz, ±10° (optical)</td>
+</tr>
+<tr>
+<td>Next scanner</td>
+<td>Thorlabs QS10X-AG</td>
+</tr>
+<tr>
+<td>Beam</td>
+<td>7.7 mm (1/e²) on both mirrors, so the relay is 1:1</td>
+</tr>
+<tr>
+<td>Wavelength</td>
+<td>750 to 1050 nm, one at a time: the focus may be set again for each</td>
+</tr>
+<tr>
+<td>Lenses</td>
+<td>Up to 6, from Thorlabs and Edmund Optics</td>
+</tr>
+<tr>
+<td>Longest design</td>
+<td>500 mm</td>
+</tr>
+<tr>
+<td>Beam may move on the next mirror by</td>
+<td>3% of its width</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>We ran the search twice, once <strong>allowing the field to be curved</strong> (<a href="usage-examples/lens-relay/4kHz_CRS_no_flat_field_search_broad_lambda_with_parabolas.raysearch" download>open the results</a>), and once <strong>constraining it to be flat</strong> (<a href="usage-examples/lens-relay/4kHz_CRS_flat_field_search_broad_lambda_with_parabolas.raysearch" download>open the results</a>). Whether the parabolas make sense depends strongly on whether the field must be flat.</p>
+
+
+<p>The searches combined the wavefront errors of 7 and 10.6 <strong>billion</strong> relays. Each then traced more than a million of the best in full, and simulated up to 30 imperfect builds of each finalist. Doing this by hand is not an option.</p>
+<p>The relay only passes the beam from one mirror to the next. How well the beam fills the objective is set by the scan lens and tube lens that follow, and is not part of this comparison.</p>
+<h2 id="curved">If the focal plane may be curved, lenses win</h2>
+<figure>
+  <a href="img/lens-relay-optimiser-curved.png" title="Open full size"><img src="img/lens-relay-optimiser-curved.png" alt="The optimiser&#x27;s list of relays where the focal plane may be curved, with the parabolas at the bottom" loading="lazy" width="2560" height="2300"></a>
+  <figcaption>The <a href="usage-examples/lens-relay/4kHz_CRS_no_flat_field_search_broad_lambda_with_parabolas.raysearch" download>results where the focal plane may be curved</a>.</figcaption>
+</figure>
+<p>The first five designs are close to perfect, and too close to one another to rank. The list also has designs to compare them with. At the bottom is our parabolic relay, added with <strong>Add your own design…</strong>, so that it is judged by the same rules as the lenses.</p>
+<p>All figures are Strehl ratios at the worst scan angle <strong>and</strong> the worst wavelength. <strong>They are not averages, and they are not the middle of the scan.</strong> For the lens relays in this table, the worst angle is the very edge, 10°, and the rest of the scan is sharper. The two LSM54-850, for example, reach 1.00 in the middle and 0.96 at 5°, and only fall to 0.32 at 10°:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Relay</th>
+<th>As designed</th>
+<th>Typical build</th>
+<th>9 builds in 10 reach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Five lenses (the first in the list)</td>
+<td>0.99</td>
+<td><strong>0.98</strong></td>
+<td>0.95</td>
+</tr>
+<tr>
+<td>Four lenses</td>
+<td>0.97</td>
+<td><strong>0.94</strong></td>
+<td>0.91</td>
+</tr>
+<tr>
+<td>Two Thorlabs LSM54-850 scan lenses, back to back</td>
+<td>0.36</td>
+<td><strong>0.32</strong></td>
+<td>0.29</td>
+</tr>
+<tr>
+<td>Two Plössl pairs</td>
+<td>0.15</td>
+<td><strong>0.15</strong></td>
+<td>0.14</td>
+</tr>
+<tr>
+<td>Parabolas, coarse alignment (±10′)</td>
+<td>0.99</td>
+<td><strong>0.50</strong></td>
+<td>0.21</td>
+</tr>
+<tr>
+<td>Parabolas, fine alignment (±3′)</td>
+<td>0.99</td>
+<td><strong>0.92</strong></td>
+<td>0.84</td>
+</tr>
+</tbody>
+</table></div>
+<p>On paper the parabolas and the best lenses are equal. In practice the lenses win, because they don’t need careful alignment: these builds have lenses up to 0.15 mm off centre and tilted by up to 10′, as in ordinary mounts, and nothing is adjusted but the focus and the position of the first scanner.</p>
+<p><strong>Four lenses or five?</strong> For one wavelength at a time, four are enough: 0.94 against 0.98. They also lose a little less light (7% against 9%) and stretch the laser pulses much less. For two wavelengths at once you need the five, as we will see below. Both are in the <a href="usage-examples/lens-relay/parabolas_vs_lenses_4kHz_broad.raycrafter" download>project</a>, as <strong>Five lenses</strong> and <strong>Four lenses</strong>.</p>
+
+<p><strong>Want fewer different parts?</strong> The third design in the list is symmetric: six lenses, but only two different ones to buy (ACT508-250-B and Edmund 47319). It reaches a Strehl of 0.97.</p>
+
+<h3 id="winner">The winning design</h3>
+<figure>
+  <a href="img/lens-relay-five-lens-bench.png" title="Open full size"><img src="img/lens-relay-five-lens-bench.png" alt="The five-lens relay on the bench, with its field of view, field curvature and a map of the Strehl ratio" loading="lazy" width="2792" height="1564"></a>
+</figure>
+<p>This is the first design in the list, opened on the bench at 900 nm (<strong>Five lenses</strong> in the <a href="usage-examples/lens-relay/parabolas_vs_lenses_4kHz_broad.raycrafter" download>project</a>). The map on the right shows the Strehl ratio over the scan of both mirrors, with field curvature ignored: 0.97 to 0.98 everywhere. The middle plot shows the price: the focus at the edge of the scan is about 0.7 mm in front of the focus in the centre, behind a 50 mm lens. The T and S curves lie almost on top of each other, so there is very little astigmatism. The focal plane is a clean, sharp bowl.</p>
+
+<p>Compare that with the Plössl relay. Astigmatism can’t be focused away, so the optimiser got rid of it by trading it for field curvature.</p>
+
+
+<h2 id="flat">If the focal plane must be flat, the parabolas win</h2>
+<figure>
+  <a href="img/lens-relay-optimiser-flat.png" title="Open full size"><img src="img/lens-relay-optimiser-flat.png" alt="The optimiser&#x27;s list of relays where the focal plane must be flat, with the parabolas at the bottom" loading="lazy" width="2560" height="2120"></a>
+  <figcaption>The <a href="usage-examples/lens-relay/4kHz_CRS_flat_field_search_broad_lambda_with_parabolas.raysearch" download>results where the focal plane must be flat</a>.</figcaption>
+</figure>
+
+<p>A curved (non-flat) field is defocused at the edges when projected onto a flat surface. This blur, which lowers the Strehl ratio, was ignored in the first round of optimisation. Here we constrain the optimiser to produce a flat field of view, and this favours the parabolic relay. As before, the figures are for the worst scan angle and wavelength, not an average. The best set of six lenses manages a Strehl of 0.30, the best five 0.20, and four only about 0.09. Two off-the-shelf LSM54-850 scan lenses are no better at their worst, 0.32 at 750 nm and 10°, though they reach 0.61 in the middle and 0.80 at 5°. For the optimiser’s flat designs the worst angle is not always the edge: some give up sharpness in the middle to keep the edge in focus. (Note: these Strehl values include the defocus. Without it, the six lenses would reach 0.49, but the two LSM54-850 would stay at 0.32.)</p>
+
+<p>The parabolas, which generate a flat field, produce a Strehl of 0.99 as designed, and 0.89 in a typical build after fine alignment. With coarse alignment only, they reach 0.39. Whilst this is hardly better than the lenses, the reduced Strehl is due to astigmatism from misalignment, not field curvature, meaning fine alignment is critical for the parabolic relay.</p>
+
+<figure>
+  <a href="img/lens-relay-strehl-in-practice.png" title="Open full size"><img src="img/lens-relay-strehl-in-practice.png" alt="Strehl ratios in practice for the parabolas and the lenses, with a curved and with a flat focal plane" loading="lazy" width="2160" height="630"></a>
+  <figcaption>The Strehl ratio at the worst scan angle and wavelength, not the average over the scan. For lenses this is usually the edge. Dot: the typical build. Bar: down to what 9 builds in 10 reach. The best lenses differ between the two panels, as each search chose its own.</figcaption>
+</figure>
+<p><strong>Is the wide range of wavelengths to blame?</strong> Only in part. We also ran the <a href="usage-examples/lens-relay/4kHz_CRS_flat_field_search_with_parabolas.raysearch" download>flat search at 920 nm alone</a>. The best lenses then reach 0.43, and the two LSM54-850 reach 0.65. Both are still far behind the parabolas’ 0.93.</p>
+<p><strong>Why is flat so hard for lenses?</strong> Every positive lens curves the focal plane the same way, and the curvatures add up. Flattening it takes strong negative lenses. You can see the optimiser try: its best flat design (<strong>Six lenses, flat</strong> in the <a href="usage-examples/lens-relay/parabolas_vs_lenses_4kHz_broad.raycrafter" download>project</a>) starts and ends with a negative lens (LD1170-B). Mirrors don’t have this problem. In this relay, what the first parabola does to the focal plane, the second undoes:</p>
+<figure>
+  <a href="img/lens-relay-parabolas-bench.png" title="Open full size"><img src="img/lens-relay-parabolas-bench.png" alt="The parabolic relay on the bench, with straight T and S curves and a map of the Strehl ratio" loading="lazy" width="2798" height="1564"></a>
+</figure>
+<p>This is <strong>Parabolas</strong> in the same <a href="usage-examples/lens-relay/parabolas_vs_lenses_4kHz_broad.raycrafter" download>project</a>. Its T and S curves are straight vertical lines. (The map reads 0.95 rather than 0.99 because the bench counts more of the beam’s faint outer light than the search does. The search judges the beam only as wide as the scanner passes along its tilt.)</p>
+<p><strong>This is about the relay only.</strong> A scan lens and tube lens can have a flat field without mirrors: the <a href="usage-oap-scan-engine.html">next case study</a> finds six lenses that reach 0.91. Their job is easier, as the scan is smaller (±8.1°) and a 2.6× magnification makes it smaller still at the objective.</p>
+<h2 id="curvature">Does field curvature matter?</h2>
+<p>It depends on what you image. With a 15 mm objective, the five-lens relay bows the focal plane in the sample by about <strong>5 µm</strong> from the centre to the edge of the scan. A shorter objective makes this smaller.</p>
+<ul>
+<li><strong>In thick tissue</strong> this may well go unnoticed. You image a very shallow bowl instead of a plane, and every point of it is sharp.</li>
+<li><strong>In a thin or flat sample</strong>, such as a cultured cell layer, the edges go out of focus.</li>
+<li><strong>The rest of the microscope counts too.</strong> The scan lens, tube lens and objective have field curvature of their own, and this adds to it.</li>
+</ul>
+<p>There is a trap here. It is tempting to ask for a flat field “to be safe”. But if you then image thick tissue, you have paid for something you don’t use. This is each search’s best design, judged by both rules:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Typical build, curvature counted</th>
+<th>Typical build, curvature ignored</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best of the “must be flat” search</td>
+<td>0.30</td>
+<td>0.49</td>
+</tr>
+<tr>
+<td>Best of the “may be curved” search</td>
+<td>0.02</td>
+<td><strong>0.98</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The flat design gave up sharpness to be flatter, and ignoring the curvature afterwards does not bring all of it back. <strong>Ask the optimiser for what you really need.</strong></p>
+<h2 id="wavelengths">One wavelength, or two at once?</h2>
+<p>Mirrors send every colour to the same place, so this should be where the parabolas shine. It is less simple than that:</p>
+<figure>
+  <a href="img/lens-relay-strehl-vs-wavelength.png" title="Open full size"><img src="img/lens-relay-strehl-vs-wavelength.png" alt="Four graphs of the Strehl ratio against wavelength and against pairs of wavelengths" loading="lazy" width="2160" height="1404"></a>
+  <figcaption>Typical builds, at the worst scan angle (usually the edge), not the average. Left: refocused for each wavelength. Right: both wavelengths in one focus. Dashed line: sharp above 0.8.</figcaption>
+</figure>
+<p><strong>If the focal plane may be curved</strong>, the five lenses match the parabolas even here. They bring 960 + 1050 nm to one focus at 0.97, 750 + 1050 nm at 0.97, and the whole range at once at 0.96. The finely aligned parabolas reach 0.95, 0.92 and 0.92. Not every lens relay can do this. The four-lens design, just as good for one wavelength at a time, falls to 0.89 for 960 + 1050 nm and to 0.11 for 750 + 1050 nm.</p>
+<p><strong>If the focal plane must be flat</strong>, only the parabolas will do: 0.93 for 960 + 1050 nm. The next best is the pair of LSM54-850, at 0.60. The optimiser’s first design reaches 0.27.</p>
+<p><strong>Ask for the wavelengths you will use.</strong> We first ran the <a href="usage-examples/lens-relay/4kHz_CRS_no_flat_field_search_with_parabolas.raysearch" download>curved search at 920 nm only</a>. Its best design was just as sharp there, but reached only 0.37 for 750 + 1050 nm, even if perfectly built. Nothing in the 920 nm result warned us.</p>
+<p><strong>Short pulses are easier with mirrors.</strong> The five lenses add about 6,800 fs² of dispersion at 900 nm and the four lenses about 2,500 fs². The parabolas add almost none. Most two-photon lasers can pre-compensate for this, but the scan lens, tube lens and objective add their own.</p>
+<h2 id="messages">Take-home messages</h2>
+<ol>
+<li><strong>In thick tissue, use lenses.</strong> Catalogue lenses in ordinary mounts do as well as carefully aligned parabolas: four for one wavelength at a time, five for two at once.</li>
+<li><strong>Parabolas earn their keep when the focal plane must be flat</strong>, at any wavelength, or when the pulses must stay short. They then need fine alignment.</li>
+<li><strong>A flat field is expensive for a lens relay.</strong> Requiring it took the best one from 0.98 to 0.30.</li>
+<li><strong>Being achromatic is not enough of a reason to buy parabolas.</strong> The right five lenses are achromatic enough, as long as the focal plane may be curved.</li>
+<li><strong>Two scan lenses back to back</strong> (<strong>Two LSM54-850</strong> in the <a href="usage-examples/lens-relay/parabolas_vs_lenses_4kHz_broad.raycrafter" download>project</a>) <strong>are a good lazy option from about 900 nm up</strong>: nothing to design, and a flatter field than most. They are poor at 750 to 800 nm.</li>
+<li><strong>The optimiser is far better than we are.</strong> At 920 nm the textbook design, two Plössl pairs, reaches 0.20 even with the best focal length and scanner positions. The optimiser’s own four lenses reach 0.97.</li>
+</ol>
+<h2 id="one-f">AI Q&amp;A: should the scanners be at 1f?</h2>
+<p>Claude was asked:</p>
+<blockquote class="chat">
+<p>I notice the scanners in the Plossl relay are not at 1f. Can you compare scanners at 1f vs free placement and confirm that moving them off f can improve Strehl. Analyse the results. What are the tradeoffs? Is there a catch? Give me a short text reply to summarise the key points and a more extensive reply as a webpage with screenshots and create a .raycrafter file with multiple designs so I can interact with the results</p>
+</blockquote>
+<p>Claude’s answer:</p>
+<blockquote class="chat answer">
+<p>Yes, moving them helps. For this relay 1f is the worst place for image quality. With field curvature ignored, the Strehl ratio at 10 degrees is 0.04 at 1f, 0.22 where the search put the first scanner (30 mm further out), and 0.36 at 40 mm. Moving it closer works about as well: 0.33 at -40 mm. The next mirror has to move the other way by the same amount, so the relay does not get longer.</p>
+<p>Why: at 1f the relay has strong astigmatism (0.61 waves RMS at 10 degrees). Moving the scanner sends the beam through a different part of each lens, and at +40 mm the astigmatism is almost gone.</p>
+<p>There are catches:</p>
+<ol>
+  <li>The sharp area hardly grows. The Strehl ratio stays above 0.8 out to 3.8 degrees at 1f and 4.1 degrees at best. You turn a bad edge into a less bad one.</li>
+  <li>The focal plane becomes curved. At 1f it is nearly flat (0.1 µm at the sample); at +40 mm it bows by 4.8 µm. If you need a flat field, stay close to 1f.</li>
+  <li>You swap astigmatism for coma, which is zero at 1f because the relay is symmetric there.</li>
+  <li>Space gets tight: at +40 mm the next mirror is 26 mm from the last lens, and 7% of the light falls outside the first lens pair's clear aperture.</li>
+</ol>
+<p>So it is worth doing, but it does not rescue a Plossl relay at ±10 degrees. Better lenses do.</p>
+</blockquote>
+<p><a href="usage-examples/lens-relay/plossl_scanner_position.html">Read the full report here</a>, or <a href="usage-examples/lens-relay/plossl_scanner_position.raycrafter" download>open the five designs in RayCrafter</a>.</p>
+<h2 id="files">Files</h2>
+<p>Download these to try the designs yourself. Open a <code>.raycrafter</code> project with <strong>File → Open</strong>. Open a <code>.raysearch</code> file with <strong>Open results…</strong> in the optimiser window: it has every design found, and each can be opened on the bench.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Project</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="usage-examples/lens-relay/parabolas_vs_lenses_4kHz_broad.raycrafter" download>parabolas_<wbr>vs_<wbr>lenses_<wbr>4kHz_<wbr>broad.raycrafter</a></td>
+<td><strong>The designs on this page</strong>, for 750 to 1050 nm: five lenses, four lenses, the parabolas, the flat six lenses and the two LSM54-850</td>
+</tr>
+<tr>
+<td><a href="usage-examples/lens-relay/parabolas_vs_lenses_4kHz.raycrafter" download>parabolas_<wbr>vs_<wbr>lenses_<wbr>4kHz.raycrafter</a></td>
+<td>The same comparison with the best designs of the 920 nm searches: six lenses, four lenses, the parabolas, the flat six lenses and the two LSM54-850</td>
+</tr>
+<tr>
+<td><a href="usage-examples/lens-relay/plossl_scanner_position.raycrafter" download>plossl_<wbr>scanner_<wbr>position.raycrafter</a></td>
+<td>The Plössl relay of the Q&amp;A, at 920 nm, with its scanners at 1f and at four other places</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Search</th>
+<th>Scanner and beam</th>
+<th>Wavelength</th>
+<th>Focal plane</th>
+<th>Best lenses, typical build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="usage-examples/lens-relay/4kHz_CRS_no_flat_field_search_broad_lambda_with_parabolas.raysearch" download>4kHz_<wbr>CRS_<wbr>no_<wbr>flat_<wbr>field_<wbr>search_<wbr>broad_<wbr>lambda_<wbr>with_<wbr>parabolas.raysearch</a></td>
+<td>4 kHz, 7.7 mm</td>
+<td>750 to 1050 nm</td>
+<td>may be curved</td>
+<td>0.98</td>
+</tr>
+<tr>
+<td><a href="usage-examples/lens-relay/4kHz_CRS_flat_field_search_broad_lambda_with_parabolas.raysearch" download>4kHz_<wbr>CRS_<wbr>flat_<wbr>field_<wbr>search_<wbr>broad_<wbr>lambda_<wbr>with_<wbr>parabolas.raysearch</a></td>
+<td>4 kHz, 7.7 mm</td>
+<td>750 to 1050 nm</td>
+<td>must be flat</td>
+<td>0.30</td>
+</tr>
+<tr>
+<td><a href="usage-examples/lens-relay/4kHz_CRS_no_flat_field_search_with_parabolas.raysearch" download>4kHz_<wbr>CRS_<wbr>no_<wbr>flat_<wbr>field_<wbr>search_<wbr>with_<wbr>parabolas.raysearch</a></td>
+<td>4 kHz, 7.7 mm</td>
+<td>920 nm</td>
+<td>may be curved</td>
+<td>0.98</td>
+</tr>
+<tr>
+<td><a href="usage-examples/lens-relay/4kHz_CRS_flat_field_search_with_parabolas.raysearch" download>4kHz_<wbr>CRS_<wbr>flat_<wbr>field_<wbr>search_<wbr>with_<wbr>parabolas.raysearch</a></td>
+<td>4 kHz, 7.7 mm</td>
+<td>920 nm</td>
+<td>must be flat</td>
+<td>0.43</td>
+</tr>
+<tr>
+<td><a href="usage-examples/lens-relay/8kHz_CRS_no_flat_field_search.raysearch" download>8kHz_<wbr>CRS_<wbr>no_<wbr>flat_<wbr>field_<wbr>search.raysearch</a></td>
+<td>8 kHz, 4 mm</td>
+<td>920 nm</td>
+<td>may be curved</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td><a href="usage-examples/lens-relay/8kHz_CRS_flat_field_search.raysearch" download>8kHz_<wbr>CRS_<wbr>flat_<wbr>field_<wbr>search.raysearch</a></td>
+<td>8 kHz, 4 mm</td>
+<td>920 nm</td>
+<td>must be flat</td>
+<td>0.92</td>
+</tr>
+</tbody>
+</table></div>
+<p>The four 4 kHz searches also list the parabolas, under <strong>Your designs</strong>. The 8 kHz searches are not discussed above. With the narrower beam the same pattern holds, but the penalty for a flat field is much smaller.</p>
+<p>There is also <a href="usage-examples/lens-relay/plossl_scanner_position.html">Claude’s report</a> on where to put the scanners.</p>
+<nav class="pager">
+  <a href="usage-parabolic-relay.html" rel="prev">← Parabolic scan relays</a>
+  <a href="usage-oap-scan-engine.html" rel="next">A full scan engine →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>

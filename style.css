@@ -69,6 +69,7 @@ figure.detail.dialog img { max-width: 320px; }
 /* Two of them side by side, one above the other on a narrow screen. */
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 20px; align-items: start; }
 figcaption { font-size: 16px; line-height: 1.45; font-style: italic; color: var(--text-secondary); margin-top: 8px; }
+figcaption a { display: inline; }
 
 /* Numbered steps, each number in a medallion. */
 .steps { counter-reset: s; padding: 0; list-style: none; }
