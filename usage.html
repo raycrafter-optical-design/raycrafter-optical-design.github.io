@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usage examples · RayCrafter docs</title>
+<meta name="description" content="Case studies of real design questions in scanning microscopy, worked through in RayCrafter, with the projects to download.">
+<meta property="og:title" content="Usage examples">
+<meta property="og:site_name" content="RayCrafter">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Case studies of real design questions in scanning microscopy, worked through in RayCrafter, with the projects to download.">
+<meta property="og:url" content="https://raycrafter.org/usage.html">
+<meta property="og:image" content="https://raycrafter.org/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="theme/icon.png">
+<link rel="stylesheet" href="theme/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="theme/topbar.js" data-section="guide"></script>
+
+<div class="wrap">
+<nav class="side">
+  <a href="guide.html">Contents</a>
+  <details open>
+  <summary><a href="start.html">Start here</a></summary>
+  <a href="first-design.html">Your first design</a>
+  <a href="example-scan.html">A scan path</a>
+  <a href="example-imaging.html">An imaging path</a>
+  <a href="example-real.html">From ideal to real</a>
+  <a href="example-better-lens.html">A better lens</a>
+  </details>
+  <details open>
+  <summary><a href="usage.html" class="here">Usage examples</a></summary>
+  <a href="usage-scan-mirror-relay.html">Close-coupled or relayed mirrors</a>
+  <a href="usage-parabolic-relay.html">Parabolic scan relays</a>
+  <a href="usage-lens-relay.html">Lenses or parabolas?</a>
+  <a href="usage-oap-scan-engine.html">A full scan engine</a>
+  </details>
+  <details open>
+  <summary>Reference</summary>
+  <a href="window.html">The window</a>
+  <a href="ideal-lenses.html">Ideal &amp; custom lenses</a>
+  <a href="objective.html">Objective from a datasheet</a>
+  <a href="lenses.html">Catalogue lenses</a>
+  <a href="black-boxes.html">Black boxes</a>
+  <a href="mirrors-scanners.html">Mirrors, scanners and other parts</a>
+  <a href="lasers-scanning.html">Lasers and scanning</a>
+  <a href="double-pass.html">Sending the light back</a>
+  <a href="polarisation.html">Polarisation and beam splitter cubes</a>
+  <a href="gaps.html">Gaps and assemblies</a>
+  <a href="optimisers.html">Optimisers</a>
+  <a href="light.html">Light, apertures and detector</a>
+  <a href="designs.html">Designs and views</a>
+  <a href="analyses.html">Analysis plots</a>
+  <a href="results.html">Other results</a>
+  <a href="light-guide.html">Light guide (fibre end)</a>
+  <a href="tissue-phantom.html">Scattering tissue phantom</a>
+  <a href="files.html">Files and reports</a>
+  <a href="instruments.html">Instruments</a>
+  <a href="published-designs.html">Published designs</a>
+  <a href="python-api.html">Python API</a>
+  <a href="agents.html">AI agents</a>
+  <a href="shortcuts.html">Shortcuts</a>
+  <a href="known-problems.html">Known problems</a>
+  </details>
+</nav>
+<script src="sidenav.js"></script>
+<main>
+<h1>Usage examples</h1>
+
+<p class="lead">
+  These case studies each take a real design question and work through it in RayCrafter. All are about scanning microscopes
+  so far. They follow on from one another, but you can read any of them alone. The projects are there to download, so you can
+  explore the designs yourself. New to RayCrafter? <a href="start.html">Start here</a>.
+</p>
+
+<div class="tiles wide">
+  <a class="tile" href="usage-scan-mirror-relay.html"><img class="contain" src="img/scan-relay-ideal-relayed-bench.png" alt="A scan mirror relayed onto a second one, then a scan lens and a tube lens" loading="lazy" width="2770" height="510">
+    <b>Close-coupled or relayed mirrors</b>
+    <span>Both scan mirrors should be imaged onto the back of the objective, but they cannot be in the same place. Is it worth adding a relay between them? We build both versions, first with ideal lenses and then with real ones.</span>
+  </a>
+  <a class="tile" href="usage-parabolic-relay.html"><img class="contain" src="img/parabolic-relay-3d.png" alt="Two scan mirrors with two off-axis parabolas between them, in 3D" loading="lazy" width="1476" height="630">
+    <b>Parabolic scan relays</b>
+    <span>Two parabolic mirrors can relay one scan mirror onto another almost perfectly. Here we explore how buildable this arrangement is, with an 8&nbsp;kHz and a larger 4&nbsp;kHz resonant scanner.</span>
+  </a>
+  <a class="tile" href="usage-lens-relay.html"><img class="contain" src="img/lens-relay-strehl-in-practice.png" alt="Strehl ratios in practice of parabolas and lenses" loading="lazy" width="2160" height="630">
+    <b>Lenses or parabolas?</b>
+    <span>Parabolic mirrors are hard to align with a wide beam. Before investing in the approach, it is worth asking whether ordinary catalogue lenses could do the same job. We let the optimiser look for them.</span>
+  </a>
+  <a class="tile" href="usage-oap-scan-engine.html"><img class="contain" src="img/oap-engine-3d.png" alt="A parabolic relay followed by a scan lens, a tube lens and an objective, in 3D" loading="lazy" width="2032" height="1007">
+    <b>A full scan engine</b>
+    <span>What should come after a parabolic relay? Claude designs the scan lens and tube lens three ways, with a Pl&ouml;ssl, a Thorlabs scan lens and the optimiser, and looks for the flattest field at the sample.</span>
+  </a>
+</div>
+<nav class="pager">
+  <a href="example-better-lens.html" rel="prev">← A better lens</a>
+  <a href="usage-scan-mirror-relay.html" rel="next">Close-coupled or relayed mirrors →</a>
+</nav>
+</main>
+</div>
+
+<footer>
+  Made at <a href="https://swcmicroscopy.com/">swcmicroscopy.com</a>.
+  <a href="https://github.com/raycrafter-optical-design/raycrafter" aria-label="RayCrafter on GitHub" title="RayCrafter on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+</body>
+</html>

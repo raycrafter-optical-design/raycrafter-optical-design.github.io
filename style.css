@@ -45,6 +45,9 @@ nav.side a { display: block; color: var(--text); text-decoration: none; padding:
   border-radius: 8px; }
 nav.side a:hover { background: var(--panel); }
 nav.side a.here { background: var(--panel); border-color: var(--border); font-weight: 600; }
+/* A part's name that is a link to its own page: the arrow beside it opens and closes the part. */
+nav.side summary a { padding: 0 4px; margin: 0 -5px; color: inherit; }
+nav.side summary a:hover { text-decoration: underline; }
 
 /* The page itself: one sheet of paper. */
 main { min-width: 0; background: var(--paper); border: 1px solid var(--border); border-radius: 8px;
