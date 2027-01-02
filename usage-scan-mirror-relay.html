@@ -193,17 +193,11 @@
 </p>
 
 <p>
-  Each 50&nbsp;mm ideal lens becomes a pair of Thorlabs AC508-100-A achromats, and the 150&nbsp;mm tube
+  Each 50&nbsp;mm ideal lens becomes a pair of Thorlabs AC508-100-B achromats, and the 150&nbsp;mm tube
   lens a pair of AC508-300-AB achromats. The gaps are set for the lenses&rsquo; focal lengths at 920&nbsp;nm.
+  The <b>B</b> matters: it is the near-infrared coating. The relayed design passes 87% of the light at 920&nbsp;nm, but only 42% with
+  the visible-coated AC508-100-A.
 </p>
-
-<div class="note">
-  <p>
-    <b>Coatings.</b> The AC508-100-A has a coating for visible light. At 920&nbsp;nm, RayCrafter works out that the relayed
-    design passes only 42% of the light. To build this, use the AC508-100-B, with a near-infrared coating: it passes 87%, with the
-    same beam walk and somewhat lower Strehl ratios at the edges of the scan.
-  </p>
-</div>
 
 <h3 id="real-close-coupled">The close-coupled design with real lenses</h3>
 
@@ -228,9 +222,9 @@
 
 <p>
   In the relayed design, the beams from both mirrors should cross 1f behind the tube lens, which is 141&nbsp;mm from its
-  last surface. In fact both cross too early at &plusmn;10&deg;: at 119&nbsp;mm for the first mirror and 134&nbsp;mm for the
-  second. (In the close-coupled design they never cross at one place: the beams from the first mirror cross at 96&nbsp;mm and
-  those from the second at 171&nbsp;mm, either side of 1f.) The components are correctly laid out, so what is going on? It
+  last surface. In fact both cross too early at &plusmn;10&deg;: at 118&nbsp;mm for the first mirror and 133&nbsp;mm for the
+  second. (In the close-coupled design they never cross at one place: the beams from the first mirror cross at 95&nbsp;mm and
+  those from the second at 172&nbsp;mm, either side of 1f.) The components are correctly laid out, so what is going on? It
   turns out that the 1f rule is exact only for small angles:
 </p>
 
@@ -238,8 +232,8 @@
 <table>
   <tr><th>Scan angle (optical)</th><th>First mirror: beam crosses</th><th>Second mirror: beam crosses</th></tr>
   <tr><td>&plusmn;1&deg;</td><td>0.2 mm before 1f</td><td>0.07 mm before 1f</td></tr>
-  <tr><td>&plusmn;5&deg;</td><td>5.6 mm before</td><td>1.9 mm before</td></tr>
-  <tr><td>&plusmn;10&deg;</td><td>22.5 mm before</td><td>7.6 mm before</td></tr>
+  <tr><td>&plusmn;5&deg;</td><td>5.7 mm before</td><td>1.9 mm before</td></tr>
+  <tr><td>&plusmn;10&deg;</td><td>23.0 mm before</td><td>7.8 mm before</td></tr>
 </table>
 </div>
 
@@ -259,18 +253,18 @@
 <div class="table">
 <table>
   <tr><th>Back aperture at</th><th>Largest beam movement, relayed</th></tr>
-  <tr><td>1f behind the tube lens</td><td>2.0 mm</td></tr>
-  <tr><td>About 19 mm closer</td><td>0.7 mm</td></tr>
+  <tr><td>1f behind the tube lens</td><td>2.1 mm</td></tr>
+  <tr><td>About 20 mm closer</td><td>0.7 mm</td></tr>
 </table>
 </div>
 
 <figure class="small">
   <a href="img/scan-relay-plossl-footprints-1f.png" title="Open full size"><img src="img/scan-relay-plossl-footprints-1f.png" alt="Footprints of the relayed Pl&ouml;ssl design 1f behind the tube lens: nine rings, clearly apart" loading="lazy" width="882" height="714"></a>
-  <figcaption>The relayed design 1f behind the tube lens. Compare the footprints in the screenshot above, about 19&nbsp;mm closer.</figcaption>
+  <figcaption>The relayed design 1f behind the tube lens. Compare the footprints in the screenshot above, about 20&nbsp;mm closer.</figcaption>
 </figure>
 
 <p>
-  The close-coupled design with Pl&ouml;ssls still has a lot more beam walk than that (3.4&nbsp;mm at 1f, and 3.1&nbsp;mm at
+  The close-coupled design with Pl&ouml;ssls still has a lot more beam walk than that (3.4&nbsp;mm at 1f, and 3.2&nbsp;mm at
   best), so relaying still wins clearly, as long as you look for the best place.
 </p>
 
@@ -284,10 +278,10 @@
 <div class="table">
 <table>
   <tr><th>Scan position (first mirror, second mirror)</th><th>Close-coupled</th><th>Relayed</th></tr>
-  <tr><td>Centre</td><td>1.00</td><td>1.00</td></tr>
-  <tr><td>Second mirror at 10&deg; (0&deg;, 10&deg;)</td><td>0.68</td><td>0.63</td></tr>
-  <tr><td>First mirror at 10&deg; (10&deg;, 0&deg;)</td><td>0.65</td><td>0.22</td></tr>
-  <tr><td>Corner (10&deg;, 10&deg;)</td><td>0.26</td><td>0.22</td></tr>
+  <tr><td>Centre</td><td>1.00</td><td>0.99</td></tr>
+  <tr><td>Second mirror at 10&deg; (0&deg;, 10&deg;)</td><td>0.59</td><td>0.53</td></tr>
+  <tr><td>First mirror at 10&deg; (10&deg;, 0&deg;)</td><td>0.54</td><td>0.18</td></tr>
+  <tr><td>Corner (10&deg;, 10&deg;)</td><td>0.22</td><td>0.19</td></tr>
 </table>
 </div>
 
@@ -306,23 +300,23 @@
 </figure>
 
 <p>
-  At the corner of the relayed scan, astigmatism is 0.41 waves RMS. For comparison, a system is usually called
+  At the corner of the relayed scan, astigmatism is 0.49 waves RMS. For comparison, a system is usually called
   diffraction-limited below about 0.07. Coma and spherical aberration are only about 0.01 waves each. The astigmatism comes
-  mostly from the 50&nbsp;mm Pl&ouml;ssls. Each adds about 0.12 waves at 10&deg;, and it all adds up:
+  mostly from the 50&nbsp;mm Pl&ouml;ssls. Each adds about 0.15 waves at 10&deg;, and it all adds up:
 </p>
 
 <div class="table">
 <table>
   <tr><th>Part</th><th>Astigmatism at 10&deg;</th></tr>
-  <tr><td>The two relay lenses (first mirror only)</td><td>0.25 waves</td></tr>
-  <tr><td>Scan lens</td><td>about 0.12 waves</td></tr>
+  <tr><td>The two relay lenses (first mirror only)</td><td>0.31 waves</td></tr>
+  <tr><td>Scan lens</td><td>about 0.15 waves</td></tr>
   <tr><td>Tube lens</td><td>about 0.03 waves</td></tr>
 </table>
 </div>
 
 <p>
   This is the price of the relay. It keeps the beam still, but adds two more lenses to the first mirror&rsquo;s path, and
-  the Strehl ratio there drops from 0.65 to 0.22.
+  the Strehl ratio there drops from 0.54 to 0.18.
 </p>
 
 <p>
@@ -334,12 +328,12 @@
 
 <div class="pair">
 <figure>
-  <a href="img/scan-relay-plossl-close-coupled-curvature.png" title="Open full size"><img src="img/scan-relay-plossl-close-coupled-curvature.png" alt="Field curvature of the close-coupled design: the T and S curves spread to about 0.6 millimetres apart at 10 degrees" loading="lazy" width="936" height="714"></a>
-  <figcaption>Close-coupled: 0.6&nbsp;mm apart at 10&deg;. The light leaves the tube lens collimated, so both plots are taken with the evaluation plane at the focus between the scan and tube lenses.</figcaption>
+  <a href="img/scan-relay-plossl-close-coupled-curvature.png" title="Open full size"><img src="img/scan-relay-plossl-close-coupled-curvature.png" alt="Field curvature of the close-coupled design: the T and S curves spread to about 0.8 millimetres apart at 10 degrees" loading="lazy" width="936" height="714"></a>
+  <figcaption>Close-coupled: 0.8&nbsp;mm apart at 10&deg;. The light leaves the tube lens collimated, so both plots are taken with the evaluation plane at the focus between the scan and tube lenses.</figcaption>
 </figure>
 <figure>
-  <a href="img/scan-relay-plossl-relayed-curvature.png" title="Open full size"><img src="img/scan-relay-plossl-relayed-curvature.png" alt="Field curvature of the relayed design: the T and S curves spread to about 1.8 millimetres apart at 10 degrees" loading="lazy" width="936" height="714"></a>
-  <figcaption>Relayed: 1.8&nbsp;mm apart at 10&deg;. Note the larger scale: millimetres, not micrometres.</figcaption>
+  <a href="img/scan-relay-plossl-relayed-curvature.png" title="Open full size"><img src="img/scan-relay-plossl-relayed-curvature.png" alt="Field curvature of the relayed design: the T and S curves spread to about 2.2 millimetres apart at 10 degrees" loading="lazy" width="936" height="714"></a>
+  <figcaption>Relayed: 2.2&nbsp;mm apart at 10&deg;. Note the larger scale: millimetres, not micrometres.</figcaption>
 </figure>
 </div>
 
@@ -367,7 +361,7 @@
   </li>
   <li>
     <b>Simple 50&nbsp;mm Pl&ouml;ssls are not good enough at &plusmn;10&deg;.</b> You can scan less, as both problems shrink with
-    the square of the angle: within &plusmn;5&deg; on both mirrors, the relayed design keeps a Strehl ratio of at least 0.83. Or use a
+    the square of the angle: within &plusmn;5&deg; on both mirrors, the relayed design keeps a Strehl ratio of at least 0.76. Or use a
     narrower beam, longer focal lengths or better-corrected scan lenses.
   </li>
   <li>

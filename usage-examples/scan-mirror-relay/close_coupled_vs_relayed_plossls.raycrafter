@@ -1,7 +1,7 @@
 {
   "format": "raycrafter-project",
   "format_version": 35,
-  "written_by": "RayCrafter 0.1.12.dev55+gfb1c33423",
+  "written_by": "RayCrafter 0.1.12.dev57+gcac98eddc",
   "elements": [
     {
       "type": "fold_mirror",
@@ -73,17 +73,17 @@
       "type": "lens",
       "part": {
         "vendor": "Thorlabs",
-        "part_number": "AC508-100-A",
+        "part_number": "AC508-100-B",
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
-      "front_z_mm": 74.36290543743638,
+      "front_z_mm": 76.87820434604777,
       "flipped": true,
       "surfaces": [
         {
-          "radius_mm": 71.12,
-          "thickness_after_mm": 16.0,
-          "material_after": "N-BAF10",
+          "radius_mm": 65.77000000000008,
+          "thickness_after_mm": 13.0,
+          "material_after": "N-LAK22",
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
@@ -91,9 +91,9 @@
           "cylinder": false
         },
         {
-          "radius_mm": -44.17000000000005,
-          "thickness_after_mm": 4.0,
-          "material_after": "SF10",
+          "radius_mm": -55.98000000000003,
+          "thickness_after_mm": 2.0,
+          "material_after": "N-SF6HT",
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
@@ -101,8 +101,8 @@
           "cylinder": false
         },
         {
-          "radius_mm": -363.09999999999536,
-          "thickness_after_mm": 88.50865625544,
+          "radius_mm": -280.54999999999995,
+          "thickness_after_mm": 91.18034738546,
           "material_after": "air",
           "conic": 0.0,
           "aspheric_coefficients": [],
@@ -127,17 +127,17 @@
       "type": "lens",
       "part": {
         "vendor": "Thorlabs",
-        "part_number": "AC508-100-A",
+        "part_number": "AC508-100-B",
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
-      "front_z_mm": 95.36290543743642,
+      "front_z_mm": 92.87820434604777,
       "flipped": false,
       "surfaces": [
         {
-          "radius_mm": 71.12,
-          "thickness_after_mm": 16.0,
-          "material_after": "N-BAF10",
+          "radius_mm": 65.77000000000008,
+          "thickness_after_mm": 13.0,
+          "material_after": "N-LAK22",
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
@@ -145,9 +145,9 @@
           "cylinder": false
         },
         {
-          "radius_mm": -44.17000000000005,
-          "thickness_after_mm": 4.0,
-          "material_after": "SF10",
+          "radius_mm": -55.98000000000003,
+          "thickness_after_mm": 2.0,
+          "material_after": "N-SF6HT",
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
@@ -155,8 +155,8 @@
           "cylinder": false
         },
         {
-          "radius_mm": -363.09999999999536,
-          "thickness_after_mm": 88.50865625544,
+          "radius_mm": -280.54999999999995,
+          "thickness_after_mm": 91.18034738546,
           "material_after": "air",
           "conic": 0.0,
           "aspheric_coefficients": [],
@@ -181,17 +181,17 @@
       "type": "lens",
       "part": {
         "vendor": "Thorlabs",
-        "part_number": "AC508-100-A",
+        "part_number": "AC508-100-B",
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
-      "front_z_mm": 192.27663577539647,
+      "front_z_mm": 189.82253250123057,
       "flipped": true,
       "surfaces": [
         {
-          "radius_mm": 71.12,
-          "thickness_after_mm": 16.0,
-          "material_after": "N-BAF10",
+          "radius_mm": 65.77000000000008,
+          "thickness_after_mm": 13.0,
+          "material_after": "N-LAK22",
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
@@ -199,9 +199,9 @@
           "cylinder": false
         },
         {
-          "radius_mm": -44.17000000000005,
-          "thickness_after_mm": 4.0,
-          "material_after": "SF10",
+          "radius_mm": -55.98000000000003,
+          "thickness_after_mm": 2.0,
+          "material_after": "N-SF6HT",
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
@@ -209,8 +209,8 @@
           "cylinder": false
         },
         {
-          "radius_mm": -363.09999999999536,
-          "thickness_after_mm": 88.50865625544,
+          "radius_mm": -280.54999999999995,
+          "thickness_after_mm": 91.18034738546,
           "material_after": "air",
           "conic": 0.0,
           "aspheric_coefficients": [],
@@ -235,17 +235,17 @@
       "type": "lens",
       "part": {
         "vendor": "Thorlabs",
-        "part_number": "AC508-100-A",
+        "part_number": "AC508-100-B",
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
-      "front_z_mm": 213.27663577539647,
+      "front_z_mm": 205.82253250123057,
       "flipped": false,
       "surfaces": [
         {
-          "radius_mm": 71.12,
-          "thickness_after_mm": 16.0,
-          "material_after": "N-BAF10",
+          "radius_mm": 65.77000000000008,
+          "thickness_after_mm": 13.0,
+          "material_after": "N-LAK22",
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
@@ -253,9 +253,9 @@
           "cylinder": false
         },
         {
-          "radius_mm": -44.17000000000005,
-          "thickness_after_mm": 4.0,
-          "material_after": "SF10",
+          "radius_mm": -55.98000000000003,
+          "thickness_after_mm": 2.0,
+          "material_after": "N-SF6HT",
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
@@ -263,8 +263,8 @@
           "cylinder": false
         },
         {
-          "radius_mm": -363.09999999999536,
-          "thickness_after_mm": 88.50865625544,
+          "radius_mm": -280.54999999999995,
+          "thickness_after_mm": 91.18034738546,
           "material_after": "air",
           "conic": 0.0,
           "aspheric_coefficients": [],
@@ -287,7 +287,7 @@
     },
     {
       "type": "fold_mirror",
-      "front_z_mm": 271.7335009443765,
+      "front_z_mm": 261.79469657882197,
       "incidence_deg": 45.0,
       "turn_deg": 270.0,
       "shape": "polygon",
@@ -355,17 +355,17 @@
       "type": "lens",
       "part": {
         "vendor": "Thorlabs",
-        "part_number": "AC508-100-A",
+        "part_number": "AC508-100-B",
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
-      "front_z_mm": 310.1903661133565,
+      "front_z_mm": 302.76686065641337,
       "flipped": true,
       "surfaces": [
         {
-          "radius_mm": 71.12,
-          "thickness_after_mm": 16.0,
-          "material_after": "N-BAF10",
+          "radius_mm": 65.77000000000008,
+          "thickness_after_mm": 13.0,
+          "material_after": "N-LAK22",
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
@@ -373,9 +373,9 @@
           "cylinder": false
         },
         {
-          "radius_mm": -44.17000000000005,
-          "thickness_after_mm": 4.0,
-          "material_after": "SF10",
+          "radius_mm": -55.98000000000003,
+          "thickness_after_mm": 2.0,
+          "material_after": "N-SF6HT",
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
@@ -383,8 +383,8 @@
           "cylinder": false
         },
         {
-          "radius_mm": -363.09999999999536,
-          "thickness_after_mm": 88.50865625544,
+          "radius_mm": -280.54999999999995,
+          "thickness_after_mm": 91.18034738546,
           "material_after": "air",
           "conic": 0.0,
           "aspheric_coefficients": [],
@@ -409,17 +409,17 @@
       "type": "lens",
       "part": {
         "vendor": "Thorlabs",
-        "part_number": "AC508-100-A",
+        "part_number": "AC508-100-B",
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
-      "front_z_mm": 331.1903661133565,
+      "front_z_mm": 318.76686065641337,
       "flipped": false,
       "surfaces": [
         {
-          "radius_mm": 71.12,
-          "thickness_after_mm": 16.0,
-          "material_after": "N-BAF10",
+          "radius_mm": 65.77000000000008,
+          "thickness_after_mm": 13.0,
+          "material_after": "N-LAK22",
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
@@ -427,9 +427,9 @@
           "cylinder": false
         },
         {
-          "radius_mm": -44.17000000000005,
-          "thickness_after_mm": 4.0,
-          "material_after": "SF10",
+          "radius_mm": -55.98000000000003,
+          "thickness_after_mm": 2.0,
+          "material_after": "N-SF6HT",
           "conic": 0.0,
           "aspheric_coefficients": [],
           "semi_aperture_mm": null,
@@ -437,8 +437,8 @@
           "cylinder": false
         },
         {
-          "radius_mm": -363.09999999999536,
-          "thickness_after_mm": 88.50865625544,
+          "radius_mm": -280.54999999999995,
+          "thickness_after_mm": 91.18034738546,
           "material_after": "air",
           "conic": 0.0,
           "aspheric_coefficients": [],
@@ -467,7 +467,7 @@
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
-      "front_z_mm": 530.9032554859558,
+      "front_z_mm": 515.995048937624,
       "flipped": true,
       "surfaces": [
         {
@@ -521,7 +521,7 @@
         "mount_type": null,
         "clear_diameter_mm": 50.8
       },
-      "front_z_mm": 544.9032554859558,
+      "front_z_mm": 529.995048937624,
       "flipped": false,
       "surfaces": [
         {
@@ -806,7 +806,7 @@
     }
   ],
   "selected_field": 0,
-  "image_z_mm": 679.7592796895751,
+  "image_z_mm": 664.4510731412437,
   "image_tangential_radius_mm": null,
   "image_sagittal_radius_mm": null,
   "image_conic": 0.0,
@@ -1002,17 +1002,17 @@
             "type": "lens",
             "part": {
               "vendor": "Thorlabs",
-              "part_number": "AC508-100-A",
+              "part_number": "AC508-100-B",
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 74.36290543743638,
+            "front_z_mm": 76.87820434604777,
             "flipped": true,
             "surfaces": [
               {
-                "radius_mm": 71.12,
-                "thickness_after_mm": 16.0,
-                "material_after": "N-BAF10",
+                "radius_mm": 65.77000000000008,
+                "thickness_after_mm": 13.0,
+                "material_after": "N-LAK22",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
                 "semi_aperture_mm": null,
@@ -1020,9 +1020,9 @@
                 "cylinder": false
               },
               {
-                "radius_mm": -44.17000000000005,
-                "thickness_after_mm": 4.0,
-                "material_after": "SF10",
+                "radius_mm": -55.98000000000003,
+                "thickness_after_mm": 2.0,
+                "material_after": "N-SF6HT",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
                 "semi_aperture_mm": null,
@@ -1030,8 +1030,8 @@
                 "cylinder": false
               },
               {
-                "radius_mm": -363.09999999999536,
-                "thickness_after_mm": 88.50865625544,
+                "radius_mm": -280.54999999999995,
+                "thickness_after_mm": 91.18034738546,
                 "material_after": "air",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
@@ -1056,17 +1056,17 @@
             "type": "lens",
             "part": {
               "vendor": "Thorlabs",
-              "part_number": "AC508-100-A",
+              "part_number": "AC508-100-B",
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 95.3629054374364,
+            "front_z_mm": 92.87820434604777,
             "flipped": false,
             "surfaces": [
               {
-                "radius_mm": 71.12,
-                "thickness_after_mm": 16.0,
-                "material_after": "N-BAF10",
+                "radius_mm": 65.77000000000008,
+                "thickness_after_mm": 13.0,
+                "material_after": "N-LAK22",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
                 "semi_aperture_mm": null,
@@ -1074,9 +1074,9 @@
                 "cylinder": false
               },
               {
-                "radius_mm": -44.17000000000005,
-                "thickness_after_mm": 4.0,
-                "material_after": "SF10",
+                "radius_mm": -55.98000000000003,
+                "thickness_after_mm": 2.0,
+                "material_after": "N-SF6HT",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
                 "semi_aperture_mm": null,
@@ -1084,8 +1084,8 @@
                 "cylinder": false
               },
               {
-                "radius_mm": -363.09999999999536,
-                "thickness_after_mm": 88.50865625544,
+                "radius_mm": -280.54999999999995,
+                "thickness_after_mm": 91.18034738546,
                 "material_after": "air",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
@@ -1114,7 +1114,7 @@
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 295.07579481003575,
+            "front_z_mm": 290.1063926272585,
             "flipped": true,
             "surfaces": [
               {
@@ -1168,7 +1168,7 @@
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 309.07579481003575,
+            "front_z_mm": 304.1063926272585,
             "flipped": false,
             "surfaces": [
               {
@@ -1449,7 +1449,7 @@
           }
         ],
         "selected_field": 0,
-        "image_z_mm": 447.83181901365504,
+        "image_z_mm": 442.4624168308783,
         "image_tangential_radius_mm": null,
         "image_sagittal_radius_mm": null,
         "image_conic": 0.0,
@@ -1579,17 +1579,17 @@
             "type": "lens",
             "part": {
               "vendor": "Thorlabs",
-              "part_number": "AC508-100-A",
+              "part_number": "AC508-100-B",
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 74.36290543743638,
+            "front_z_mm": 76.87820434604777,
             "flipped": true,
             "surfaces": [
               {
-                "radius_mm": 71.12,
-                "thickness_after_mm": 16.0,
-                "material_after": "N-BAF10",
+                "radius_mm": 65.77000000000008,
+                "thickness_after_mm": 13.0,
+                "material_after": "N-LAK22",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
                 "semi_aperture_mm": null,
@@ -1597,9 +1597,9 @@
                 "cylinder": false
               },
               {
-                "radius_mm": -44.17000000000005,
-                "thickness_after_mm": 4.0,
-                "material_after": "SF10",
+                "radius_mm": -55.98000000000003,
+                "thickness_after_mm": 2.0,
+                "material_after": "N-SF6HT",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
                 "semi_aperture_mm": null,
@@ -1607,8 +1607,8 @@
                 "cylinder": false
               },
               {
-                "radius_mm": -363.09999999999536,
-                "thickness_after_mm": 88.50865625544,
+                "radius_mm": -280.54999999999995,
+                "thickness_after_mm": 91.18034738546,
                 "material_after": "air",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
@@ -1633,17 +1633,17 @@
             "type": "lens",
             "part": {
               "vendor": "Thorlabs",
-              "part_number": "AC508-100-A",
+              "part_number": "AC508-100-B",
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 95.36290543743642,
+            "front_z_mm": 92.87820434604777,
             "flipped": false,
             "surfaces": [
               {
-                "radius_mm": 71.12,
-                "thickness_after_mm": 16.0,
-                "material_after": "N-BAF10",
+                "radius_mm": 65.77000000000008,
+                "thickness_after_mm": 13.0,
+                "material_after": "N-LAK22",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
                 "semi_aperture_mm": null,
@@ -1651,9 +1651,9 @@
                 "cylinder": false
               },
               {
-                "radius_mm": -44.17000000000005,
-                "thickness_after_mm": 4.0,
-                "material_after": "SF10",
+                "radius_mm": -55.98000000000003,
+                "thickness_after_mm": 2.0,
+                "material_after": "N-SF6HT",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
                 "semi_aperture_mm": null,
@@ -1661,8 +1661,8 @@
                 "cylinder": false
               },
               {
-                "radius_mm": -363.09999999999536,
-                "thickness_after_mm": 88.50865625544,
+                "radius_mm": -280.54999999999995,
+                "thickness_after_mm": 91.18034738546,
                 "material_after": "air",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
@@ -1687,17 +1687,17 @@
             "type": "lens",
             "part": {
               "vendor": "Thorlabs",
-              "part_number": "AC508-100-A",
+              "part_number": "AC508-100-B",
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 192.27663577539647,
+            "front_z_mm": 189.82253250123057,
             "flipped": true,
             "surfaces": [
               {
-                "radius_mm": 71.12,
-                "thickness_after_mm": 16.0,
-                "material_after": "N-BAF10",
+                "radius_mm": 65.77000000000008,
+                "thickness_after_mm": 13.0,
+                "material_after": "N-LAK22",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
                 "semi_aperture_mm": null,
@@ -1705,9 +1705,9 @@
                 "cylinder": false
               },
               {
-                "radius_mm": -44.17000000000005,
-                "thickness_after_mm": 4.0,
-                "material_after": "SF10",
+                "radius_mm": -55.98000000000003,
+                "thickness_after_mm": 2.0,
+                "material_after": "N-SF6HT",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
                 "semi_aperture_mm": null,
@@ -1715,8 +1715,8 @@
                 "cylinder": false
               },
               {
-                "radius_mm": -363.09999999999536,
-                "thickness_after_mm": 88.50865625544,
+                "radius_mm": -280.54999999999995,
+                "thickness_after_mm": 91.18034738546,
                 "material_after": "air",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
@@ -1741,17 +1741,17 @@
             "type": "lens",
             "part": {
               "vendor": "Thorlabs",
-              "part_number": "AC508-100-A",
+              "part_number": "AC508-100-B",
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 213.27663577539647,
+            "front_z_mm": 205.82253250123057,
             "flipped": false,
             "surfaces": [
               {
-                "radius_mm": 71.12,
-                "thickness_after_mm": 16.0,
-                "material_after": "N-BAF10",
+                "radius_mm": 65.77000000000008,
+                "thickness_after_mm": 13.0,
+                "material_after": "N-LAK22",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
                 "semi_aperture_mm": null,
@@ -1759,9 +1759,9 @@
                 "cylinder": false
               },
               {
-                "radius_mm": -44.17000000000005,
-                "thickness_after_mm": 4.0,
-                "material_after": "SF10",
+                "radius_mm": -55.98000000000003,
+                "thickness_after_mm": 2.0,
+                "material_after": "N-SF6HT",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
                 "semi_aperture_mm": null,
@@ -1769,8 +1769,8 @@
                 "cylinder": false
               },
               {
-                "radius_mm": -363.09999999999536,
-                "thickness_after_mm": 88.50865625544,
+                "radius_mm": -280.54999999999995,
+                "thickness_after_mm": 91.18034738546,
                 "material_after": "air",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
@@ -1793,7 +1793,7 @@
           },
           {
             "type": "fold_mirror",
-            "front_z_mm": 271.7335009443765,
+            "front_z_mm": 261.79469657882197,
             "incidence_deg": 45.0,
             "turn_deg": 270.0,
             "shape": "polygon",
@@ -1861,17 +1861,17 @@
             "type": "lens",
             "part": {
               "vendor": "Thorlabs",
-              "part_number": "AC508-100-A",
+              "part_number": "AC508-100-B",
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 310.1903661133565,
+            "front_z_mm": 302.76686065641337,
             "flipped": true,
             "surfaces": [
               {
-                "radius_mm": 71.12,
-                "thickness_after_mm": 16.0,
-                "material_after": "N-BAF10",
+                "radius_mm": 65.77000000000008,
+                "thickness_after_mm": 13.0,
+                "material_after": "N-LAK22",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
                 "semi_aperture_mm": null,
@@ -1879,9 +1879,9 @@
                 "cylinder": false
               },
               {
-                "radius_mm": -44.17000000000005,
-                "thickness_after_mm": 4.0,
-                "material_after": "SF10",
+                "radius_mm": -55.98000000000003,
+                "thickness_after_mm": 2.0,
+                "material_after": "N-SF6HT",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
                 "semi_aperture_mm": null,
@@ -1889,8 +1889,8 @@
                 "cylinder": false
               },
               {
-                "radius_mm": -363.09999999999536,
-                "thickness_after_mm": 88.50865625544,
+                "radius_mm": -280.54999999999995,
+                "thickness_after_mm": 91.18034738546,
                 "material_after": "air",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
@@ -1915,17 +1915,17 @@
             "type": "lens",
             "part": {
               "vendor": "Thorlabs",
-              "part_number": "AC508-100-A",
+              "part_number": "AC508-100-B",
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 331.1903661133565,
+            "front_z_mm": 318.76686065641337,
             "flipped": false,
             "surfaces": [
               {
-                "radius_mm": 71.12,
-                "thickness_after_mm": 16.0,
-                "material_after": "N-BAF10",
+                "radius_mm": 65.77000000000008,
+                "thickness_after_mm": 13.0,
+                "material_after": "N-LAK22",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
                 "semi_aperture_mm": null,
@@ -1933,9 +1933,9 @@
                 "cylinder": false
               },
               {
-                "radius_mm": -44.17000000000005,
-                "thickness_after_mm": 4.0,
-                "material_after": "SF10",
+                "radius_mm": -55.98000000000003,
+                "thickness_after_mm": 2.0,
+                "material_after": "N-SF6HT",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
                 "semi_aperture_mm": null,
@@ -1943,8 +1943,8 @@
                 "cylinder": false
               },
               {
-                "radius_mm": -363.09999999999536,
-                "thickness_after_mm": 88.50865625544,
+                "radius_mm": -280.54999999999995,
+                "thickness_after_mm": 91.18034738546,
                 "material_after": "air",
                 "conic": 0.0,
                 "aspheric_coefficients": [],
@@ -1973,7 +1973,7 @@
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 530.9032554859558,
+            "front_z_mm": 515.995048937624,
             "flipped": true,
             "surfaces": [
               {
@@ -2027,7 +2027,7 @@
               "mount_type": null,
               "clear_diameter_mm": 50.8
             },
-            "front_z_mm": 544.9032554859558,
+            "front_z_mm": 529.995048937624,
             "flipped": false,
             "surfaces": [
               {
@@ -2312,7 +2312,7 @@
           }
         ],
         "selected_field": 0,
-        "image_z_mm": 679.7592796895751,
+        "image_z_mm": 664.4510731412437,
         "image_tangential_radius_mm": null,
         "image_sagittal_radius_mm": null,
         "image_conic": 0.0,
