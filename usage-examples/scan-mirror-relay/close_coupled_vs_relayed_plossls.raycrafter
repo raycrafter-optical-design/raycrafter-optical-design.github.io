@@ -1,0 +1,2371 @@
+{
+  "format": "raycrafter-project",
+  "format_version": 35,
+  "written_by": "RayCrafter 0.1.12.dev55+gfb1c33423",
+  "elements": [
+    {
+      "type": "fold_mirror",
+      "front_z_mm": 35.906040268456366,
+      "incidence_deg": 45.0,
+      "turn_deg": 0.0,
+      "shape": "polygon",
+      "diameter_mm": 25.4,
+      "width_mm": 25.4,
+      "length_mm": 36.0,
+      "radius_mm": null,
+      "conic": 0.0,
+      "offset_mm": 0.0,
+      "off_axis_deg": 0.0,
+      "collimates": false,
+      "outline_mm": [
+        [
+          2.506,
+          5.2
+        ],
+        [
+          2.946,
+          4.44
+        ],
+        [
+          2.946,
+          -4.44
+        ],
+        [
+          2.506,
+          -5.2
+        ],
+        [
+          -2.634,
+          -5.2
+        ],
+        [
+          -3.854,
+          -1.49
+        ],
+        [
+          -3.854,
+          1.49
+        ],
+        [
+          -2.634,
+          5.2
+        ]
+      ],
+      "scan": {
+        "max_angle_deg": 10.0,
+        "angle_count": 3,
+        "pivot_depth_mm": 0.441,
+        "part": {
+          "maker": "ScannerMAX",
+          "part_number": "Saturn 5B-5mm",
+          "mirror_index": 0
+        }
+      },
+      "oap_part": null,
+      "medium_after": "air",
+      "label": "Saturn 5B-5mm fast",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "AC508-100-A",
+        "mount_type": null,
+        "clear_diameter_mm": 50.8
+      },
+      "front_z_mm": 74.09552142603904,
+      "flipped": true,
+      "surfaces": [
+        {
+          "radius_mm": 71.12,
+          "thickness_after_mm": 16.0,
+          "material_after": "N-BAF10",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": -44.17000000000005,
+          "thickness_after_mm": 4.0,
+          "material_after": "SF10",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": -363.09999999999536,
+          "thickness_after_mm": 88.50865625544,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        }
+      ],
+      "rotation_deg": 0.0,
+      "rectangle_mm": null,
+      "tilt_x_deg": 0.0,
+      "tilt_y_deg": 0.0,
+      "coating": null,
+      "medium_after": "air",
+      "label": "",
+      "assembly": 3,
+      "locked_to_next": true,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "AC508-100-A",
+        "mount_type": null,
+        "clear_diameter_mm": 50.8
+      },
+      "front_z_mm": 95.09552142603908,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 71.12,
+          "thickness_after_mm": 16.0,
+          "material_after": "N-BAF10",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": -44.17000000000005,
+          "thickness_after_mm": 4.0,
+          "material_after": "SF10",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": -363.09999999999536,
+          "thickness_after_mm": 88.50865625544,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        }
+      ],
+      "rotation_deg": 0.0,
+      "rectangle_mm": null,
+      "tilt_x_deg": 0.0,
+      "tilt_y_deg": 0.0,
+      "coating": null,
+      "medium_after": "air",
+      "label": "",
+      "assembly": 3,
+      "locked_to_next": true,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "AC508-100-A",
+        "mount_type": null,
+        "clear_diameter_mm": 50.8
+      },
+      "front_z_mm": 191.47448374120444,
+      "flipped": true,
+      "surfaces": [
+        {
+          "radius_mm": 71.12,
+          "thickness_after_mm": 16.0,
+          "material_after": "N-BAF10",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": -44.17000000000005,
+          "thickness_after_mm": 4.0,
+          "material_after": "SF10",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": -363.09999999999536,
+          "thickness_after_mm": 88.50865625544,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        }
+      ],
+      "rotation_deg": 0.0,
+      "rectangle_mm": null,
+      "tilt_x_deg": 0.0,
+      "tilt_y_deg": 0.0,
+      "coating": null,
+      "medium_after": "air",
+      "label": "",
+      "assembly": 4,
+      "locked_to_next": true,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "AC508-100-A",
+        "mount_type": null,
+        "clear_diameter_mm": 50.8
+      },
+      "front_z_mm": 212.47448374120444,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 71.12,
+          "thickness_after_mm": 16.0,
+          "material_after": "N-BAF10",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": -44.17000000000005,
+          "thickness_after_mm": 4.0,
+          "material_after": "SF10",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": -363.09999999999536,
+          "thickness_after_mm": 88.50865625544,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        }
+      ],
+      "rotation_deg": 0.0,
+      "rectangle_mm": null,
+      "tilt_x_deg": 0.0,
+      "tilt_y_deg": 0.0,
+      "coating": null,
+      "medium_after": "air",
+      "label": "",
+      "assembly": 4,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "fold_mirror",
+      "front_z_mm": 270.6639648987871,
+      "incidence_deg": 45.0,
+      "turn_deg": 270.0,
+      "shape": "polygon",
+      "diameter_mm": 25.4,
+      "width_mm": 25.4,
+      "length_mm": 36.0,
+      "radius_mm": null,
+      "conic": 0.0,
+      "offset_mm": 0.0,
+      "off_axis_deg": 0.0,
+      "collimates": false,
+      "outline_mm": [
+        [
+          9.857,
+          1.495
+        ],
+        [
+          7.347,
+          3.655
+        ],
+        [
+          -7.143,
+          3.655
+        ],
+        [
+          -9.653,
+          1.495
+        ],
+        [
+          -9.653,
+          -1.495
+        ],
+        [
+          -4.763,
+          -3.945
+        ],
+        [
+          4.967,
+          -3.945
+        ],
+        [
+          9.857,
+          -1.495
+        ]
+      ],
+      "scan": {
+        "max_angle_deg": 10.0,
+        "angle_count": 3,
+        "pivot_depth_mm": 0.441,
+        "part": {
+          "maker": "ScannerMAX",
+          "part_number": "Saturn 5B-5mm",
+          "mirror_index": 1
+        }
+      },
+      "oap_part": null,
+      "medium_after": "air",
+      "label": "Saturn 5B-5mm slow",
+      "assembly": null,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "AC508-100-A",
+        "mount_type": null,
+        "clear_diameter_mm": 50.8
+      },
+      "front_z_mm": 308.8534460563698,
+      "flipped": true,
+      "surfaces": [
+        {
+          "radius_mm": 71.12,
+          "thickness_after_mm": 16.0,
+          "material_after": "N-BAF10",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": -44.17000000000005,
+          "thickness_after_mm": 4.0,
+          "material_after": "SF10",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": -363.09999999999536,
+          "thickness_after_mm": 88.50865625544,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        }
+      ],
+      "rotation_deg": 0.0,
+      "rectangle_mm": null,
+      "tilt_x_deg": 0.0,
+      "tilt_y_deg": 0.0,
+      "coating": null,
+      "medium_after": "air",
+      "label": "",
+      "assembly": 5,
+      "locked_to_next": true,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "AC508-100-A",
+        "mount_type": null,
+        "clear_diameter_mm": 50.8
+      },
+      "front_z_mm": 329.8534460563698,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 71.12,
+          "thickness_after_mm": 16.0,
+          "material_after": "N-BAF10",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": -44.17000000000005,
+          "thickness_after_mm": 4.0,
+          "material_after": "SF10",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": -363.09999999999536,
+          "thickness_after_mm": 88.50865625544,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        }
+      ],
+      "rotation_deg": 0.0,
+      "rectangle_mm": null,
+      "tilt_x_deg": 0.0,
+      "tilt_y_deg": 0.0,
+      "coating": null,
+      "medium_after": "air",
+      "label": "",
+      "assembly": 5,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "AC508-300-AB",
+        "mount_type": null,
+        "clear_diameter_mm": 50.8
+      },
+      "front_z_mm": 528.7324379410244,
+      "flipped": true,
+      "surfaces": [
+        {
+          "radius_mm": 167.7153165310592,
+          "thickness_after_mm": 9.0,
+          "material_after": "N-LAK22",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": -285.8153300367365,
+          "thickness_after_mm": 4.0,
+          "material_after": "N-SF6",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": null,
+          "thickness_after_mm": 290.2392790706,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        }
+      ],
+      "rotation_deg": 0.0,
+      "rectangle_mm": null,
+      "tilt_x_deg": 0.0,
+      "tilt_y_deg": 0.0,
+      "coating": null,
+      "medium_after": "air",
+      "label": "",
+      "assembly": 2,
+      "locked_to_next": true,
+      "is_stop": false,
+      "is_back_aperture": false
+    },
+    {
+      "type": "lens",
+      "part": {
+        "vendor": "Thorlabs",
+        "part_number": "AC508-300-AB",
+        "mount_type": null,
+        "clear_diameter_mm": 50.8
+      },
+      "front_z_mm": 542.7324379410244,
+      "flipped": false,
+      "surfaces": [
+        {
+          "radius_mm": 167.7153165310592,
+          "thickness_after_mm": 9.0,
+          "material_after": "N-LAK22",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": -285.8153300367365,
+          "thickness_after_mm": 4.0,
+          "material_after": "N-SF6",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        },
+        {
+          "radius_mm": null,
+          "thickness_after_mm": 290.2392790706,
+          "material_after": "air",
+          "conic": 0.0,
+          "aspheric_coefficients": [],
+          "semi_aperture_mm": null,
+          "is_own_stop": false,
+          "cylinder": false
+        }
+      ],
+      "rotation_deg": 0.0,
+      "rectangle_mm": null,
+      "tilt_x_deg": 0.0,
+      "tilt_y_deg": 0.0,
+      "coating": null,
+      "medium_after": "air",
+      "label": "",
+      "assembly": 2,
+      "locked_to_next": false,
+      "is_stop": false,
+      "is_back_aperture": false
+    }
+  ],
+  "assemblies": [
+    {
+      "id": 2,
+      "name": "Plossl pair"
+    },
+    {
+      "id": 3,
+      "name": "Plossl pair"
+    },
+    {
+      "id": 4,
+      "name": "Plossl pair"
+    },
+    {
+      "id": 5,
+      "name": "Plossl pair"
+    }
+  ],
+  "next_assembly": 6,
+  "fields": [
+    {
+      "kind": "beam",
+      "diameter_mm": 2.9,
+      "angle_deg": 0.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 555.0,
+      "colour": null,
+      "round_across_beam": false,
+      "angle_x_deg": 0.0,
+      "offset_x_mm": 0.0,
+      "vignetting": {
+        "decenter_x": 0.0,
+        "decenter_y": 0.0,
+        "compress_x": 0.0,
+        "compress_y": 0.0,
+        "angle_deg": 0.0
+      },
+      "pivot_z_mm": null,
+      "scan_angles_deg": [
+        -10.0,
+        -10.0
+      ]
+    },
+    {
+      "kind": "beam",
+      "diameter_mm": 2.9,
+      "angle_deg": 0.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 555.0,
+      "colour": null,
+      "round_across_beam": false,
+      "angle_x_deg": 0.0,
+      "offset_x_mm": 0.0,
+      "vignetting": {
+        "decenter_x": 0.0,
+        "decenter_y": 0.0,
+        "compress_x": 0.0,
+        "compress_y": 0.0,
+        "angle_deg": 0.0
+      },
+      "pivot_z_mm": null,
+      "scan_angles_deg": [
+        -10.0,
+        0.0
+      ]
+    },
+    {
+      "kind": "beam",
+      "diameter_mm": 2.9,
+      "angle_deg": 0.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 555.0,
+      "colour": null,
+      "round_across_beam": false,
+      "angle_x_deg": 0.0,
+      "offset_x_mm": 0.0,
+      "vignetting": {
+        "decenter_x": 0.0,
+        "decenter_y": 0.0,
+        "compress_x": 0.0,
+        "compress_y": 0.0,
+        "angle_deg": 0.0
+      },
+      "pivot_z_mm": null,
+      "scan_angles_deg": [
+        -10.0,
+        10.0
+      ]
+    },
+    {
+      "kind": "beam",
+      "diameter_mm": 2.9,
+      "angle_deg": 0.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 555.0,
+      "colour": null,
+      "round_across_beam": false,
+      "angle_x_deg": 0.0,
+      "offset_x_mm": 0.0,
+      "vignetting": {
+        "decenter_x": 0.0,
+        "decenter_y": 0.0,
+        "compress_x": 0.0,
+        "compress_y": 0.0,
+        "angle_deg": 0.0
+      },
+      "pivot_z_mm": null,
+      "scan_angles_deg": [
+        0.0,
+        -10.0
+      ]
+    },
+    {
+      "kind": "beam",
+      "diameter_mm": 2.9,
+      "angle_deg": 0.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 555.0,
+      "colour": null,
+      "round_across_beam": false,
+      "angle_x_deg": 0.0,
+      "offset_x_mm": 0.0,
+      "vignetting": {
+        "decenter_x": 0.0,
+        "decenter_y": 0.0,
+        "compress_x": 0.0,
+        "compress_y": 0.0,
+        "angle_deg": 0.0
+      },
+      "pivot_z_mm": null,
+      "scan_angles_deg": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "kind": "beam",
+      "diameter_mm": 2.9,
+      "angle_deg": 0.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 555.0,
+      "colour": null,
+      "round_across_beam": false,
+      "angle_x_deg": 0.0,
+      "offset_x_mm": 0.0,
+      "vignetting": {
+        "decenter_x": 0.0,
+        "decenter_y": 0.0,
+        "compress_x": 0.0,
+        "compress_y": 0.0,
+        "angle_deg": 0.0
+      },
+      "pivot_z_mm": null,
+      "scan_angles_deg": [
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "kind": "beam",
+      "diameter_mm": 2.9,
+      "angle_deg": 0.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 555.0,
+      "colour": null,
+      "round_across_beam": false,
+      "angle_x_deg": 0.0,
+      "offset_x_mm": 0.0,
+      "vignetting": {
+        "decenter_x": 0.0,
+        "decenter_y": 0.0,
+        "compress_x": 0.0,
+        "compress_y": 0.0,
+        "angle_deg": 0.0
+      },
+      "pivot_z_mm": null,
+      "scan_angles_deg": [
+        10.0,
+        -10.0
+      ]
+    },
+    {
+      "kind": "beam",
+      "diameter_mm": 2.9,
+      "angle_deg": 0.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 555.0,
+      "colour": null,
+      "round_across_beam": false,
+      "angle_x_deg": 0.0,
+      "offset_x_mm": 0.0,
+      "vignetting": {
+        "decenter_x": 0.0,
+        "decenter_y": 0.0,
+        "compress_x": 0.0,
+        "compress_y": 0.0,
+        "angle_deg": 0.0
+      },
+      "pivot_z_mm": null,
+      "scan_angles_deg": [
+        10.0,
+        0.0
+      ]
+    },
+    {
+      "kind": "beam",
+      "diameter_mm": 2.9,
+      "angle_deg": 0.0,
+      "vergence_dioptres": 0.0,
+      "offset_mm": 0.0,
+      "wavelength_nm": 555.0,
+      "colour": null,
+      "round_across_beam": false,
+      "angle_x_deg": 0.0,
+      "offset_x_mm": 0.0,
+      "vignetting": {
+        "decenter_x": 0.0,
+        "decenter_y": 0.0,
+        "compress_x": 0.0,
+        "compress_y": 0.0,
+        "angle_deg": 0.0
+      },
+      "pivot_z_mm": null,
+      "scan_angles_deg": [
+        10.0,
+        10.0
+      ]
+    }
+  ],
+  "selected_field": 0,
+  "image_z_mm": 677.7,
+  "image_tangential_radius_mm": null,
+  "image_sagittal_radius_mm": null,
+  "image_conic": 0.0,
+  "image_aspheric_coefficients": [],
+  "image_semi_aperture_mm": null,
+  "image_gap_locked": false,
+  "source_z_mm": 35.906040268456366,
+  "source_gap_locked": true,
+  "rays_per_field": 5,
+  "colour_rule": "angle",
+  "colour_rule_automatic": true,
+  "detector": null,
+  "fields_fill_stop": false,
+  "stop_fill_fraction": 1.0,
+  "beam_profile": "gaussian",
+  "gaussian_fill_factor": 1.0,
+  "source_medium": "air",
+  "evaluation_plane_separate": false,
+  "evaluation_z_mm": 385.90320390840907,
+  "tolerances": {
+    "decentre_mm": 0.15,
+    "tilt_deg": 0.16666666666666666,
+    "gap_mm": 0.5,
+    "elements": [],
+    "compensator_gaps": [],
+    "auto_pick_gap": true,
+    "included": [
+      "decentre_mm",
+      "tilt_deg",
+      "gap_mm",
+      "focal_length_percent",
+      "centre_thickness_mm",
+      "wedge_deg",
+      "turn_deg",
+      "source"
+    ],
+    "monte_carlo_builds": 500,
+    "seed": 1,
+    "wavelengths_nm": [],
+    "strehl_drop": 0.02,
+    "source_decentre_mm": 0.1,
+    "source_tilt_deg": 0.08333333333333333,
+    "source_gap_mm": 0.5
+  },
+  "tissue_phantom": null,
+  "emitter": null,
+  "source_medium_before_phantom": null,
+  "source_gap_tissue": null,
+  "light_guide": null,
+  "scan_pattern": "lines_and_corners",
+  "fast_scanner": null,
+  "instruments": [],
+  "imported_from": null,
+  "named_designs": [
+    {
+      "name": "Close Coupled",
+      "note": "",
+      "design": {
+        "elements": [
+          {
+            "type": "fold_mirror",
+            "front_z_mm": 31.55687435895964,
+            "incidence_deg": 45.0,
+            "turn_deg": 0.0,
+            "shape": "polygon",
+            "diameter_mm": 25.4,
+            "width_mm": 25.4,
+            "length_mm": 36.0,
+            "radius_mm": null,
+            "conic": 0.0,
+            "offset_mm": 0.0,
+            "off_axis_deg": 0.0,
+            "collimates": false,
+            "outline_mm": [
+              [
+                2.506,
+                5.2
+              ],
+              [
+                2.946,
+                4.44
+              ],
+              [
+                2.946,
+                -4.44
+              ],
+              [
+                2.506,
+                -5.2
+              ],
+              [
+                -2.634,
+                -5.2
+              ],
+              [
+                -3.854,
+                -1.49
+              ],
+              [
+                -3.854,
+                1.49
+              ],
+              [
+                -2.634,
+                5.2
+              ]
+            ],
+            "scan": {
+              "max_angle_deg": 10.0,
+              "angle_count": 3,
+              "pivot_depth_mm": 0.441,
+              "part": {
+                "maker": "ScannerMAX",
+                "part_number": "Saturn 5B-5mm",
+                "mirror_index": 0
+              }
+            },
+            "oap_part": null,
+            "medium_after": "air",
+            "label": "Saturn 5B-5mm fast",
+            "assembly": 1,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "fold_mirror",
+            "front_z_mm": 40.255206177953106,
+            "incidence_deg": 45.0,
+            "turn_deg": 270.0,
+            "shape": "polygon",
+            "diameter_mm": 25.4,
+            "width_mm": 25.4,
+            "length_mm": 36.0,
+            "radius_mm": null,
+            "conic": 0.0,
+            "offset_mm": 0.0,
+            "off_axis_deg": 0.0,
+            "collimates": false,
+            "outline_mm": [
+              [
+                9.857,
+                1.495
+              ],
+              [
+                7.347,
+                3.655
+              ],
+              [
+                -7.143,
+                3.655
+              ],
+              [
+                -9.653,
+                1.495
+              ],
+              [
+                -9.653,
+                -1.495
+              ],
+              [
+                -4.763,
+                -3.945
+              ],
+              [
+                4.967,
+                -3.945
+              ],
+              [
+                9.857,
+                -1.495
+              ]
+            ],
+            "scan": {
+              "max_angle_deg": 10.0,
+              "angle_count": 3,
+              "pivot_depth_mm": 0.441,
+              "part": {
+                "maker": "ScannerMAX",
+                "part_number": "Saturn 5B-5mm",
+                "mirror_index": 1
+              }
+            },
+            "oap_part": null,
+            "medium_after": "air",
+            "label": "Saturn 5B-5mm slow",
+            "assembly": 1,
+            "locked_to_next": false,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": "Thorlabs",
+              "part_number": "AC508-100-A",
+              "mount_type": null,
+              "clear_diameter_mm": 50.8
+            },
+            "front_z_mm": 74.09552142603907,
+            "flipped": true,
+            "surfaces": [
+              {
+                "radius_mm": 71.12,
+                "thickness_after_mm": 16.0,
+                "material_after": "N-BAF10",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -44.17000000000005,
+                "thickness_after_mm": 4.0,
+                "material_after": "SF10",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -363.09999999999536,
+                "thickness_after_mm": 88.50865625544,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": null,
+            "medium_after": "air",
+            "label": "",
+            "assembly": 2,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": "Thorlabs",
+              "part_number": "AC508-100-A",
+              "mount_type": null,
+              "clear_diameter_mm": 50.8
+            },
+            "front_z_mm": 95.09552142603908,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": 71.12,
+                "thickness_after_mm": 16.0,
+                "material_after": "N-BAF10",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -44.17000000000005,
+                "thickness_after_mm": 4.0,
+                "material_after": "SF10",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -363.09999999999536,
+                "thickness_after_mm": 88.50865625544,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": null,
+            "medium_after": "air",
+            "label": "",
+            "assembly": 2,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": "Thorlabs",
+              "part_number": "AC508-300-AB",
+              "mount_type": null,
+              "clear_diameter_mm": 50.8
+            },
+            "front_z_mm": 294.1505003490255,
+            "flipped": true,
+            "surfaces": [
+              {
+                "radius_mm": 167.7153165310592,
+                "thickness_after_mm": 9.0,
+                "material_after": "N-LAK22",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -285.8153300367365,
+                "thickness_after_mm": 4.0,
+                "material_after": "N-SF6",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": null,
+                "thickness_after_mm": 290.2392790706,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": null,
+            "medium_after": "air",
+            "label": "",
+            "assembly": 3,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": "Thorlabs",
+              "part_number": "AC508-300-AB",
+              "mount_type": null,
+              "clear_diameter_mm": 50.8
+            },
+            "front_z_mm": 308.1505003490255,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": 167.7153165310592,
+                "thickness_after_mm": 9.0,
+                "material_after": "N-LAK22",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -285.8153300367365,
+                "thickness_after_mm": 4.0,
+                "material_after": "N-SF6",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": null,
+                "thickness_after_mm": 290.2392790706,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": null,
+            "medium_after": "air",
+            "label": "",
+            "assembly": 3,
+            "locked_to_next": false,
+            "is_stop": false,
+            "is_back_aperture": false
+          }
+        ],
+        "assemblies": [
+          {
+            "id": 1,
+            "name": "Saturn 5B-5mm"
+          },
+          {
+            "id": 2,
+            "name": "Plossl pair"
+          },
+          {
+            "id": 3,
+            "name": "Plossl pair"
+          }
+        ],
+        "next_assembly": 4,
+        "fields": [
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              -10.0,
+              -10.0
+            ]
+          },
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              -10.0,
+              0.0
+            ]
+          },
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              -10.0,
+              10.0
+            ]
+          },
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              0.0,
+              -10.0
+            ]
+          },
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              0.0,
+              10.0
+            ]
+          },
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              10.0,
+              -10.0
+            ]
+          },
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              10.0,
+              0.0
+            ]
+          },
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              10.0,
+              10.0
+            ]
+          }
+        ],
+        "selected_field": 0,
+        "image_z_mm": 466.4,
+        "image_tangential_radius_mm": null,
+        "image_sagittal_radius_mm": null,
+        "image_conic": 0.0,
+        "image_aspheric_coefficients": [],
+        "image_semi_aperture_mm": null,
+        "image_gap_locked": false,
+        "source_z_mm": 0.0,
+        "source_gap_locked": false,
+        "rays_per_field": 5,
+        "colour_rule": "angle",
+        "colour_rule_automatic": true,
+        "detector": null,
+        "fields_fill_stop": false,
+        "stop_fill_fraction": 1.0,
+        "beam_profile": "gaussian",
+        "gaussian_fill_factor": 1.0,
+        "source_medium": "air",
+        "evaluation_plane_separate": false,
+        "evaluation_z_mm": 490.7783607477534,
+        "tolerances": {
+          "decentre_mm": 0.15,
+          "tilt_deg": 0.16666666666666666,
+          "gap_mm": 0.5,
+          "elements": [],
+          "compensator_gaps": [],
+          "auto_pick_gap": true,
+          "included": [
+            "decentre_mm",
+            "tilt_deg",
+            "gap_mm",
+            "focal_length_percent",
+            "centre_thickness_mm",
+            "wedge_deg",
+            "turn_deg",
+            "source"
+          ],
+          "monte_carlo_builds": 500,
+          "seed": 1,
+          "wavelengths_nm": [],
+          "strehl_drop": 0.02,
+          "source_decentre_mm": 0.1,
+          "source_tilt_deg": 0.08333333333333333,
+          "source_gap_mm": 0.5
+        },
+        "tissue_phantom": null,
+        "emitter": null,
+        "source_medium_before_phantom": null,
+        "source_gap_tissue": null,
+        "light_guide": null,
+        "scan_pattern": "lines_and_corners",
+        "fast_scanner": null,
+        "instruments": []
+      }
+    },
+    {
+      "name": "Relayed",
+      "note": "",
+      "design": {
+        "elements": [
+          {
+            "type": "fold_mirror",
+            "front_z_mm": 35.906040268456366,
+            "incidence_deg": 45.0,
+            "turn_deg": 0.0,
+            "shape": "polygon",
+            "diameter_mm": 25.4,
+            "width_mm": 25.4,
+            "length_mm": 36.0,
+            "radius_mm": null,
+            "conic": 0.0,
+            "offset_mm": 0.0,
+            "off_axis_deg": 0.0,
+            "collimates": false,
+            "outline_mm": [
+              [
+                2.506,
+                5.2
+              ],
+              [
+                2.946,
+                4.44
+              ],
+              [
+                2.946,
+                -4.44
+              ],
+              [
+                2.506,
+                -5.2
+              ],
+              [
+                -2.634,
+                -5.2
+              ],
+              [
+                -3.854,
+                -1.49
+              ],
+              [
+                -3.854,
+                1.49
+              ],
+              [
+                -2.634,
+                5.2
+              ]
+            ],
+            "scan": {
+              "max_angle_deg": 10.0,
+              "angle_count": 3,
+              "pivot_depth_mm": 0.441,
+              "part": {
+                "maker": "ScannerMAX",
+                "part_number": "Saturn 5B-5mm",
+                "mirror_index": 0
+              }
+            },
+            "oap_part": null,
+            "medium_after": "air",
+            "label": "Saturn 5B-5mm fast",
+            "assembly": null,
+            "locked_to_next": false,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": "Thorlabs",
+              "part_number": "AC508-100-A",
+              "mount_type": null,
+              "clear_diameter_mm": 50.8
+            },
+            "front_z_mm": 74.09552142603904,
+            "flipped": true,
+            "surfaces": [
+              {
+                "radius_mm": 71.12,
+                "thickness_after_mm": 16.0,
+                "material_after": "N-BAF10",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -44.17000000000005,
+                "thickness_after_mm": 4.0,
+                "material_after": "SF10",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -363.09999999999536,
+                "thickness_after_mm": 88.50865625544,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": null,
+            "medium_after": "air",
+            "label": "",
+            "assembly": 3,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": "Thorlabs",
+              "part_number": "AC508-100-A",
+              "mount_type": null,
+              "clear_diameter_mm": 50.8
+            },
+            "front_z_mm": 95.09552142603908,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": 71.12,
+                "thickness_after_mm": 16.0,
+                "material_after": "N-BAF10",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -44.17000000000005,
+                "thickness_after_mm": 4.0,
+                "material_after": "SF10",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -363.09999999999536,
+                "thickness_after_mm": 88.50865625544,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": null,
+            "medium_after": "air",
+            "label": "",
+            "assembly": 3,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": "Thorlabs",
+              "part_number": "AC508-100-A",
+              "mount_type": null,
+              "clear_diameter_mm": 50.8
+            },
+            "front_z_mm": 191.47448374120444,
+            "flipped": true,
+            "surfaces": [
+              {
+                "radius_mm": 71.12,
+                "thickness_after_mm": 16.0,
+                "material_after": "N-BAF10",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -44.17000000000005,
+                "thickness_after_mm": 4.0,
+                "material_after": "SF10",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -363.09999999999536,
+                "thickness_after_mm": 88.50865625544,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": null,
+            "medium_after": "air",
+            "label": "",
+            "assembly": 4,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": "Thorlabs",
+              "part_number": "AC508-100-A",
+              "mount_type": null,
+              "clear_diameter_mm": 50.8
+            },
+            "front_z_mm": 212.47448374120444,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": 71.12,
+                "thickness_after_mm": 16.0,
+                "material_after": "N-BAF10",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -44.17000000000005,
+                "thickness_after_mm": 4.0,
+                "material_after": "SF10",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -363.09999999999536,
+                "thickness_after_mm": 88.50865625544,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": null,
+            "medium_after": "air",
+            "label": "",
+            "assembly": 4,
+            "locked_to_next": false,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "fold_mirror",
+            "front_z_mm": 270.6639648987871,
+            "incidence_deg": 45.0,
+            "turn_deg": 270.0,
+            "shape": "polygon",
+            "diameter_mm": 25.4,
+            "width_mm": 25.4,
+            "length_mm": 36.0,
+            "radius_mm": null,
+            "conic": 0.0,
+            "offset_mm": 0.0,
+            "off_axis_deg": 0.0,
+            "collimates": false,
+            "outline_mm": [
+              [
+                9.857,
+                1.495
+              ],
+              [
+                7.347,
+                3.655
+              ],
+              [
+                -7.143,
+                3.655
+              ],
+              [
+                -9.653,
+                1.495
+              ],
+              [
+                -9.653,
+                -1.495
+              ],
+              [
+                -4.763,
+                -3.945
+              ],
+              [
+                4.967,
+                -3.945
+              ],
+              [
+                9.857,
+                -1.495
+              ]
+            ],
+            "scan": {
+              "max_angle_deg": 10.0,
+              "angle_count": 3,
+              "pivot_depth_mm": 0.441,
+              "part": {
+                "maker": "ScannerMAX",
+                "part_number": "Saturn 5B-5mm",
+                "mirror_index": 1
+              }
+            },
+            "oap_part": null,
+            "medium_after": "air",
+            "label": "Saturn 5B-5mm slow",
+            "assembly": null,
+            "locked_to_next": false,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": "Thorlabs",
+              "part_number": "AC508-100-A",
+              "mount_type": null,
+              "clear_diameter_mm": 50.8
+            },
+            "front_z_mm": 308.8534460563698,
+            "flipped": true,
+            "surfaces": [
+              {
+                "radius_mm": 71.12,
+                "thickness_after_mm": 16.0,
+                "material_after": "N-BAF10",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -44.17000000000005,
+                "thickness_after_mm": 4.0,
+                "material_after": "SF10",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -363.09999999999536,
+                "thickness_after_mm": 88.50865625544,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": null,
+            "medium_after": "air",
+            "label": "",
+            "assembly": 5,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": "Thorlabs",
+              "part_number": "AC508-100-A",
+              "mount_type": null,
+              "clear_diameter_mm": 50.8
+            },
+            "front_z_mm": 329.8534460563698,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": 71.12,
+                "thickness_after_mm": 16.0,
+                "material_after": "N-BAF10",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -44.17000000000005,
+                "thickness_after_mm": 4.0,
+                "material_after": "SF10",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -363.09999999999536,
+                "thickness_after_mm": 88.50865625544,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": null,
+            "medium_after": "air",
+            "label": "",
+            "assembly": 5,
+            "locked_to_next": false,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": "Thorlabs",
+              "part_number": "AC508-300-AB",
+              "mount_type": null,
+              "clear_diameter_mm": 50.8
+            },
+            "front_z_mm": 528.7324379410244,
+            "flipped": true,
+            "surfaces": [
+              {
+                "radius_mm": 167.7153165310592,
+                "thickness_after_mm": 9.0,
+                "material_after": "N-LAK22",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -285.8153300367365,
+                "thickness_after_mm": 4.0,
+                "material_after": "N-SF6",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": null,
+                "thickness_after_mm": 290.2392790706,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": null,
+            "medium_after": "air",
+            "label": "",
+            "assembly": 2,
+            "locked_to_next": true,
+            "is_stop": false,
+            "is_back_aperture": false
+          },
+          {
+            "type": "lens",
+            "part": {
+              "vendor": "Thorlabs",
+              "part_number": "AC508-300-AB",
+              "mount_type": null,
+              "clear_diameter_mm": 50.8
+            },
+            "front_z_mm": 542.7324379410244,
+            "flipped": false,
+            "surfaces": [
+              {
+                "radius_mm": 167.7153165310592,
+                "thickness_after_mm": 9.0,
+                "material_after": "N-LAK22",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": -285.8153300367365,
+                "thickness_after_mm": 4.0,
+                "material_after": "N-SF6",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              },
+              {
+                "radius_mm": null,
+                "thickness_after_mm": 290.2392790706,
+                "material_after": "air",
+                "conic": 0.0,
+                "aspheric_coefficients": [],
+                "semi_aperture_mm": null,
+                "is_own_stop": false,
+                "cylinder": false
+              }
+            ],
+            "rotation_deg": 0.0,
+            "rectangle_mm": null,
+            "tilt_x_deg": 0.0,
+            "tilt_y_deg": 0.0,
+            "coating": null,
+            "medium_after": "air",
+            "label": "",
+            "assembly": 2,
+            "locked_to_next": false,
+            "is_stop": false,
+            "is_back_aperture": false
+          }
+        ],
+        "assemblies": [
+          {
+            "id": 2,
+            "name": "Plossl pair"
+          },
+          {
+            "id": 3,
+            "name": "Plossl pair"
+          },
+          {
+            "id": 4,
+            "name": "Plossl pair"
+          },
+          {
+            "id": 5,
+            "name": "Plossl pair"
+          }
+        ],
+        "next_assembly": 6,
+        "fields": [
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              -10.0,
+              -10.0
+            ]
+          },
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              -10.0,
+              0.0
+            ]
+          },
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              -10.0,
+              10.0
+            ]
+          },
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              0.0,
+              -10.0
+            ]
+          },
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              0.0,
+              10.0
+            ]
+          },
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              10.0,
+              -10.0
+            ]
+          },
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              10.0,
+              0.0
+            ]
+          },
+          {
+            "kind": "beam",
+            "diameter_mm": 2.9,
+            "angle_deg": 0.0,
+            "vergence_dioptres": 0.0,
+            "offset_mm": 0.0,
+            "wavelength_nm": 555.0,
+            "colour": null,
+            "round_across_beam": false,
+            "angle_x_deg": 0.0,
+            "offset_x_mm": 0.0,
+            "vignetting": {
+              "decenter_x": 0.0,
+              "decenter_y": 0.0,
+              "compress_x": 0.0,
+              "compress_y": 0.0,
+              "angle_deg": 0.0
+            },
+            "pivot_z_mm": null,
+            "scan_angles_deg": [
+              10.0,
+              10.0
+            ]
+          }
+        ],
+        "selected_field": 0,
+        "image_z_mm": 677.7,
+        "image_tangential_radius_mm": null,
+        "image_sagittal_radius_mm": null,
+        "image_conic": 0.0,
+        "image_aspheric_coefficients": [],
+        "image_semi_aperture_mm": null,
+        "image_gap_locked": false,
+        "source_z_mm": 35.906040268456366,
+        "source_gap_locked": true,
+        "rays_per_field": 5,
+        "colour_rule": "angle",
+        "colour_rule_automatic": true,
+        "detector": null,
+        "fields_fill_stop": false,
+        "stop_fill_fraction": 1.0,
+        "beam_profile": "gaussian",
+        "gaussian_fill_factor": 1.0,
+        "source_medium": "air",
+        "evaluation_plane_separate": false,
+        "evaluation_z_mm": 385.90320390840907,
+        "tolerances": {
+          "decentre_mm": 0.15,
+          "tilt_deg": 0.16666666666666666,
+          "gap_mm": 0.5,
+          "elements": [],
+          "compensator_gaps": [],
+          "auto_pick_gap": true,
+          "included": [
+            "decentre_mm",
+            "tilt_deg",
+            "gap_mm",
+            "focal_length_percent",
+            "centre_thickness_mm",
+            "wedge_deg",
+            "turn_deg",
+            "source"
+          ],
+          "monte_carlo_builds": 500,
+          "seed": 1,
+          "wavelengths_nm": [],
+          "strehl_drop": 0.02,
+          "source_decentre_mm": 0.1,
+          "source_tilt_deg": 0.08333333333333333,
+          "source_gap_mm": 0.5
+        },
+        "tissue_phantom": null,
+        "emitter": null,
+        "source_medium_before_phantom": null,
+        "source_gap_tissue": null,
+        "light_guide": null,
+        "scan_pattern": "lines_and_corners",
+        "fast_scanner": null,
+        "instruments": []
+      }
+    }
+  ]
+}
